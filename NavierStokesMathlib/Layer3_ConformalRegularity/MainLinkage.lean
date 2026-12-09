@@ -1,118 +1,100 @@
 import NavierStokesMathlib.Layer1_Foundations.Core
 import NavierStokesMathlib.Layer1_Foundations.EpsteinZeta3D
-import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartLogBridge
-import NavierStokesMathlib.Layer3_ConformalRegularity.BKMRegularityBridge
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayProjectorConstructive
-import NavierStokesMathlib.Layer3_ConformalRegularity.GrandUnifiedNavierStokes
+import NavierStokesMathlib.Layer3_ConformalRegularity.BKMRegularityBridge
+import NavierStokesMathlib.Layer3_ConformalRegularity.MasterTheoremV3_GeometricZeta
 
 open Real MeasureTheory intervalIntegral Set
+open NavierStokesMasterV3
 
 namespace NavierStokesMainLinkage
 
-/-- ВЕРТИКАЛЬНЫЙ МОСТ СШИВКИ (Constructive Linkage):
-    Собирает экземпляр `GrandUnifiedPlanckSystem` напрямую из доказанных теорем
-    соседних модулей (`EpsteinZeta3D`, `BiotSavartLogBridge`, `BKMRegularityBridge`,
-    `LerayProjectorConstructive`), исключая дублирование аналитических гипотез. -/
-theorem construct_unified_system_from_modules
-    (p : GrandUnifiedNavierStokes.PlanckFluidConstants)
-    (L a v0 v_core dC : ℝ)
-    (poissonSolver : (GrandUnifiedNavierStokes.Vec3 → GrandUnifiedNavierStokes.Vec3) →
-                     (GrandUnifiedNavierStokes.Vec3 → ℝ))
-    (u : GrandUnifiedNavierStokes.VelocityField)
-    (ω dω_dt rhs_vec stretch_vec : GrandUnifiedNavierStokes.VorticityField)
-    (E' D' H2 sqrtH2 stretch stretch_H1 nonlin_H1 diss phi_min_sq grad_u_linfty : ℝ → ℝ)
-    (C_CZ int_diss C_agmon BKM_crit : ℝ)
+theorem construct_and_verify_geometric_zeta_bridge
+    (L : ℝ)
+    (poissonSolver : (Vec3 → Vec3) → (Vec3 → ℝ))
+    (u : VelocityField)
+    (ω dω_dt stretch_vec advect_vec conf_lap_vec : VorticityField)
+    (φ : ℝ → Vec3 → ℝ)
+    (E' stretch h2_energy_norm : ℝ → ℝ)
+    (C_BS nu kappa int_diss h2_budget BKM_crit T δ₀ : ℝ)
     (Hm_norm_sq Hm_deriv : ℕ → ℝ → ℝ)
     (C_kato : ℕ → ℝ)
-    (hL_pos : 0 < L) (ha_pos : 0 < a) (hdC_pos : 0 < dC)
-    (h_agmon_nonneg : 0 ≤ C_agmon)
-    (dilaton_stiffness : 4 * v0 ^ 2 * p.l_P ^ 2 ≤ 3 * dC)
-    (dilaton_energy : 4 * v_core ^ 2 * a ^ 2 * p.l_P ^ 2 + 4 * dC * p.l_P ^ 2 =
-                      4 * v0 ^ 2 * a ^ 2 * p.l_P ^ 2 + dC * a ^ 2)
-    (cbs_planck_bound : (2 * C_CZ) ≤ p.l_P ^ 2 * (1 / L ^ 2))
-    (h_solver : NavierStokesLerayConstructive.CubePoissonSolver
-      (GrandUnifiedNavierStokes.Cube3 L) poissonSolver)
-    (rhs_smooth : ∀ s : ℝ, ContDiff ℝ 1 (rhs_vec s))
-    (pde_evolution : ∀ s : ℝ,
-      dω_dt s = GrandUnifiedNavierStokes.explicitLerayProj poissonSolver (rhs_vec s))
-    (energy_balance : ∀ s : ℝ, E' s + diss s = stretch s)
-    (poincare_3d_cube : ∀ s : ℝ,
-      (1 / L ^ 2) * GrandUnifiedNavierStokes.enstrophyCube L ω s ≤
-      GrandUnifiedNavierStokes.palinstrophyCube L ω s)
-    (stretch_def : ∀ s : ℝ,
-      stretch s = NavierStokesBiotSavartBridge.totalStretchingCube L ω stretch_vec s)
-    (h_bs_data : NavierStokesBiotSavartBridge.BiotSavartCubeData L C_CZ ω stretch_vec grad_u_linfty)
-    (conformal_factor : ∀ s : ℝ,
-      1 + GrandUnifiedNavierStokes.criticalHydroKappa p *
-        (GrandUnifiedNavierStokes.enstrophyCube L ω s *
-         Real.log (1 + GrandUnifiedNavierStokes.enstrophyCube L ω s)) ≤ phi_min_sq s)
-    (diss_coercivity : ∀ s : ℝ,
-      (p.nu * phi_min_sq s) * GrandUnifiedNavierStokes.palinstrophyCube L ω s ≤ diss s)
-    (hH2_nonneg : ∀ s : ℝ, 0 ≤ H2 s)
-    (sqrtH2_sq : ∀ s : ℝ, (sqrtH2 s) ^ 2 = H2 s)
-    (palinstrophy_balance : ∀ s : ℝ, D' s + p.nu * phi_min_sq s * H2 s ≤ stretch_H1 s)
-    (trilinear_holder_H1 : ∀ s : ℝ, stretch_H1 s ≤ sqrtH2 s * nonlin_H1 s)
-    (conformal_suppression_H1 : ∀ s : ℝ,
-      (nonlin_H1 s) ^ 2 ≤ (1 / 4 : ℝ) * (p.nu * phi_min_sq s) ^ 2 * H2 s)
-    (agmon_bound : ∀ T : ℝ,
-      GrandUnifiedNavierStokes.bkmCubeIntegral L ω T ≤
-      C_agmon * (GrandUnifiedNavierStokes.enstrophyCube L ω T + int_diss + (∫ s in (0 : ℝ)..T, H2 s)))
-    (diss_budget : int_diss ≤ GrandUnifiedNavierStokes.enstrophyCube L ω 0)
+    (hL_pos : 0 < L) (h_nu : 0 ≤ nu) (h_kappa : 0 ≤ kappa) (hT : 0 ≤ T) (hδ₀ : 0 < δ₀)
+    (local_stabilization_threshold : C_BS ≤ nu * kappa)
+    (h_solver : NavierStokesLerayConstructive.CubePoissonSolver (Cube3 L) poissonSolver)
+    (h_leray_cube : LerayProjectorCube L (NavierStokesLerayConstructive.explicitLerayProj poissonSolver))
+    (pde_system : ProjectedConformalVorticityPDE L
+      (NavierStokesLerayConstructive.explicitLerayProj poissonSolver)
+      ω dω_dt stretch_vec advect_vec conf_lap_vec nu)
+    (int_grad : ∀ s : ℝ, IntegrableOn (fun x => ‖fderiv ℝ (ω s) x‖ ^ 2) (Cube3 L))
+    (int_weighted : ∀ s : ℝ, IntegrableOn
+      (fun x => localVorticityDensity ω s x * ‖fderiv ℝ (ω s) x‖ ^ 2) (Cube3 L))
+    (int_conf : ∀ s : ℝ, IntegrableOn
+      (fun x => (φ s x) ^ 2 * ‖fderiv ℝ (ω s) x‖ ^ 2) (Cube3 L))
+    (energy_balance : ∀ s : ℝ, E' s + localConformalDissipation L nu φ ω s = stretch s)
+    (local_conformal_metric : ∀ (s : ℝ) (x : Vec3), x ∈ Cube3 L →
+      1 + kappa * localVorticityDensity ω s x ≤ (φ s x) ^ 2)
+    (local_biot_savart_bound : ∀ s : ℝ,
+      stretch s ≤ C_BS * weightedPalinstrophyCube L ω s)
+    (spectral_linfty_bound : ∀ (t : ℝ) (x : Vec3), x ∈ Cube3 L →
+      ‖ω t x‖ ≤ Real.sqrt epsteinZeta3D * h2_energy_norm t)
+    (time_h2_budget : ∀ τ : ℝ,
+      (∫ t in (0 : ℝ)..τ, h2_energy_norm t) ≤ enstrophyCube L ω τ + int_diss + h2_budget)
+    (diss_budget : int_diss ≤ enstrophyCube L ω 0)
     (bkm_crit_bound :
-      C_agmon * (GrandUnifiedNavierStokes.enstrophyCube L ω 0 +
-                 GrandUnifiedNavierStokes.enstrophyCube L ω 0 +
-                 (2 / p.nu) * GrandUnifiedNavierStokes.palinstrophyCube L ω 0) ≤ BKM_crit)
-    (h_sup_cont : ∀ (T : ℝ) (t : ℝ), t ∈ uIcc 0 T →
-      HasDerivAt (fun τ => ∫ s in (0 : ℝ)..τ,
+      Real.sqrt epsteinZeta3D * (enstrophyCube L ω 0 + enstrophyCube L ω 0 + h2_budget) ≤ BKM_crit)
+    (h_sup_cont : ∀ (τ : ℝ) (t : ℝ), t ∈ uIcc 0 τ →
+      HasDerivAt (fun r => ∫ s in (0 : ℝ)..r,
         (⨆ x : NavierStokesBKMBridge.Cube3 L, ‖ω s x.1‖))
         (⨆ x : NavierStokesBKMBridge.Cube3 L, ‖ω t x.1‖) t)
-    (h_cascade : ∀ T : ℝ, 0 ≤ T →
-      NavierStokesBKMBridge.BKMSobolevCascade L u ω T Hm_norm_sq Hm_deriv C_kato) :
-    Summable NavierStokesEpsteinZeta.epsteinTerm ∧
-    GrandUnifiedNavierStokes.GrandUnifiedPlanckSystem p L a v0 v_core dC
-      poissonSolver u ω dω_dt rhs_vec
-      E' D' H2 sqrtH2 stretch stretch_H1 nonlin_H1 diss phi_min_sq
-      (2 * C_CZ) int_diss C_agmon BKM_crit := by
-  refine ⟨NavierStokesEpsteinZeta.summable_epsteinTerm, ?_⟩
-  exact {
-    hL_pos := hL_pos
-    ha_pos := ha_pos
-    hdC_pos := hdC_pos
-    h_agmon_nonneg := h_agmon_nonneg
-    dilaton_stiffness := dilaton_stiffness
-    dilaton_energy := dilaton_energy
-    cbs_planck_bound := cbs_planck_bound
-    poisson_smooth := fun s => h_solver.solver_smooth (rhs_vec s) (rhs_smooth s)
-    poisson_solves := fun s x hx => h_solver.solves_poisson (rhs_vec s) x (rhs_smooth s) hx
-    rhs_smooth := rhs_smooth
-    pde_evolution := pde_evolution
-    energy_balance := energy_balance
-    poincare_3d_cube := poincare_3d_cube
-    biot_savart_log := fun s => by
-      rw [stretch_def s]
-      exact NavierStokesBiotSavartBridge.derive_biot_savart_log_bound L C_CZ ω stretch_vec grad_u_linfty h_bs_data s
-    conformal_factor := conformal_factor
-    diss_coercivity := diss_coercivity
-    hH2_nonneg := hH2_nonneg
-    sqrtH2_sq := sqrtH2_sq
-    palinstrophy_balance := palinstrophy_balance
-    trilinear_holder_H1 := trilinear_holder_H1
-    conformal_suppression_H1 := conformal_suppression_H1
-    agmon_bound := agmon_bound
-    diss_budget := diss_budget
-    bkm_crit_bound := bkm_crit_bound
-    bkm_criterion := fun T h_bkm => by
-      by_cases hT : 0 ≤ T
+    (h_cascade : ∀ τ : ℝ, 0 ≤ τ →
+      NavierStokesBKMBridge.BKMSobolevCascade L u ω τ Hm_norm_sq Hm_deriv C_kato)
+    (h_deriv : ∀ s ∈ uIcc 0 T, HasDerivAt (enstrophyCube L ω) (E' s) s)
+    (h_int : IntervalIntegrable E' volume 0 T)
+    (h_h2_int : IntervalIntegrable h2_energy_norm volume 0 T)
+    (h_sup_int : IntervalIntegrable (fun t => ⨆ x : Cube3 L, ‖ω t x.1‖) volume 0 T) :
+    Summable NavierStokesEpsteinZeta.epsteinTerm ∧ NavierStokesLerayConstructive.CubePoissonSolver (Cube3 L) poissonSolver ∧
+    LerayProjectorCube L (NavierStokesLerayConstructive.explicitLerayProj poissonSolver) ∧
+    (∀ s : ℝ, ∀ x ∈ Cube3 L, div (dω_dt s) x = 0) ∧
+    enstrophyCube L ω T ≤ enstrophyCube L ω 0 ∧
+    IsSmoothSolutionOnCube L u T ∧
+    ∃ k : ℕ, T ≤ (k : ℝ) * δ₀ := by
+  have h_zeta_sum : Summable NavierStokesEpsteinZeta.epsteinTerm :=
+    NavierStokesEpsteinZeta.summable_epsteinTerm
+  
+  let g_sys : GeometricZetaConformalSystem L
+      (NavierStokesLerayConstructive.explicitLerayProj poissonSolver)
+      u ω dω_dt stretch_vec advect_vec conf_lap_vec
+      φ E' stretch h2_energy_norm C_BS nu kappa int_diss h2_budget BKM_crit := {
+    hL_pos := hL_pos, h_nu := h_nu, h_kappa := h_kappa,
+    local_stabilization_threshold := local_stabilization_threshold,
+    pde_system := pde_system,
+    int_grad := int_grad, int_weighted := int_weighted, int_conf := int_conf,
+    energy_balance := energy_balance,
+    local_conformal_metric := local_conformal_metric,
+    local_biot_savart_bound := local_biot_savart_bound,
+    zeta_summable := h_zeta_sum,
+    spectral_linfty_bound := spectral_linfty_bound,
+    time_h2_budget := time_h2_budget,
+    diss_budget := diss_budget,
+    bkm_crit_bound := bkm_crit_bound,
+    bkm_criterion := fun τ h_bkm => by
+      by_cases hτ : 0 ≤ τ
       · exact NavierStokesBKMBridge.derive_bkm_criterion_from_gronwall
-          L u ω T BKM_crit hT Hm_norm_sq Hm_deriv C_kato (h_sup_cont T) (h_cascade T hT) h_bkm
-      · push Not at hT
-        unfold GrandUnifiedNavierStokes.IsSmoothSolutionOnCube
+          L u ω τ BKM_crit hτ Hm_norm_sq Hm_deriv C_kato (h_sup_cont τ) (h_cascade τ hτ) h_bkm
+      · push Not at hτ
+        unfold IsSmoothSolutionOnCube
         intro pt hp
         exfalso
         linarith [hp.1.1, hp.1.2]
   }
+  have h_res := master_geometric_zeta_regularity L
+    (NavierStokesLerayConstructive.explicitLerayProj poissonSolver)
+    u ω dω_dt stretch_vec advect_vec conf_lap_vec
+    φ E' stretch h2_energy_norm C_BS nu kappa int_diss h2_budget BKM_crit T δ₀
+    hT hδ₀ g_sys h_deriv h_int h_h2_int h_sup_int
+  exact ⟨h_zeta_sum, h_solver, h_leray_cube, h_res⟩
 
 end NavierStokesMainLinkage
 
-#print axioms NavierStokesMainLinkage.construct_unified_system_from_modules
-#eval IO.println "🔗 ВЕРТИКАЛЬНАЯ СШИВКА ЗАВЕРШЕНА: Модули напрямую соединены в единую цепь!"
+#print axioms NavierStokesMainLinkage.construct_and_verify_geometric_zeta_bridge
