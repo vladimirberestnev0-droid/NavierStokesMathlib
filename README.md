@@ -18,7 +18,7 @@
 ![Спектр эха первичных гравитационных волн](figures/gw_planck_echo_spectrum.png)
 
 ## Архитектура репозитория (4 слоя)
-* NavierStokesMathlib/Layer1_Foundations/ — 1D/3D неравенства Пуанкаре на кубе $[0, L]^3$, ряд Эпштейна $Z_3(2)$, вложение Соболева — Гальярдо — Ниренберга, $\operatorname{div}(\operatorname{rot} u) = 0$.
+* NavierStokesMathlib/Layer1_Foundations/ — 1D/3D неравенства Пуанкаре на кубе $[0, L]^3$, ряд Эпштейна $Z_3(2)$, вложение Соболева — Гальярдо — Ниренберга, $\mathrm{div}(\mathrm{rot} u) = 0$.
 * NavierStokesMathlib/Layer2_SpectralGalerkin/ — конструктивный проектор Лере — Гельмгольца, оценки Като — Понсе, существование и сходимость приближений Галёркина при $N \to \infty$.
 * NavierStokesMathlib/Layer3_ConformalRegularity/ — подавление $H^1$-нелинейности, закрытый $H^2$-бюджет палинстрофии, критерий Била — Като — Майды и глобальная $C^\infty$-гладкость.
 * NavierStokesMathlib/Layer4_RicciEinsteinPlanck/ — 1-петлевое действие, барьер потока Риччи, отскок Эйнштейна, дискретный квантовый лапласиан, обобщённый второй закон термодинамики и верховный мост GrandSubPlanckianBridge.lean.
