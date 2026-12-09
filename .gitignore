@@ -1,1 +1,4 @@
 /.lake
+
+.lake/
+__pycache__/

@@ -5,8 +5,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.FourierSobolevCube
-import NavierStokesMathlib.FourierKatoPonce
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSobolevCube
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierKatoPonce
 
 open Real Set Filter Topology NavierStokesFourierSobolev NavierStokesFourierKatoPonce
 

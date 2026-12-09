@@ -2,9 +2,9 @@ import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
-import NavierStokesMathlib.FourierSobolevCube
-import NavierStokesMathlib.GalerkinLimitN
-import NavierStokesMathlib.FourierSpatialSynthesis
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSobolevCube
+import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinLimitN
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSpatialSynthesis
 
 open Real Set Filter Topology MeasureTheory intervalIntegral NavierStokesFourierSobolev
 

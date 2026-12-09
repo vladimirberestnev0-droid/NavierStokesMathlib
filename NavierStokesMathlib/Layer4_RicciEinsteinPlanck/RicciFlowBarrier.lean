@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.Core
+import NavierStokesMathlib.Layer1_Foundations.Core
 
 open Real MeasureTheory intervalIntegral Set
 

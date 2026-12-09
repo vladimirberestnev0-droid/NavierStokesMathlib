@@ -6,9 +6,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.Core
-import NavierStokesMathlib.EpsteinZeta3D
-import NavierStokesMathlib.FourierSobolevCube
+import NavierStokesMathlib.Layer1_Foundations.Core
+import NavierStokesMathlib.Layer1_Foundations.EpsteinZeta3D
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSobolevCube
 
 open Real Set Filter Topology NavierStokesFourierSobolev
 

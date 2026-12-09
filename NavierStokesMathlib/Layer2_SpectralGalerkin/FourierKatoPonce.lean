@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.FourierSobolevCube
+import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSobolevCube
 
 open Real NavierStokesFourierSobolev
 

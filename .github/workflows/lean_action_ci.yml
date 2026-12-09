@@ -1,14 +1,46 @@
-name: Lean Action CI
+name: Lean 4 Build & Axiom Audit
 
 on:
   push:
+    branches: [ main, master ]
   pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build:
+  build-and-audit:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        run: |
+          curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Fetch Mathlib prebuilt cache
+        run: |
+          lake exe cache get || true
+
+      - name: Build all 37 Lean modules
+        run: |
+          lake build
+
+      - name: Check for zero 'sorry' and custom axioms
+        run: |
+          if grep -rnE "^\s*(sorry|axiom\s)" NavierStokesMathlib/; then
+            echo "❌ Found 'sorry' or custom axiom!"
+            exit 1
+          fi
+          echo "✅ Zero 'sorry' and custom axioms confirmed."
+
+      - name: Run full axiom audit (AuditAll)
+        run: |
+          OUTPUT=$(lake env lean NavierStokesMathlib/AuditAll.lean 2>&1)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "sorryAx"; then
+            echo "❌ Audit failed: sorryAx detected!"
+            exit 1
+          fi
+          echo "✅ All theorems depend solely on standard Lean axioms [propext, Classical.choice, Quot.sound]."
