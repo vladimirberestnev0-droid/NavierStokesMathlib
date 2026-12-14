@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -125,7 +126,35 @@ theorem explicitLeray_fixes_solenoidal
   rw [h_solver.zero_on_solenoidal ω h_div]
   simp [fderiv_zero]
 
+/-- ТЕОРЕМА 5 (Спектральная соленоидальность проектора Лере на кубе [0, L]³):
+    Для любого C¹-поля `v` с H²-регулярностью дивергенции явный спектральный проектор Лере
+    `explicitLerayProj (spectralPoissonSolver L) v` строго бездивергентен внутри куба! -/
+theorem spectralLeray_projects_to_solenoidal
+    (L : ℝ) (hL : 0 < L)
+    (v : Vec3 → Vec3) (hv_c1 : ContDiff ℝ 1 v)
+    (hv_h2 : NavierStokesSpectralPoissonWitness.SpectralH2Divergence L v)
+    (x : Vec3) (hx : x ∈ NavierStokesSpectralPoissonWitness.Cube3 L) :
+    div (explicitLerayProj (NavierStokesSpectralPoissonWitness.spectralPoissonSolver L) v) x = 0 := by
+  have h_sol := NavierStokesSpectralPoissonWitness.spectralCubePoissonSolver L hL
+  unfold explicitLerayProj
+  rw [div_sub_grad_eq v (NavierStokesSpectralPoissonWitness.spectralPoissonSolver L v)
+        hv_c1 (h_sol.solver_smooth v hv_h2) x]
+  have h_lap : laplacianScalar (NavierStokesSpectralPoissonWitness.spectralPoissonSolver L v) x = div v x :=
+    h_sol.solves_poisson v x hv_h2 hx
+  rw [h_lap, sub_self]
 
+/-- ТЕОРЕМА 6 (Неподвижность соленоидальных полей для спектрального проектора Лере):
+    Если `div ω = 0` на `[0, L]³`, то `explicitLerayProj (spectralPoissonSolver L) ω = ω`. -/
+theorem spectralLeray_fixes_solenoidal
+    (L : ℝ) (hL : 0 < L)
+    (ω : Vec3 → Vec3)
+    (h_div : ∀ x ∈ NavierStokesSpectralPoissonWitness.Cube3 L, div ω x = 0) :
+    explicitLerayProj (NavierStokesSpectralPoissonWitness.spectralPoissonSolver L) ω = ω := by
+  have h_sol := NavierStokesSpectralPoissonWitness.spectralCubePoissonSolver L hL
+  ext x i
+  unfold explicitLerayProj gradScalar partialDeriv
+  rw [h_sol.zero_on_solenoidal ω h_div]
+  simp [fderiv_zero]
 end NavierStokesLerayConstructive
 
 #print axioms NavierStokesLerayConstructive.explicitLeray_projects_to_solenoidal

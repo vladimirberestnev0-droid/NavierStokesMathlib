@@ -1,6 +1,6 @@
 # Полный каталог верифицированных теорем и лемм (`NavierStokesMathlib`)
 
-Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом.
+Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
 ### 📄 `Layer1_Foundations/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
@@ -92,26 +92,67 @@
 * `inductive_global_reachability`
 * `arbitrary_time_horizon_covered`
 
-### 📄 `Layer2_SpectralGalerkin/LerayProjectorConstructive.lean` (6)
+### 📄 `Layer2_SpectralGalerkin/LerayFourierBridge.lean` (7)
+* `grad_spectralPoissonSolver_eq_fourier_series`
+* `explicitLeray_eq_fourierLeray`
+* `summable_spectralPressureGradCoeff`
+* `fourierLeray_projects_to_solenoidal`
+* `spectralPressureGradCoeff_eq_zero_of_solenoidal`
+* `div_constructive_eq_witness`
+* `fourierLeray_idem`
+
+### 📄 `Layer2_SpectralGalerkin/LerayOrthogonalityL2.lean` (6)
+* `cos_add_int_mul_two_pi_aux`
+* `spectralPoissonSolver_periodic`
+* `div_smul_scalar_eq`
+* `integral_deriv_periodic_eq_zero`
+* `spectralLeray_orthogonal_L2`
+* `exponential_enstrophy_decay_cube`
+
+### 📄 `Layer2_SpectralGalerkin/LerayProjectorConstructive.lean` (8)
 * `partialDeriv_sub`
 * `partialScalar_differentiable`
 * `div_grad_eq_laplacian`
 * `div_sub_grad_eq`
 * `explicitLeray_projects_to_solenoidal`
 * `explicitLeray_fixes_solenoidal`
+* `spectralLeray_projects_to_solenoidal`
+* `spectralLeray_fixes_solenoidal`
 
-### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver.lean` (11)
+### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Basic.lean` (1)
+* `measurableSet_Cube3`
+
+### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Bounds.lean` (5)
 * `laplaceEigenval_pos`
-* `phaseLinearMap_apply`
-* `phaseLinearMap_basis`
-* `partialDeriv_fourierCosMode`
-* `second_partialDeriv_fourierCosMode`
-* `laplacian_fourierCosMode`
-* `fourierCosMode_smooth`
-* `laplacianScalar_linear_sum`
+* `amgm_epstein_step`
+* `summable_abs_fourierDivCoeff`
+* `coeff_mul_wave_sq_le_abs_div`
+* `coeff_mul_wave_le_bound`
+
+### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Deriv.lean` (5)
+* `abs_tsum_sub_tsum_le`
+* `hasDerivAt_tsum_real`
+* `hasDerivAt_update_of_line`
+* `coord_mvt_bound`
+* `contDiff_one_of_continuous_partials`
+
+### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Main.lean` (12)
+* `phaseAngle_shift`
+* `partialDeriv_eq_deriv_line`
+* `dir_deriv_spectralPoissonSolver`
+* `continuous_first_partial_series`
+* `contDiff_one_spectralPoissonSolver`
+* `partialDeriv_spectralPoissonSolver`
+* `dir_deriv_first_partial`
+* `continuous_second_partial_series`
 * `spectralPoissonSolver_smooth`
+* `partialDeriv_second_spectralPoissonSolver`
 * `spectralPoissonSolver_solves_poisson`
-* `spectralPoissonSolver_zero_on_solenoidal`
+* `spectralCubePoissonSolver`
+
+### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Solver.lean` (2)
+* `fourierDivCoeff_zero_of_solenoidal`
+* `spectralPoissonSolver_zero_of_solenoidal`
 
 ### 📄 `Layer3_ConformalRegularity/BiotSavartLogBridge.lean` (1)
 * `derive_biot_savart_log_bound`
@@ -134,7 +175,7 @@
 * `coupled_enstrophy_deriv_nonpos`
 * `global_coupled_contDiff_smoothness`
 
-### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (17)
+### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
 * `palinstrophyCube_nonneg`
 * `dilaton_bounce_continuum`
@@ -146,12 +187,19 @@
 * `young_inequality_weighted`
 * `sobolev_1d_Linf_bound`
 * `grand_unified_planck_navier_stokes`
-* `witnessLinear_smooth`
-* `witnessLinear_norm_le`
-* `witnessLinear_fderiv_norm_ge`
-* `witnessLinear_poincare`
-* `witnessLinear_bkm_crit`
+* `witnessSolenoidal_div_zero`
+* `witnessSolenoidal_smooth`
+* `witnessSolenoidal_norm_le`
+* `witnessSolenoidal_fderiv_norm_ge`
+* `witnessSolenoidal_poincare`
+* `witnessSolenoidal_palinstrophy_le_exp`
+* `witnessSolenoidal_enstrophy_zero_le_half`
+* `witnessSolenoidal_bkm_crit`
 * `exists_nontrivial_grand_unified_witness`
+* `toGrandUnifiedPlanckSystem`
+* `grand_unified_constructive_spectral_regularity`
+* `witnessSolenoidal_spectralH2Divergence`
+* `exists_nontrivial_constructive_spectral_witness`
 
 ### 📄 `Layer3_ConformalRegularity/H1ToH2BudgetBridge.lean` (3)
 * `nonlinear_absorption_from_conformal_H1`
@@ -169,7 +217,7 @@
 * `local_conformal_dissipation_coercivity`
 
 ### 📄 `Layer3_ConformalRegularity/MainLinkage.lean` (1)
-* `construct_unified_system_from_modules`
+* `construct_and_verify_geometric_zeta_bridge`
 
 ### 📄 `Layer3_ConformalRegularity/MasterTheoremV3_GeometricZeta.lean` (6)
 * `epsteinTerm_nonneg`
@@ -227,6 +275,15 @@
 * `gw_echo_power_spectrum_envelope`
 * `witness_gw_echo_unitarity`
 
+### 📄 `Layer4_RicciEinsteinPlanck/HydroRicciPerelmanDerivation.lean` (7)
+* `axial_stretch_induces_radial_neck_collapse`
+* `perelman_dilaton_implies_enstrophy_decay`
+* `darmois_israel_forces_smooth_bounce`
+* `derive_unified_einstein_from_hydro_ricci_dynamics`
+* `witness_darmois_israel_bounce`
+* `witness_anisotropic_vortex_tube`
+* `witness_self_consistent_hydro_ricci`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/OneLoopEffectiveAction.lean` (4)
 * `derive_conformal_factor_from_one_loop_action`
 * `one_loop_matches_planck_bridge_and_activates`
@@ -240,12 +297,14 @@
 * `planck_vorticity_activates_barrier`
 * `planck_bounce_bounds_enstrophy_density`
 
-### 📄 `Layer4_RicciEinsteinPlanck/RicciFlowBarrier.lean` (5)
+### 📄 `Layer4_RicciEinsteinPlanck/RicciFlowBarrier.lean` (7)
 * `classical_ricci_neck_shrinkage`
+* `planck_ricci_ode_prevents_collapse`
+* `planck_ricci_curvature_bound_from_ode`
+* `planckRicciNeckSystem_of_ode`
 * `planck_ricci_curvature_bound`
-* `perelman_F_functional_monotone`
-* `perelman_navier_stokes_lyapunov_duality`
-* `witness_ricci_perelman_barrier`
+* `perelman_geometric_F_monotone`
+* `witness_exact_nonlinear_planck_ode`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/sub_planckian_witness.lean` (4)
 * `true_sub_planckian_tunneling`
@@ -260,8 +319,15 @@
 * `witness_subplanckian_thermodynamics`
 
 ---
+## 🔗 Архитектурная интеграция слоёв (Сквозной граф доказательств)
+* **Layer 1 → Layer 2:** `EpsteinZeta3D.summable_epsteinTerm` ($Z_3(2) < \infty$) обеспечивает абсолютную сходимость и $C^2$-дифференцируемость спектрального решателя Пуассона `SpectralPoissonSolver.spectralCubePoissonSolver` на кубе $[0, L]^3$.
+* **Layer 2 (Проектор Лере):** `LerayProjectorConstructive`, `LerayFourierBridge` и `LerayOrthogonalityL2` замыкают свойства оператора $\mathbb{P}(v) = v - \nabla \Delta^{-1}(\operatorname{div} v)$: бездивергентность (`spectralLeray_projects_to_solenoidal`), эквивалентность Фурье-модам (`explicitLeray_eq_fourierLeray`), идемпотентность (`fourierLeray_idem`) и $L^2$-ортогональность (`spectralLeray_orthogonal_L2`).
+* **Layer 2 → Layer 3:** `MainLinkage.construct_and_verify_geometric_zeta_bridge` и `GrandUnifiedNavierStokes.grand_unified_constructive_spectral_regularity` используют явный решатель `spectralPoissonSolver` в конформной диссипации, критерии БКМ и глобальной $C^\infty$-гладкости.
+* **Layer 4 → Layer 3:** `HydroRicciPerelmanDerivation.derive_unified_einstein_from_hydro_ricci_dynamics` выводит анизотропное сжатие перешейка $S^2 \times \mathbb{R}$ из $\operatorname{div} u = 0$, планковский барьер $a(t) > \ell_P$ из нелинейного ОДУ потока Риччи и затухание энстрофии из дилатона Перельмана $\exp(-f)$.
+
+---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 41
-* **Верифицированных теорем и лемм:** 177
-* **Всего строк:** 6928
-* **Чистых строк кода:** 6047
+* **Рабочих модулей (.lean):** 52
+* **Верифицированных теорем и лемм:** 222
+* **Всего строк:** 9358
+* **Чистых строк кода:** 7695

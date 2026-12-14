@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.PSeries
@@ -97,6 +98,8 @@ noncomputable def weightedPalinstrophyCube
 /-- Проектор Лере — Гельмгольца ℙ на пространство бездивергентных полей -/
 structure LerayProjectorCube (L : ℝ) (lerayProj : (Vec3 → Vec3) → (Vec3 → Vec3)) : Prop where
   projects_to_solenoidal : ∀ (v : Vec3 → Vec3) (x : Vec3),
+    ContDiff ℝ 1 v →
+    NavierStokesSpectralPoissonWitness.SpectralH2Divergence L v →
     x ∈ Cube3 L → div (lerayProj v) x = 0
   fixes_solenoidal : ∀ (ω_s : Vec3 → Vec3),
     (∀ x ∈ Cube3 L, div ω_s x = 0) → lerayProj ω_s = ω_s
@@ -110,6 +113,9 @@ structure ProjectedConformalVorticityPDE
   pde_projected_evolution : ∀ (s : ℝ) (x : Vec3),
     dω_dt s x = lerayProj (fun y => stretch_vec s y - advect_vec s y + nu • conf_lap_vec s y) x
   omega_solenoidal : ∀ (s : ℝ) (x : Vec3), x ∈ Cube3 L → div (ω s) x = 0
+  rhs_c1 : ∀ s : ℝ, ContDiff ℝ 1 (fun y => stretch_vec s y - advect_vec s y + nu • conf_lap_vec s y)
+  rhs_h2 : ∀ s : ℝ, NavierStokesSpectralPoissonWitness.SpectralH2Divergence L
+    (fun y => stretch_vec s y - advect_vec s y + nu • conf_lap_vec s y)
 
 /-- Сохранение соленоидальности эволюции при неоднородном конформном факторе φ(s, x)² -/
 theorem time_deriv_preserves_solenoidal
@@ -123,7 +129,7 @@ theorem time_deriv_preserves_solenoidal
     ext y i
     exact congr_fun (h_pde.pde_projected_evolution s y) i
   rw [h_eq]
-  exact h_pde.h_leray.projects_to_solenoidal _ x hx
+  exact h_pde.h_leray.projects_to_solenoidal _ x (h_pde.rhs_c1 s) (h_pde.rhs_h2 s) hx
 
 /-- Коэрцитивность локального интеграла конформной диссипации -/
 theorem local_conformal_dissipation_coercivity
