@@ -80,6 +80,6 @@ py simulations/parameter_free_predictions.py
   publisher    = {Zenodo},
   version      = {v1.0.1},
   doi          = {10.5281/zenodo.25236700},
-  url          = {https://doi.org}
+  url          = {[https://doi.org](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)}
 }
 ```
