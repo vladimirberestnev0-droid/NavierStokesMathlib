@@ -39,6 +39,10 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.GrandSubPlanckianBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.H1ToH2BudgetBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinNavierStokesBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.OneLoopEffectiveAction
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCHolonomyBounce
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.BogoliubovParticleCreation
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.SpinNetworkSU2Laplacian
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.RelativisticFluidGravityLimit
 import NavierStokesMathlib
 
 open NavierStokesLerayConstructive
@@ -67,7 +71,7 @@ open NavierStokesMathlibDeep
 -- ============================================================
 -- 1. ПРОВЕРКА СТАНДАРТНЫХ АКСИОМ (через #print axioms)
 -- ============================================================
--- Примечание: мы проверяем 20 ключевых теорем.
+-- Примечание: проверяем ключевые теоремы Слоёв 1–4.
 -- Если в выводе есть только [propext, Classical.choice, Quot.sound] — всё отлично.
 
 #print axioms NavierStokesLerayConstructive.explicitLeray_projects_to_solenoidal
@@ -92,7 +96,7 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesVectorCalculus.div_curl_eq_zero
 
 -- ============================================================
--- 2. АВТОМАТИЧЕСКАЯ ПРОВЕРКА (через чистый IO)
+-- 2. ПРОВЕРКА ТЕОРЕМ СЛОЯ 3, СЛОЯ 4 И ВЫВОДА ИЗ ПЕРВЫХ ПРИНЦИПОВ
 -- ============================================================
 #print axioms NavierStokesEinsteinBounce.einstein_G00_nonneg
 #print axioms NavierStokesEinsteinBounce.einstein_gravitational_bounce_at_critical_density
@@ -117,9 +121,34 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesDiscreteQuantum.discrete_planck_laplacian_uv_cutoff
 #print axioms NavierStokesGWEchoUnitarity.wronskian_scattering_unitarity
 #print axioms NavierStokesSubPlanckianThermo.generalized_second_law_subplanckian
-#eval IO.println "🔍 АУДИТ АКСИОМ (42 ключевых теорем)"
 
+-- ============================================================
+-- 3. ПРОВЕРКА МОДУЛЕЙ ВЫВОДА ИЗ ПЕРВЫХ ПРИНЦИПОВ (Этапы 1–4)
+-- ============================================================
+#print axioms NavierStokesLQCBounce.lqcCriticalDensity_eq_explicit
+#print axioms NavierStokesLQCBounce.derive_lqc_friedmann_bounce_from_holonomy
+#print axioms NavierStokesLQCBounce.toConformalEinsteinBounceSystem
+#print axioms NavierStokesLQCBounce.witness_lqc_holonomy_bounce
+
+#print axioms NavierStokesBogoliubov.bogoliubov_canonical_relation
+#print axioms NavierStokesBogoliubov.vonNeumann_entropy_hyperbolic_form
+#print axioms NavierStokesBogoliubov.bogoliubov_entropy_strictly_pos
+#print axioms NavierStokesBogoliubov.generalized_second_law_from_bogoliubov
+#print axioms NavierStokesBogoliubov.toSubPlanckianThermoSystem
+#print axioms NavierStokesBogoliubov.witness_bogoliubov_particle_creation
+
+#print axioms NavierStokesSU2SpinNetwork.lqgAreaSpectrum_half_eq_lqcAreaGap
+#print axioms NavierStokesSU2SpinNetwork.su2_tetrahedral_nodeDegree_bound
+#print axioms NavierStokesSU2SpinNetwork.su2_tetrahedral_laplacian_uv_cutoff
+#print axioms NavierStokesSU2SpinNetwork.witness_su2_tetrahedral_laplacian
+
+#print axioms NavierStokesFluidGravityLimit.derive_vorticity_curvature_from_raychaudhuri
+#print axioms NavierStokesFluidGravityLimit.derive_effective_kinematic_viscosity
+#print axioms NavierStokesFluidGravityLimit.derive_conformal_navier_stokes_from_stress_energy
+#print axioms NavierStokesFluidGravityLimit.fluid_gravity_limit_implies_layer3_coercivity
+#print axioms NavierStokesFluidGravityLimit.witness_relativistic_fluid_gravity_limit
+
+#eval IO.println "🔍 АУДИТ АКСИОМ (58 ключевых теорем и свидетелей)"
 #eval IO.println "Если выше в выводе нет 'sorryAx' или пользовательских аксиом,"
 #eval IO.println "то все доказательства чисты (зависят только от 3 стандартных)."
-
 #eval IO.println "🏁 АУДИТ ЗАВЕРШЁН. Проверьте вывод выше!"

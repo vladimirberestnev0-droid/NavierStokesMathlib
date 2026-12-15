@@ -243,6 +243,55 @@ theorem summable_epsteinTerm : Summable epsteinTerm := by
     _ ≤ ∑' n : ℕ, 54 * (1 / (n : ℝ) ^ 2) :=
         h_maj_summable.sum_le_tsum (Finset.Icc 1 N) (fun n _ => by positivity)
 
+/-- Вспомогательная лемма: 6 осевых узлов первой оболочки `(±1, 0, 0)`, `(0, ±1, 0)`, `(0, 0, ±1)`
+    лежат в `latticeShell 1` и каждый даёт вклад `epsteinTerm = 1`. -/
+lemma shell_one_ge_six :
+    (6 : ℝ) ≤ ∑ j ∈ latticeShell 1, epsteinTerm j := by
+  let e0p : Lattice3 := ![1, 0, 0]
+  let e0m : Lattice3 := ![-1, 0, 0]
+  let e1p : Lattice3 := ![0, 1, 0]
+  let e1m : Lattice3 := ![0, -1, 0]
+  let e2p : Lattice3 := ![0, 0, 1]
+  let e2m : Lattice3 := ![0, 0, -1]
+  let axes : Finset Lattice3 := {e0p, e0m, e1p, e1m, e2p, e2m}
+  have h_sub : axes ⊆ latticeShell 1 := by
+    intro j hj
+    rw [mem_latticeShell_iff]
+    simp only [axes, Finset.mem_insert, Finset.mem_singleton] at hj
+    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [e0p, e0m, e1p, e1m, e2p, e2m, shellRadius]
+  have h_val : ∀ j ∈ axes, (1 : ℝ) = epsteinTerm j := by
+    intro j hj
+    simp only [axes, Finset.mem_insert, Finset.mem_singleton] at hj
+    rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals
+      unfold epsteinTerm
+      rw [if_neg (by intro h; have := congr_fun h 0; have := congr_fun h 1; have := congr_fun h 2; simp [e0p, e0m, e1p, e1m, e2p, e2m] at *)]
+      simp [e0p, e0m, e1p, e1m, e2p, e2m, latticeNormSq]
+  have h_card : axes.card = 6 := by
+    dsimp [axes, e0p, e0m, e1p, e1m, e2p, e2m]
+    decide
+  calc
+    (6 : ℝ) = ∑ _j ∈ axes, (1 : ℝ) := by simp [h_card]
+    _ = ∑ j ∈ axes, epsteinTerm j := Finset.sum_congr rfl h_val
+    _ ≤ ∑ j ∈ latticeShell 1, epsteinTerm j :=
+        Finset.sum_le_sum_of_subset_of_nonneg h_sub (fun j _ _ => epsteinTerm_nonneg j)
+
+/-- **ТЕОРЕМА О ПОЛОЖИТЕЛЬНОЙ НИЖНЕЙ ГРАНИЦЕ РЯДА ЭПШТЕЙНА:**
+    Для любого числа оболочек `N ≥ 1` частичная сумма 3D дзета-ряда Эпштейна
+    строго ограничена снизу положительной константой `c = 6 > 0`
+    (и, следовательно, полная сумма `Z_3(2) = ∑' k, epsteinTerm k ≥ 6 > 0`). -/
+theorem epsteinTerm_pos_lower_bound :
+    ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N →
+      c ≤ ∑ k ∈ Finset.Icc 1 N, ∑ j ∈ latticeShell k, epsteinTerm j := by
+  refine ⟨6, by norm_num, fun N hN => ?_⟩
+  have h1_mem : 1 ∈ Finset.Icc 1 N := Finset.mem_Icc.mpr ⟨le_rfl, hN⟩
+  calc
+    (6 : ℝ) ≤ ∑ j ∈ latticeShell 1, epsteinTerm j := shell_one_ge_six
+    _ ≤ ∑ k ∈ Finset.Icc 1 N, ∑ j ∈ latticeShell k, epsteinTerm j :=
+        Finset.single_le_sum
+          (fun k _ => Finset.sum_nonneg (fun j _ => epsteinTerm_nonneg j)) h1_mem
+
 end NavierStokesEpsteinZeta
 
 #print axioms NavierStokesEpsteinZeta.summable_epsteinTerm

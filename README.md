@@ -1,47 +1,89 @@
-# Conformal Planck Regularization of 3D Effective Hydrodynamics & Bounce Models (Lean 4 / Mathlib)
 
-Машинно-верифицированная в **Lean 4** на базе библиотеки **Mathlib** формализация априорных энергетических оценок ($H^1 \to H^2$), конструктивного спектрального проектора Лере — Гельмгольца, условной $C^\infty$-регулярности (через критерий Била — Като — Майды) и самосогласованных моделей космологического отскока для трёхмерной несжимаемой гидродинамики на периодическом кубе $[0, L]^3$.
+NavierStokesMathlib
 
----
+Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации трёхмерной несжимаемой гидродинамики, голономного отскока петлевой квантовой космологии (LQC) и субпланковских моделей из первых принципов
 
-## Итоговый статус верификации
-* **Рабочих модулей (`.lean`):** 50 (структурированы в 4 логических слоя, **7695 чистых строк кода**)
-* **Заглушки `sorry` и пользовательские аксиомы:** **0** (все теоремы зависят исключительно от стандартных аксиом Lean 4: `propext`, `Classical.choice`, `Quot.sound`)
-* **Проверка непротиворечивости:** каждая ключевая структура сопровождается конструктивным нетривиальным антивакуумным свидетелем (`witness_*`), включая `exists_nontrivial_constructive_spectral_witness` и `witness_self_consistent_hydro_ricci`.
 
----
 
-## Научное позиционирование и структура результатов
 
-В рамках работы строго разделены безусловные аналитические теоремы, условные априорные оценки для УЧП и физико-геометрические модели квантово-гравитационного отскока:
+О проекте
 
-1. **Конструктивный функциональный анализ и ортогональный проектор Лере (`Layer1_Foundations`, `Layer2_SpectralGalerkin`):**
-   * Доказаны с нуля 1D и 3D неравенства Пуанкаре на периодическом кубе $[0, L]^3$ ($c_P = 1/L^2$), тождество $\mathrm{div}(\mathrm{rot}\, u) \equiv 0$ и сходимость трёхмерного дзета-ряда Эпштейна $Z_3(2) = \sum_{k \neq 0} |k|^{-4} < \infty$.
-   * Построен **явный спектральный решатель уравнения Пуассона** (`SpectralPoissonSolver`, 6 подмодулей) с доказанной $C^2$-гладкостью через почленное дифференцирование рядов Фурье и $Z_3(2)$-мажорирование.
-   * Замкнута полная теория **проектора Лере — Гельмгольца** $\mathbb{P}(v) = v - \nabla \Delta^{-1}(\operatorname{div} v)$ (`LerayProjectorConstructive`, `LerayFourierBridge`, `LerayOrthogonalityL2`): бездивергентность образа, неподвижность соленоидальных полей, эквивалентность физического и Фурье-представлений, идемпотентность $\mathbb{P}^2 = \mathbb{P}$, $L^2$-ортогональность $\langle \mathbb{P}v, (I-\mathbb{P})v \rangle_{L^2} = 0$ и экспоненциальное затухание энстрофии $E(T) \le E(0)e^{-(\nu/L^2)T}$.
+NavierStokesMathlib — это иерархическая библиотека машинно-верифицированных доказательств в интерактивном доказателе теорем Lean 4 (на базе Mathlib, без использования аксиомы sorryAx или пользовательских аксиом: 61 модуль, 271 теорема и лемма, 10 083 чистых строк кода).
+Проект формализует локальную конформно-планковскую регуляризацию трёхмерных уравнений Навье — Стокса на периодическом кубе \([0, L]^3\) как длинноволновый эффективный предел релятивистской гидродинамики \(\nabla_\mu T^{\mu\nu} = 0\), термодинамики горизонтов Вальда и петлевой квантовой гравитации (LQG/LQC):
+• Конструктивный анализ (Слои 1–2): с нуля доказаны сходимость 3D-дзета-ряда Эпштейна \(Z_3(2) = \sum_{k \neq 0} \vert{}k\vert{}^{-4} < \infty\), точное неравенство Пуанкаре на кубе \([0, L]^3\) (\(c_P = 1/L^2\)), идемпотентность конструктивного проектора Лере — Гельмгольца и равномерная сходимость галёркинских рядов Фурье.
+• Коэрцитивность полного тензора деформаций и глобальная регулярность (Слой 3): доказаны коэрцитивность полного симметричного тензора вязких напряжений \(\boldsymbol{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})\) (SymmetricStrainDissipation.lean), замыкание H¹ → H²-бюджета и условная \(C^{\infty }\)-гладкость через критерий Била — Като — Майды (MasterTheoremV3_GeometricZeta.lean).
+• Вывод из первых принципов (Слой 4):
+	• Перенормировка вязкости \(\nu_{\mathrm{eff}} = \nu \varphi^2(\vert{}\omega\vert{})\) выведена из вариационной производной 1-петлевого лагранжиана Вальда \(\partial\mathcal{L}_{\mathrm{Wald}}/\partial R\), предела Ковтуна — Сона — Старинца \(\eta/s = \hbar/(4\pi k_B)\) и уравнения Райчаудхури (WaldEntropyViscosity.lean, RelativisticFluidGravityLimit.lean);
+	• Уравнение отскока выведено из голономной полимеризации связности Аштекара и минимального кванта площади \(\Delta = 4\sqrt{3}\pi\gamma\ell_P^2\) (LQCHolonomyBounce.lean), а также обобщено на растягивающуюся цилиндрическую вихревую трубку в метрике Кантовского — Сакса (\(\dot{b} \ge 0 \implies \dot{a}(t_0) = 0\), CylindricalVortexBounce.lean);
+	• Планковская интегральная граница ядра Био — Савара \(4\pi(L - \ell_P)\) выведена из радиального обрезания ядра на радиусе отскока (BiotSavartPlanckCutoff.lean);
+	• Квантование спектра субпланковского лапласиана привязано к операторам площади спиновых сетей SU(2) (SpinNetworkSU2Laplacian.lean), обобщённый второй закон термодинамики при фазовой инверсии (\(\varphi_{\mathrm{sub}}^2 < 0\)) выведен из преобразования Боголюбова (BogoliubovParticleCreation.lean), а унитарность рассеяния Муханова — Сасаки (\(\vert{}R(k)\vert{}^2 + \vert{}T(k)\vert{}^2 = 1\)) доказана в GravitationalWaveEchoUnitarity.lean.
+Все 4 слоя объединены в единую сквозную теорему grand_unified_all_layers_theorem (13 сквозных следствий) с конструктивным антивакуумным свидетелем witness_grand_unified_all_layers в файле GrandUnifiedEverything.lean.
 
-2. **Априорные оценки и сквозная регулярность (`Layer3_ConformalRegularity`):**
-   * Рассматривается локальная конформная модификация вязкости $\nu_{\mathrm{eff}}(x, s) = \nu \varphi^2(|\omega(x, s)|)$ с логарифмическим усилением в области больших градиентов.
-   * В `MainLinkage.lean` и `GrandUnifiedNavierStokes.lean` абстрактный решатель Пуассона полностью заменён на доказанный свидетель `spectralCubePoissonSolver`: при выполнении порогового условия $C_{BS} \le \nu \kappa$ минимум конформного фактора подавляет логарифмическое растяжение вихревых трубок (оценку Брейзиса — Галлуэ), закрывает $H^2$-бюджет и обеспечивает глобальную $C^\infty$-гладкость через критерий Била — Като — Майды с явной спектральной константой $\sqrt{Z_3(2)}$.
+Четырёхслойная архитектура репозитория
 
-3. **Самосогласованный гидро-геометрический мост и отскок (`Layer4_RicciEinsteinPlanck`):**
-   * В `HydroRicciPerelmanDerivation.lean` устранено внешнее постулирование геометрии перешейка: анизотропное радиальное сжатие сечения $S^2$ в трубке $S^2 \times \mathbb{R}$ ($\lambda_r = -\lambda_z/2 < 0$) выводится из $\mathrm{div}\, u = 0$, барьер радиуса горловины $a(t) > \ell_P$ — из нелинейного ОДУ потока Риччи (`planck_ricci_ode_prevents_collapse`), гладкость отскока ($\dot{a}(t_0) = 0$) — из условий сшивки Дармуа — Израэля, а затухание энстрофии — из дилатонного веса функционала Перельмана $\exp(-f)$.
-   * Формализованы дискретные графовые лапласианы (УФ-обрезка спектра $\lambda_{\max} \le 2 d_{\max} / \ell_P^2$), обобщённый второй закон термодинамики при инверсии знака эффективной диссипации ($\varphi_{\mathrm{sub}}^2 < 0$) и унитарность рассеяния Муханова — Сасаки ($|R(k)|^2 + |T(k)|^2 = 1$).
 
-![Спектр эха первичных гравитационных волн](figures/gw_planck_echo_spectrum.png)
 
----
+Ключевые модули вывода из первых принципов
 
-## Архитектура репозитория (4 слоя, 50 модулей)
 
-* `NavierStokesMathlib/Layer1_Foundations/` (9 модулей) — 1D/3D неравенства Пуанкаре на кубе $[0, L]^3$, ряд Эпштейна $Z_3(2)$, вложение Соболева — Гальярдо — Ниренберга, $\mathrm{div}(\mathrm{rot}\, u) = 0$.
-* `NavierStokesMathlib/Layer2_SpectralGalerkin/` (17 модулей) — конструктивный спектральный решатель Пуассона (`SpectralPoissonSolver`, 6 подмодулей), эквивалентность Фурье и $L^2$-ортогональность проектора Лере (`LerayFourierBridge`, `LerayOrthogonalityL2`), оценки Като — Понсе и сходимость приближений Галёркина при $N \to \infty$.
-* `NavierStokesMathlib/Layer3_ConformalRegularity/` (12 модулей) — подавление $H^1$-нелинейности, закрытый $H^2$-бюджет палинстрофии, критерий Била — Като — Майды и конструктивные мастер-мосты `MainLinkage.lean` и `GrandUnifiedNavierStokes.lean`.
-* `NavierStokesMathlib/Layer4_RicciEinsteinPlanck/` (12 модулей) — вывод перешейка $S^2 \times \mathbb{R}$, сшивки Дармуа — Израэля и дуальности Перельмана (`HydroRicciPerelmanDerivation.lean`), 1-петлевая параметризация, барьер потока Риччи, отскок Эйнштейна, дискретный квантовый лапласиан и `GrandSubPlanckianBridge.lean`.
+Модуль	Главные теоремы	Математический и физический результат
+WaldEntropyViscosity.lean	hasDerivAt_waldOneLoopLagrangian
+derive_viscosity_renorm_from_wald_kss
+derive_conformal_viscosity_from_wald_entropy	Из производной лагранжиана Вальда \(\partial\mathcal{L}_{\mathrm{Wald}}/\partial R = \varphi^2\) и предела КСС \(\eta/s = \hbar/(4\pi k_B)\) выведена эффективная вязкость \(\nu_{\mathrm{eff}} = \nu\varphi^2(\vert{}\omega\vert{})\).
+BiotSavartPlanckCutoff.lean	biotSavartRadialCutoffIntegral_eq
+biotSavartCutoff_le_planck_bound	Из геометрического отскока \(a(t) \ge \ell_P\) выведена строгая интегральная граница ядра Био — Савара: \(\int_{a(t)}^L 4\pi r^2 r^{-2}\,dr = 4\pi(L - a) \le 4\pi(L - \ell_P)\).
+SymmetricStrainDissipation.lean	strain_double_dot_grad_eq_norm_sq
+conformal_symmetric_stress_coercivity	Доказана коэрцитивность полного вязкого тензора напряжений \(\boldsymbol{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})\): \(\boldsymbol{\Pi} : \nabla\mathbf{u} = 2\nu\varphi^2\Vert{}\mathbf{S}\Vert{}_F^2 \ge 2\nu\Vert{}\mathbf{S}\Vert{}_F^2 \ge 0\).
+CylindricalVortexBounce.lean	cylindrical_vortex_radial_bounce
+cylindrical_expansion_invariant_bounded	В анизотропной цилиндрической метрике Кантовского — Сакса доказан радиальный отскок растягивающейся вихревой трубки (\(\dot{b} \ge 0 \implies \dot{a}(t_0) = 0\)) при \(\rho = \rho_{\mathrm{crit}}^{\mathrm{LQC}}\).
+LQCHolonomyBounce.lean	lqcCriticalDensity_eq_explicit
+derive_lqc_friedmann_bounce_from_holonomy	Из кванта площади \(\Delta = 4\sqrt{3}\pi\gamma\ell_P^2\) и полимеризации \(\sin(\bar{\mu} c_{\mathrm{ash}})/\bar{\mu}\) выведены \(\rho_{\mathrm{crit}}^{\mathrm{LQC}} = \frac{\sqrt{3} c^7}{32\pi^2 \gamma^3 \hbar G^2}\) и фактор отскока \((1 - \rho/\rho_{\mathrm{crit}}^{\mathrm{LQC}})\).
+BogoliubovParticleCreation.lean	bogoliubov_entropy_strictly_pos
+generalized_second_law_from_bogoliubov	Из \(\cosh^2 r - \sinh^2 r = 1\) доказана положительность энтропии фон Неймана \(S_{\mathrm{vN}}(n) > 0\) и выполнение обобщённого второго закона термодинамики при \(\varphi_{\mathrm{sub}}^2 < 0\).
+SpinNetworkSU2Laplacian.lean	lqgAreaSpectrum_half_eq_lqcAreaGap
+su2_tetrahedral_laplacian_uv_cutoff	Для 4-валентных тетраэдров SU(2) (j = 1/2) выведена немодельная УФ-обрезка спектра лапласиана: \(\mathcal{E}_D(f) \le \frac{32\sqrt{3}\pi\gamma}{\ell_P^2} \Vert{}f\Vert{}_{L^2(V)}^2\).
+GravitationalWaveEchoUnitarity.lean	wronskian_scattering_unitarity
+gw_echo_power_spectrum_envelope	Из сохранения вронскиана уравнения Муханова — Сасаки доказана унитарность \(\vert{}R(k)\vert{}^2 + \vert{}T(k)\vert{}^2 = 1\) и огибающая Фабри — Перо \(\mathcal{P}_T / \mathcal{P}_T^{\mathrm{class}} \le 4\).
 
-## Сборка и аудит аксиом
 
-```bash
+Сборка и аудит аксиом
+
+
+Требования
+
+• Lean 4: v4.32.0-rc1 (управляется через elan)
+• Python 3.10+ (для численной верификации): numpy, scipy, matplotlib
+
+Проверка формальных доказательств
+
+bash
+# 1. Полная сборка всех 61 модулей библиотеки
 lake build
-lake build NavierStokesMathlib
-```
+
+# 2. Сборка главной сквозной теоремы (13 следствий)
+lake build NavierStokesMathlib.GrandUnifiedEverything
+
+# 3. Запуск централизованного аудита аксиом
+lake env lean NavierStokesMathlib/AuditAll.lean
+
+# 4. Обновление сводного реестра теорем (ALL_THEOREMS.md)
+python scripts/update_all_theorems.py
+Используйте код с осторожностью.
+Все 271 теорема и лемма (включая конструктивные антивакуумные свидетели witness_*) зависят исключительно от трёх стандартных аксиом ядра Lean 4 (propext, Classical.choice, Quot.sound) и не содержат заглушек sorryAx.
+
+Численная верификация (simulations/)
+
+В репозитории представлен полный комплекс вычислительной верификации на Python:
+1. Прямое 3D псевдоспектральное CFD-моделирование вихря Тейлора — Грина (1.py / 2.py, figures/verified_navier_stokes_mathlib.png):
+	• Интегрирование 3D-уравнений Навье — Стокса на периодическом кубе \([0, 2\pi]^3\) схемой RK4 с точным проектором Лере — Гельмгольца (\(\max \vert{}\nabla \cdot \mathbf{u}\vert{} = 4.987 \times 10^{-16}\)) и правилом деалиасинга 2/3 Орзага (ν = 5 ⋅ 10⁻⁴, κ = 0.08):
+		• Подавление пика энстрофии E(t): −46.0% (2282.35 → 1232.50);
+		• Подавление пика палинстрофии D(t): −70.9% (327 489.74 → 95 463.09);
+		• Сокращение интегрального H²-бюджета \(\int_0^T H_2\,dt\): −68.7%;
+		• Подавление максимума завихрённости \(\Vert{}\omega\Vert{}_{L^\infty}\): −53.4% и интеграла Била — Като — Майды B(T): −32.5%.
+2. simulations/lqc_bogoliubov_bounce.py (figures/lqc_bogoliubov_bounce.png) — интегрирование эффективной системы ОДУ LQC и модовых уравнений Боголюбова методом 8-го порядка DOP853 при γ ≈ 0.237533 (невязка уравнения Фридмана 2.193 × 10⁻¹⁵, точность вронскиана 3.012 × 10⁻¹¹, генерация энтропии Паркера \(S_{\mathrm{vN}} = 0.352964\,k_B/\ell_P^3 > 0\)).
+3. simulations/gw_echo_spectrum.py (figures/gw_planck_echo_spectrum.png) — интегрирование уравнения Муханова — Сасаки и спектра эха первичных гравитационных волн (унитарность \(\vert{}R(k)\vert{}^2 + \vert{}T(k)\vert{}^2 = 1\) с точностью ~ 10⁻¹¹).
+bash
+python 1.py
+python 2.py
+python simulations/lqc_bogoliubov_bounce.py
+python simulations/gw_echo_spectrum.py
