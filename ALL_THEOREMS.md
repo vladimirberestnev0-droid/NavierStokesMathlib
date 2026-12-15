@@ -198,12 +198,26 @@
 * `log_cutoff_bound`
 * `derive_calderon_zygmund_log_bound`
 
+### 📄 `Layer3_ConformalRegularity/CKNSelectionPrinciple.lean` (4)
+* `uniform_kappa_leray_hopf_budget`
+* `uniform_ckn_local_energy_inequality`
+* `ckn_selection_principle_vanishing_kappa`
+* `witness_ckn_selection_principle`
+
 ### 📄 `Layer3_ConformalRegularity/CantorDiagonalGalerkin.lean` (2)
 * `cantor_diagonal_simultaneous_subseq`
 * `cantor_limit_global_hm_and_lipschitz`
 
 ### 📄 `Layer3_ConformalRegularity/ClosedPDEConformalRegularity.lean` (1)
 * `closed_pde_geometric_zeta_regularity`
+
+### 📄 `Layer3_ConformalRegularity/ConformalHelicityDissipation.lean` (6)
+* `ideal_helicity_conservation`
+* `helicity_deriv_sq_bound`
+* `no_onsager_helicity_anomaly`
+* `witness_conformal_helicity_balance`
+* `interval_cauchy_schwarz_sqrt`
+* `integral_helicity_variation_bound`
 
 ### 📄 `Layer3_ConformalRegularity/ConstructiveGalerkinODE.lean` (3)
 * `derive_w14_budget_from_galerkin_energy_ode`
@@ -232,6 +246,12 @@
 * `galerkin_conformal_limit_closure_theorem`
 * `constructive_galerkin_ode_to_limit_closure`
 * `witness_constructive_galerkin_ode`
+
+### 📄 `Layer3_ConformalRegularity/GlobalAttractorDimension.lean` (4)
+* `grashofNumber_nonneg`
+* `global_attractor_absorbing_ball_invariance`
+* `global_attractor_finite_fractal_dimension`
+* `witness_forced_conformal_attractor`
 
 ### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
@@ -492,7 +512,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 77
-* **Верифицированных теорем и лемм:** 330
-* **Всего строк:** 14523
-* **Чистых строк кода:** 12732
+* **Рабочих модулей (.lean):** 80
+* **Верифицированных теорем и лемм:** 344
+* **Всего строк:** 15141
+* **Чистых строк кода:** 13306

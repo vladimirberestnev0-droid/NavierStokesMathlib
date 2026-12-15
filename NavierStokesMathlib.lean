@@ -1,6 +1,9 @@
 -- Root module for NavierStokesMathlib (75 verified modules across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
+import NavierStokesMathlib.Layer3_ConformalRegularity.ConformalHelicityDissipation
+import NavierStokesMathlib.Layer3_ConformalRegularity.CKNSelectionPrinciple
+import NavierStokesMathlib.Layer3_ConformalRegularity.GlobalAttractorDimension
 import NavierStokesMathlib.Layer1_Foundations.Core
 import NavierStokesMathlib.Layer1_Foundations.Cube3PoincareClosed
 import NavierStokesMathlib.Layer1_Foundations.div_curl_eq_zero
@@ -108,3 +111,4 @@ import NavierStokesMathlib.GrandUnifiedEverything
 #print axioms NavierStokesGrandEverything.witness_grand_unified_all_layers
 #print axioms NavierStokesGrandEverything.grand_unified_closed_pde_master_theorem
 #print axioms NavierStokesGrandEverything.grand_unified_subcritical_galerkin_master_theorem
+

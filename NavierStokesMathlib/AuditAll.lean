@@ -17,6 +17,9 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.WaldEntropyViscosity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.CylindricalVortexBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.BiotSavartPlanckCutoff
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.ParameterFreePredictions
+import NavierStokesMathlib.Layer3_ConformalRegularity.ConformalHelicityDissipation
+import NavierStokesMathlib.Layer3_ConformalRegularity.CKNSelectionPrinciple
+import NavierStokesMathlib.Layer3_ConformalRegularity.GlobalAttractorDimension
 
 open NavierStokesLerayConstructive
 open NavierStokesBiotSavartBridge
@@ -154,3 +157,15 @@ open NavierStokesMathlibDeep
 #eval IO.println "Если в выводе выше нет 'sorryAx' или пользовательских аксиом,"
 #eval IO.println "все доказательства абсолютно чисты (только propext, Classical.choice, Quot.sound)."
 #eval IO.println "🏁 ПОЛНЫЙ АУДИТ ЗАВЕРШЁН!"
+
+-- Слой 3: Расширения v1.1.0 (Спиральность, принцип отбора CKN, глобальный аттрактор)
+#print axioms NavierStokesHelicity.ideal_helicity_conservation
+#print axioms NavierStokesHelicity.integral_helicity_variation_bound
+#print axioms NavierStokesHelicity.no_onsager_helicity_anomaly
+#print axioms NavierStokesHelicity.witness_conformal_helicity_balance
+#print axioms NavierStokesCKNSelection.uniform_kappa_leray_hopf_budget
+#print axioms NavierStokesCKNSelection.ckn_selection_principle_vanishing_kappa
+#print axioms NavierStokesCKNSelection.witness_ckn_selection_principle
+#print axioms NavierStokesGlobalAttractor.grashofNumber_nonneg
+#print axioms NavierStokesGlobalAttractor.global_attractor_finite_fractal_dimension
+#print axioms NavierStokesGlobalAttractor.witness_forced_conformal_attractor

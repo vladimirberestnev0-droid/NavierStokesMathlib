@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 330,
-  "total_dependency_edges": 373,
-  "witness_count": 46,
+  "total_theorems_and_lemmas": 344,
+  "total_dependency_edges": 377,
+  "witness_count": 49,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -1096,12 +1096,92 @@
       "proof_lines": 41
     },
     {
+      "id": "NavierStokesCKNSelection.uniform_kappa_leray_hopf_budget",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 11
+    },
+    {
+      "id": "NavierStokesCKNSelection.uniform_ckn_local_energy_inequality",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesCKNSelection.ckn_selection_principle_vanishing_kappa",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 28
+    },
+    {
+      "id": "NavierStokesCKNSelection.witness_ckn_selection_principle",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 0,
+      "proof_lines": 33
+    },
+    {
       "id": "NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity",
       "layer": "Layer3_ConformalRegularity",
       "kind": "theorem",
       "is_witness": false,
       "in_degree": 4,
       "proof_lines": 76
+    },
+    {
+      "id": "NavierStokesHelicity.ideal_helicity_conservation",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 18
+    },
+    {
+      "id": "NavierStokesHelicity.helicity_deriv_sq_bound",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 9
+    },
+    {
+      "id": "NavierStokesHelicity.no_onsager_helicity_anomaly",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 17
+    },
+    {
+      "id": "NavierStokesHelicity.witness_conformal_helicity_balance",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 0,
+      "proof_lines": 34
+    },
+    {
+      "id": "NavierStokesHelicity.interval_cauchy_schwarz_sqrt",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 56
+    },
+    {
+      "id": "NavierStokesHelicity.integral_helicity_variation_bound",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 52
     },
     {
       "id": "NavierStokesConstructiveGalerkinODE.derive_w14_budget_from_galerkin_energy_ode",
@@ -1230,6 +1310,38 @@
       "is_witness": true,
       "in_degree": 0,
       "proof_lines": 56
+    },
+    {
+      "id": "NavierStokesGlobalAttractor.grashofNumber_nonneg",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 8
+    },
+    {
+      "id": "NavierStokesGlobalAttractor.global_attractor_absorbing_ball_invariance",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 7
+    },
+    {
+      "id": "NavierStokesGlobalAttractor.global_attractor_finite_fractal_dimension",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 18
+    },
+    {
+      "id": "NavierStokesGlobalAttractor.witness_forced_conformal_attractor",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 0,
+      "proof_lines": 20
     },
     {
       "id": "GrandUnifiedNavierStokes.enstrophyCube_nonneg",
@@ -3370,6 +3482,10 @@
       "target": "NavierStokesCantorGalerkin.cantor_limit_global_hm_and_lipschitz"
     },
     {
+      "source": "NavierStokesCKNSelection.uniform_ckn_local_energy_inequality",
+      "target": "NavierStokesCKNSelection.ckn_selection_principle_vanishing_kappa"
+    },
+    {
       "source": "NavierStokesCubeEnergyPDE.derive_cube_energy_balance_from_projected_pde",
       "target": "NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity"
     },
@@ -3384,6 +3500,14 @@
     {
       "source": "NavierStokesMasterV3.time_deriv_preserves_solenoidal",
       "target": "NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity"
+    },
+    {
+      "source": "NavierStokesHelicity.helicity_deriv_sq_bound",
+      "target": "NavierStokesHelicity.no_onsager_helicity_anomaly"
+    },
+    {
+      "source": "NavierStokesHelicity.interval_cauchy_schwarz_sqrt",
+      "target": "NavierStokesHelicity.integral_helicity_variation_bound"
     },
     {
       "source": "NavierStokesNonlinearH2Closure.pointwise_cross_gradient_young_absorption",
@@ -3480,6 +3604,10 @@
     {
       "source": "NavierStokesNonlinearH2Closure.nonlinear_h2_palinstrophy_closure",
       "target": "NavierStokesGalerkinClosure.constructive_galerkin_ode_to_limit_closure"
+    },
+    {
+      "source": "NavierStokesGlobalAttractor.grashofNumber_nonneg",
+      "target": "NavierStokesGlobalAttractor.global_attractor_finite_fractal_dimension"
     },
     {
       "source": "GrandUnifiedNavierStokes.partialDeriv_sub",
