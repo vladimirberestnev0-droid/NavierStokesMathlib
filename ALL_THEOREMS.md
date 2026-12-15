@@ -370,6 +370,11 @@
 * `one_loop_diffusive_coupling_stabilizes`
 * `witness_one_loop_conformal_derivation`
 
+### 📄 `Layer4_RicciEinsteinPlanck/ParameterFreePredictions.lean` (3)
+* `mass_selective_echo_suppression`
+* `universal_lqc_break_scale_invariance`
+* `turbulent_cascade_self_regulation`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/PlanckPhysicalBridge.lean` (5)
 * `conformalFactorSq_ge_one`
 * `correspondence_classical_deviation_bound`
@@ -413,6 +418,15 @@
 * `derive_conformal_viscosity_from_wald_entropy`
 * `witness_wald_entropy_viscosity`
 
+### 📄 `Layer4_RicciEinsteinPlanck/WeylConformalGeometry.lean` (7)
+* `weylNormSq_nonneg`
+* `mixed_weyl_tensor_conformal_invariance`
+* `conformal_bel_robinson_suppression`
+* `local_frobeniusNormSq_nonneg`
+* `weylConformalFactorSq_ge_one`
+* `weyl_tidal_stretching_absorbed_by_conformal_strain`
+* `witness_weyl_conformal_geometry`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/sub_planckian_witness.lean` (4)
 * `true_sub_planckian_tunneling`
 * `sub_planckian_witness`
@@ -433,7 +447,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 66
-* **Верифицированных теорем и лемм:** 293
-* **Всего строк:** 12564
-* **Чистых строк кода:** 11065
+* **Рабочих модулей (.lean):** 68
+* **Верифицированных теорем и лемм:** 303
+* **Всего строк:** 12965
+* **Чистых строк кода:** 11400

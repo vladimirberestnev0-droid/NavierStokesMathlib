@@ -1,4 +1,4 @@
--- Root module for NavierStokesMathlib (64 verified modules across 4 architectural layers)
+-- Root module for NavierStokesMathlib (68 verified modules across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
 import NavierStokesMathlib.Layer1_Foundations.Core
@@ -26,12 +26,14 @@ import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayOrthogonalityL2
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayProjectorConstructive
 import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver
 
--- Layer 3: Conformal Regularity, Strain Tensor Coercivity, UV Universality & BKM Criterion
+-- Layer 3: Conformal Regularity, Closed PDE Derivation, Strain Tensor & UV Universality
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartLogBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartSobolevBound
 import NavierStokesMathlib.Layer3_ConformalRegularity.BKMRegularityBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.BrezisGallouetLogBound
+import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDEConformalRegularity
 import NavierStokesMathlib.Layer3_ConformalRegularity.ContDiff
+import NavierStokesMathlib.Layer3_ConformalRegularity.CubeEnergyBalanceFromPDE
 import NavierStokesMathlib.Layer3_ConformalRegularity.GrandUnifiedNavierStokes
 import NavierStokesMathlib.Layer3_ConformalRegularity.H1ToH2BudgetBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.Koshi
@@ -42,7 +44,7 @@ import NavierStokesMathlib.Layer3_ConformalRegularity.suppressionH1
 import NavierStokesMathlib.Layer3_ConformalRegularity.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.UVUniversalityTheorem
 
--- Layer 4: Ricci-Einstein-Planck Conformal Bridge, LQC Bounce & First-Principles Derivations
+-- Layer 4: Ricci-Einstein-Planck Conformal Bridge, Weyl Geometry, LQC Bounce & Predictions
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.Basic
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.BiotSavartPlanckCutoff
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.BogoliubovParticleCreation
@@ -56,6 +58,7 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HydroRicciPerelmanDerivati
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCHolonomyBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCNavierStokesUnification
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.OneLoopEffectiveAction
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.ParameterFreePredictions
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.PlanckPhysicalBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.RelativisticFluidGravityLimit
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.RicciFlowBarrier
@@ -63,8 +66,9 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.SpinNetworkSU2Laplacian
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.sub_planckian_witness
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.SubPlanckianThermodynamics
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.WaldEntropyViscosity
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.WeylConformalGeometry
 
--- Top-Level Grand Unified Theorem (16 Cross-Layer Consequences)
+-- Top-Level Grand Unified Theorem (17 Cross-Layer Consequences & Closed PDE Master Theorem)
 import NavierStokesMathlib.GrandUnifiedEverything
 
 -- Verification of axiom cleanliness across all 4 layers
@@ -77,9 +81,14 @@ import NavierStokesMathlib.GrandUnifiedEverything
 #print axioms GrandUnifiedNavierStokes.grand_unified_constructive_spectral_regularity
 #print axioms NavierStokesSymmetricStrain.conformal_symmetric_stress_coercivity
 #print axioms NavierStokesUVUniversality.uv_completion_universal_coercivity
+#print axioms NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity
 #print axioms NavierStokesLQCBounce.derive_lqc_friedmann_bounce_from_holonomy
 #print axioms NavierStokesWaldEntropy.derive_conformal_viscosity_from_wald_entropy
 #print axioms NavierStokesCylindricalBounce.cylindrical_vortex_radial_bounce
 #print axioms NavierStokesGWEchoUnitarity.viscous_echo_alpha_ge_one_suppression
+#print axioms NavierStokesParameterFree.mass_selective_echo_suppression
+#print axioms NavierStokesWeylGeometry.mixed_weyl_tensor_conformal_invariance
+#print axioms NavierStokesWeylGeometry.weyl_tidal_stretching_absorbed_by_conformal_strain
 #print axioms NavierStokesGrandEverything.grand_unified_all_layers_theorem
 #print axioms NavierStokesGrandEverything.witness_grand_unified_all_layers
+#print axioms NavierStokesGrandEverything.grand_unified_closed_pde_master_theorem
