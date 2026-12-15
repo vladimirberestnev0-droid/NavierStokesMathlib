@@ -1,4 +1,4 @@
-﻿# NavierStokesMathlib
+# NavierStokesMathlib
 
 [![DOI](https://zenodo.org)](https://doi.org) [![Hugging Face Dataset](https://shields.io)](https://huggingface.co)
 
