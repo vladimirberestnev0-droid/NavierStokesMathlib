@@ -91,6 +91,16 @@ py simulations/cosmological_gw_imprint.py
 py simulations/parameter_free_predictions.py
 ---
 
+---
+
+## ML-бенчмарк для LLM-доказателей (Hugging Face Datasets)
+
+Все **330 теорем и лемм**, **46 антивакуумных свидетелей (`witness_*`)** и **373 направленных ребра зависимостей (DAG)** оформлены в виде структурированного датасета для обучения и тестирования AI-систем автоматического доказательства теорем в Lean 4 (`benchmark/`):
+
+* **Hugging Face Hub:** [RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark](https://huggingface.co)
+
+---
+
 ## Цитирование (Citation)
 
 Если вы используете библиотеку Lean 4 `NavierStokesMathlib`, вычислительные скрипты или результаты статьи, пожалуйста, цитируйте архивный релиз Zenodo:
