@@ -171,3 +171,11 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesGlobalAttractor.global_attractor_finite_fractal_dimension
 #print axioms NavierStokesGlobalAttractor.witness_forced_conformal_attractor
 #print axioms NavierStokesWeyl5DLift.horizon_membrane_viscosity_from_5d_lift
+
+-- Слой 4: 5D лоренцева геометрия расслоения масштабов и мембрана КСС
+#print axioms NavierStokesWeyl5DLift.fifthScaleCoord_nonneg_and_brane_anchor
+#print axioms NavierStokesWeyl5DLift.fifthScaleCoord_strictMono_nonneg
+#print axioms NavierStokesWeyl5DLift.lorentz_5d_simultaneous_slice_separation
+#print axioms NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce
+#print axioms NavierStokesWeyl5DLift.bel_robinson_5d_exponential_damping
+#print axioms NavierStokesWeyl5DLift.witness_lorentz_5d_warped_lift
