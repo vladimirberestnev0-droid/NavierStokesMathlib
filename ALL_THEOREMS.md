@@ -203,8 +203,9 @@
 ### 📄 `Layer3_ConformalRegularity/CubeEnergyBalanceFromPDE.lean` (1)
 * `derive_cube_energy_balance_from_projected_pde`
 
-### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure.lean` (1)
+### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure.lean` (2)
 * `galerkin_conformal_limit_closure_theorem`
+* `witness_galerkin_conformal_limit`
 
 ### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
@@ -466,6 +467,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 72
-* **Верифицированных теорем и лемм:** 313
-* **Всего строк:** 13485
-* **Чистых строк кода:** 11839
+* **Верифицированных теорем и лемм:** 314
+* **Всего строк:** 13538
+* **Чистых строк кода:** 11887

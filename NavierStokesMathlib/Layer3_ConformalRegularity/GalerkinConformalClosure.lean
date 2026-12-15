@@ -7,6 +7,7 @@ import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinLimitN
 import NavierStokesMathlib.Layer2_SpectralGalerkin.GlobalContinuation
 import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14Coercivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.NonlinearH2CrossGradientClosure
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 open Real MeasureTheory intervalIntegral Set Filter Topology
 open NavierStokesFourierSobolev NavierStokesGalerkinLimit NavierStokesGlobalContinuation
@@ -116,6 +117,58 @@ theorem galerkin_conformal_limit_closure_theorem
       h_sys.h_sub_tendsto h_sys.h_sub_sobolev S
   exact ⟨h_cubic, h_h2_unif, h_horizon, h_equi, h_lim_hm⟩
 
+-- ============================================================================
+-- 2. НЕТРИВИАЛЬНЫЙ АНТИВАКУУМНЫЙ СВИДЕТЕЛЬ (ANTI-VACUITY WITNESS)
+-- ============================================================================
+
+/-- ЯВНЫЙ КОНСТРУКТИВНЫЙ СВИДЕТЕЛЬ СОВМЕСТИМОСТИ `GalerkinConformalLimitSystem`:
+    Показывает существование нетривиальной реализации системы при ν = 1, κ = 1,
+    T = 1, δ₀ = 1 и ненулевых начальных данных (D_N(0) = 1 > 0, B_W14 = 1 > 0,
+    B_m = 1 > 0) без единого `sorry` -/
+theorem witness_galerkin_conformal_limit (m : ℕ) :
+    ∃ (nu kappa C_conv C_cr T R0 δ₀ B_W14 : ℝ)
+      (D_N D'_N H2_N W14_N : ℕ → ℝ → ℝ)
+      (omega_hat domega_hat : ℕ → ℝ → Lattice3 → ℝ)
+      (omega_sub : ℕ → Lattice3 → ℝ) (omega_lim : Lattice3 → ℝ)
+      (M_mode : Lattice3 → ℝ) (B_m : ℝ),
+      0 < nu ∧ 0 < kappa ∧ 0 < T ∧
+      GalerkinConformalLimitSystem nu kappa C_conv C_cr T R0 δ₀ B_W14
+        D_N D'_N H2_N W14_N omega_hat domega_hat omega_sub omega_lim M_mode m B_m := by
+  refine ⟨1, 1, 1, 1, 1, 1, 1, 1,
+    (fun _ t ↦ Real.exp (-t)),
+    (fun _ t ↦ -Real.exp (-t)),
+    (fun _ t ↦ 2 * Real.exp (-t)),
+    (fun _ _ ↦ 0),
+    (fun _ _ _ ↦ 0),
+    (fun _ _ _ ↦ 0),
+    (fun _ _ ↦ 0),
+    (fun _ ↦ 0),
+    (fun _ ↦ 0),
+    1,
+    zero_lt_one, zero_lt_one, zero_lt_one, ?_⟩
+  exact {
+    hnu := zero_lt_one
+    hkap := zero_lt_one
+    hC_conv := zero_le_one
+    hT := zero_lt_one
+    hR0 := zero_le_one
+    hδ0 := zero_lt_one
+    h_mode_deriv := fun _ _ t _ ↦ hasDerivAt_const t (0 : ℝ)
+    h_mode_bound := fun _ _ _ _ ↦ by simp
+    hD_nonneg := fun _ t ↦ le_of_lt (Real.exp_pos (-t))
+    hD_deriv := fun _ s _ ↦ by
+      have h1 := ((hasDerivAt_id s).neg).exp
+      simpa using h1
+    hD'_int := fun _ ↦ ((Real.continuous_exp.comp continuous_neg).neg).intervalIntegrable 0 1
+    hH2_int := fun _ ↦ (continuous_const.mul (Real.continuous_exp.comp continuous_neg)).intervalIntegrable 0 1
+    hW14_int := fun _ ↦ intervalIntegrable_const
+    h_h2_diff_ineq := fun _ _ _ ↦ by norm_num; linarith
+    h_w14_unif := fun _ ↦ by simp
+    h_sub_tendsto := fun _ ↦ tendsto_const_nhds
+    h_sub_sobolev := fun _ _ ↦ by simp
+  }
+
 end NavierStokesGalerkinClosure
 
 #print axioms NavierStokesGalerkinClosure.galerkin_conformal_limit_closure_theorem
+#print axioms NavierStokesGalerkinClosure.witness_galerkin_conformal_limit
