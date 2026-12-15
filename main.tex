@@ -23,7 +23,7 @@
 
 \author{Vladimir Berestnev\\
 \small Independent Researcher\\
-\small Repository: \href{https://github.com/YOUR-USERNAME/NavierStokesMathlib}{https://github.com/YOUR-USERNAME/NavierStokesMathlib} $\cdot$
+\small Repository: \href{https://github.com/vladimirberestnev0-droid/NavierStokesMathlib}{https://github.com/vladimirberestnev0-droid/NavierStokesMathlib} $\cdot$
 DOI: \href{https://doi.org/10.5281/zenodo.25236700}{10.5281/zenodo.25236700}}
 
 \date{December 2026}
@@ -79,11 +79,11 @@ A centralized axiom audit (\texttt{AuditAll.lean}, checking \texttt{\#print axio
 \subsection{Coercivity of the Full Strain Tensor and UV Universality}
 In \texttt{SymmetricStrainDissipation.lean}, we prove the double-contraction identity for the symmetric strain tensor $S_{ij} = \frac{1}{2}(\partial_i u_j + \partial_j u_i)$ with the velocity gradient $\nabla \mathbf{u}$:
 \begin{equation}
-\bm{\Pi}(\mathbf{u}) : \nabla \mathbf{u} = 2\nu \varphi^2 \sum_{i,j=1}^3 S_{ij}\partial_j u_i = 2\nu \varphi^2 |\mathbf{S}(\mathbf{u})|_F^2 \ge 2\nu |\mathbf{S}(\mathbf{u})|_F^2 \ge 0.
+\bm{\Pi}(\mathbf{u}) : \nabla \mathbf{u} = 2\nu \varphi^2 \sum_{i,j=1}^3 S_{ij}\partial_j u_i = 2\nu \varphi^2 \|\mathbf{S}(\mathbf{u})\|_F^2 \ge 2\nu \|\mathbf{S}(\mathbf{u})\|_F^2 \ge 0.
 \end{equation}
 In \texttt{UVUniversalityTheorem.lean}, we define the class \texttt{AdmissibleUVCompletion} of quantum-gravitational ultraviolet completions satisfying the infrared correspondence principle ($\varphi_{\mathrm{UV}}^2(0) = 1$) and minorization by the 1-loop logarithm $\varphi_{\mathrm{log}}^2(w) = 1 + \kappa_{\min} w^2 \ln(1 + w^2/\omega_0^2)$. Theorem \texttt{uv\_completion\_universal\_coercivity} proves the universal dissipation hierarchy
 \begin{equation}
-2\nu |\mathbf{S}|_F^2 \le 2\nu \varphi_{\mathrm{log}}^2(|\bm{\omega}|)|\mathbf{S}|_F^2 \le 2\nu \varphi_{\mathrm{UV}}^2(|\bm{\omega}|)|\mathbf{S}|_F^2,
+2\nu \|\mathbf{S}\|_F^2 \le 2\nu \varphi_{\mathrm{log}}^2(|\bm{\omega}|)\|\mathbf{S}\|_F^2 \le 2\nu \varphi_{\mathrm{UV}}^2(|\bm{\omega}|)\|\mathbf{S}\|_F^2,
 \end{equation}
 while \texttt{ladyzhenskayaSmagorinsky\_is\_admissible\_uv} proves that Ladyzhenskaya--Smagorinsky hyperviscosity $\varphi_{\mathrm{LS}}^2(w) = 1 + \kappa(w/\omega_0)^2 w^2$ belongs to \texttt{AdmissibleUVCompletion}, identifying the 1-loop Barvinsky--Vilkovisky logarithm as the minimal critical threshold suppressing self-similar vortex collapse.
 \subsection{Unconditional $W^{1,4}$ Subcriticality for Any $\kappa > 0$ and Galerkin--Cantor Limit}
@@ -103,7 +103,7 @@ Three further structural theorems complete Layer 3:
 \end{equation}
 requiring only $L^1([0, T])$ integrability of palinstrophy $I_P(t)$ and proving that anomalous helicity dissipation vanishes as $O(\nu)$ when $\nu \to 0^+$ at fixed $\kappa > 0$.
 \item \textbf{Caffarelli--Kohn--Nirenberg Selection Principle as $\kappa \to 0^+$ (\texttt{CKNSelectionPrinciple.lean}):} Because the excess Planck dissipation term $2\nu \iint (\varphi_\kappa^2 - 1)|\mathbf{S}(\mathbf{u}_\kappa)|_F^2 \psi\,dx\,dt \ge 0$ is non-negative for every test function $\psi \ge 0$, the smooth family $\{\mathbf{u}_\kappa\}_{\kappa > 0}$ satisfies the CKN local energy inequality uniformly in $\kappa > 0$, selecting a Caffarelli--Kohn--Nirenberg suitable weak solution\cite{CaffarelliKohnNirenberg1982} in the limit $\kappa \to 0^+$ (whose singular set has zero 1D parabolic Hausdorff measure, $\mathcal{P}^1(\mathcal{S}) = 0$).
-\item \textbf{Finite-Dimensional Global Attractor (\texttt{GlobalAttractorDimension.lean}):} Under time-independent external forcing $\mathbf{f} \in L^2(\mathbb{T}^3)$ ($|\mathbf{f}|_{L^2} = F_{\mathrm{norm}}$), trajectories enter an invariant absorbing ball in $L^2(\mathbb{T}^3)$ of radius $R_0^2 = F_{\mathrm{norm}}^2 / (\nu^2 \lambda_1^2)$, and the fractal dimension of the global attractor $\mathcal{A}$ is bounded in terms of the Grashof number $G = F_{\mathrm{norm}} / (\nu^2 \lambda_1^{3/4})$ by $\dim_F(\mathcal{A}) \le C_{\mathrm{LT}} G^{12/5}$.
+\item \textbf{Finite-Dimensional Global Attractor (\texttt{GlobalAttractorDimension.lean}):} Under time-independent external forcing $\mathbf{f} \in L^2(\mathbb{T}^3)$ ($\|\mathbf{f}\|_{L^2} = F_{\mathrm{norm}}$), trajectories enter an invariant absorbing ball in $L^2(\mathbb{T}^3)$ of radius $R_0^2 = F_{\mathrm{norm}}^2 / (\nu^2 \lambda_1^2)$, and the fractal dimension of the global attractor $\mathcal{A}$ is bounded in terms of the Grashof number $G = F_{\mathrm{norm}} / (\nu^2 \lambda_1^{3/4})$ by $\dim_F(\mathcal{A}) \le C_{\mathrm{LT}} G^{12/5}$.
 \end{itemize}
 
 \section{Structural Isomorphism with High-Energy Physics and 4D Weyl Geometry (Layer 4)}
@@ -123,7 +123,7 @@ with effective curvature induced by local vorticity $R \propto |\bm{\omega}|^2 /
 In \texttt{WeylConformalGeometry.lean}, we formalize the $1+3$ Ehlers--Ellis decomposition of the 4D Weyl tensor $C_{\mu\nu\rho\sigma}$ into electric ($E_{ij}$) and magnetic ($B_{ij}$) tidal components and prove:
 \begin{enumerate}
 \item \textbf{Mixed Weyl Tensor Invariance:} Under $\tilde{g}_{\mu\nu} = \varphi^2 g_{\mu\nu}$, $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$, preserving light-cone causal structure.
-\item \textbf{Bel--Robinson Tidal Suppression:} For $\varphi^2 \ge 1$, the Bel--Robinson tidal energy density $W_{\mathrm{BR}} = \frac{1}{2}(|E|_F^2 + |B|_F^2)$ is suppressed as $\tilde{W}_{\mathrm{BR}}(\varphi^2) = W_{\mathrm{BR}}/\varphi^4 \le W_{\mathrm{BR}}$, bounding the Chern--Simons density $|{}^*C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}| \le 8W_{\mathrm{BR}}$.
+\item \textbf{Bel--Robinson Tidal Suppression:} For $\varphi^2 \ge 1$, the Bel--Robinson tidal energy density $W_{\mathrm{BR}} = \frac{1}{2}(\|E\|_F^2 + \|B\|_F^2)$ is suppressed as $\tilde{W}_{\mathrm{BR}}(\varphi^2) = W_{\mathrm{BR}}/\varphi^4 \le W_{\mathrm{BR}}$, bounding the Chern--Simons density $|{}^*C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}| \le 8W_{\mathrm{BR}}$.
 \item \textbf{LQC Holonomy Bounce (\texttt{LQCHolonomyBounce.lean}, \texttt{CylindricalVortexBounce.lean}):} From the LQG area gap $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$ ($\gamma \approx 0.23753295796592$) and Ashtekar connection holonomy polymerization, we derive the critical bounce density $\rho_{\mathrm{crit}}^{\mathrm{LQC}} = \sqrt{3}c^7/(32\pi^2 \gamma^3 \hbar G^2)$ and prove regular radial bounce ($\dot{a}(t_0) = 0$ at $a(t_0) \ge \ell_P$) for axially stretching vortex tubes in Kantowski--Sachs geometry.
 \end{enumerate}
 
@@ -156,6 +156,14 @@ Using an exact Rice likelihood $p(R_{\mathrm{obs}} \mid R_{\mathrm{sig}}, \sigma
 \end{equation}
 decisively ruling out undamped mirror horizons ($\alpha = 0$), while remaining statistically indistinguishable from General Relativity ($\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{GR}} = -0.51$) at LIGO O1--O3 sensitivity.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/ligo_bayesian_2d_exclusion.pdf}
+\caption{Bayesian model selection and 2D exclusion contours in the $(\alpha, R_0)$ plane across 15 Kerr binary black hole mergers from LIGO GWTC-1/2/3 using the exact Rice likelihood. The 1-loop Wald--KSS dissipative model ($\alpha = 1$) yields $\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{mirror}} = +42.07$ against undamped mirrors ($\alpha = 0$) while remaining fully consistent with General Relativity ($\ln \mathcal{B} = -0.51$).}
+\label{fig:ligo_bayes}
+\end{figure}
+
 \section{Parameter-Free Predictions and 3D Pseudospectral DNS Verification}
 Fixing $\gamma = 0.23753295796592$ and $\alpha = 1$ without free parameters (\texttt{ParameterFreePredictions.lean}, \texttt{simulations/parameter\_free\_predictions.py}, \texttt{simulations/planck\_regularized\_3d\_dns.py}) yields three falsifiable predictions:
 \begin{enumerate}
@@ -170,7 +178,7 @@ Fixing $\gamma = 0.23753295796592$ and $\alpha = 1$ without free parameters (\te
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Planck Coupling $\kappa$ & Peak Enstrophy $\max_t E(t)$ & Peak Vorticity $\max_t |\bm{\omega}|_{L^\infty}$ & Core Volume $\max_t \mu(\Omega_{\mathrm{core}})/(2\pi)^3$ & Chebyshev Bound $2E_{\max}\kappa/(2\pi)^3$ \\
+Planck Coupling $\kappa$ & Peak Enstrophy $\max_t E(t)$ & Peak Vorticity $\max_t \|\bm{\omega}\|_{L^\infty}$ & Core Volume $\max_t \mu(\Omega_{\mathrm{core}})/(2\pi)^3$ & Chebyshev Bound $2E_{\max}\kappa/(2\pi)^3$ \\
 \midrule
 $\kappa = 0.0000$ (Classical) & $450.44$ & $30.29$ & --- & --- \\
 $\kappa = 0.0005$ & $449.19$ ($-0.28\%$) & $30.01$ ($-0.92\%$) & $0.00000$ & $0.00181$ \\
@@ -179,6 +187,21 @@ $\kappa = 0.0060$ & $438.30$ ($-2.70\%$) & $27.19$ ($-10.23\%$) & $0.00810$ & $0
 \bottomrule
 \end{tabular}
 \end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/planck_regularized_3d_dns.pdf}
+\caption{3D pseudospectral DNS ($64^3$, $\nu = 3 \times 10^{-4}$) of colliding antiparallel vortex tubes verifying vorticity saturation and Chebyshev shrinkage of the active Planck core volume $\mu(\Omega_{\mathrm{core}})/(2\pi)^3 \le 2E_{\max}\kappa/(2\pi)^3 \to 0$ as $\kappa \to 0^+$.}
+\label{fig:dns_core}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/parameter_free_predictions.pdf}
+\caption{Parameter-free observational predictions ($\gamma = 0.237533$, $\alpha = 1$) for Einstein Telescope mass-selective soft echoes ($\mathrm{SNR}_{\mathrm{echo}} = 10.17\sigma$ at $62\,M_\odot$), LISA/NANOGrav primordial GW spectral break ($k_{\mathrm{break}}/k_{\mathrm{bounce}} = 0.0170$), and turbulent cascade self-regulation.}
+\label{fig:param_free}
+\end{figure}
 
 \section{Conclusion and Code Availability}
 All four layers are unified in \texttt{grand\_unified\_all\_layers\_theorem}, \texttt{grand\_unified\_closed\_pde\_master\_theorem}, and \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem} (\texttt{GrandUnifiedEverything.lean}). Together with the 10 applied software modules (\texttt{APPLIED\_TOOLS.md}) and the 344-theorem Lean 4 ML benchmark dataset on Hugging Face (\href{https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}{RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}), the full source code is archived at \href{https://doi.org/10.5281/zenodo.25236700}{DOI: 10.5281/zenodo.25236700}\cite{Berestnev2026Zenodo}.
