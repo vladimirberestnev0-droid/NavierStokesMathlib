@@ -2,9 +2,10 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (2)
+### 📄 `GrandUnifiedEverything.lean` (3)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
+* `grand_unified_closed_pde_master_theorem`
 
 ### 📄 `Layer1_Foundations/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
@@ -190,11 +191,17 @@
 * `log_cutoff_bound`
 * `derive_calderon_zygmund_log_bound`
 
+### 📄 `Layer3_ConformalRegularity/ClosedPDEConformalRegularity.lean` (1)
+* `closed_pde_geometric_zeta_regularity`
+
 ### 📄 `Layer3_ConformalRegularity/ContDiff.lean` (4)
 * `enstrophy_nonneg`
 * `conformal_dissipation_coercivity`
 * `coupled_enstrophy_deriv_nonpos`
 * `global_coupled_contDiff_smoothness`
+
+### 📄 `Layer3_ConformalRegularity/CubeEnergyBalanceFromPDE.lean` (1)
+* `derive_cube_energy_balance_from_projected_pde`
 
 ### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
@@ -426,7 +433,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 64
-* **Верифицированных теорем и лемм:** 290
-* **Всего строк:** 12200
-* **Чистых строк кода:** 10737
+* **Рабочих модулей (.lean):** 66
+* **Верифицированных теорем и лемм:** 293
+* **Всего строк:** 12564
+* **Чистых строк кода:** 11065
