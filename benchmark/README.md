@@ -1,4 +1,4 @@
-﻿---
+---
 license: mit
 language:
 - en
@@ -15,6 +15,11 @@ tags:
 pretty_name: NavierStokesMathlib Lean 4 PDE & Mathematical Physics Benchmark
 size_categories:
 - n<1K
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: navier_stokes_lean4_benchmark.jsonl
 ---
 
 # NavierStokesMathlib-Lean4-PDE-Benchmark
