@@ -1,25 +1,23 @@
 # NavierStokesMathlib
 
-**Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации трёхмерной несжимаемой гидродинамики, 4D геометрии Вейля, голономного отскока петлевой квантовой космологии (LQC) и наблюдательных ограничений LIGO**
+**Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации 3D-уравнений Навье — Стокса, структурного изоморфизма с 4D геометрией Вейля и LQC, 3D DNS и байесовского анализа данных LIGO**
 
 ---
 
 ## О проекте
 
-**NavierStokesMathlib** — это иерархическая библиотека машинно-верифицированных доказательств в интерактивном доказателе теорем **Lean 4** (на базе Mathlib, без использования аксиомы `sorryAx` или пользовательских аксиом: **68 модулей, 304 теоремы и леммы, 11 382 чистых строк кода, 17 сквозных следствий в главной теореме**).
+**NavierStokesMathlib** — это сквозная исследовательская платформа, объединяющая библиотеку машинно-верифицированных доказательств в интерактивном доказателе теорем **Lean 4** (на базе Mathlib, без аксиомы `sorryAx` и пользовательских аксиом: **77 рабочих модулей, 328 теорем и лемм, 2806 задач сборки `lake build`, 17 сквозных следствий в главной теореме**), прямое трёхмерное псевдоспектральное численное моделирование (**3D DNS**) и байесовскую проверку предсказаний на открытых данных гравитационно-волновых интерферометров **LIGO** (GWOSC).
 
-Проект формализует локальную конформно-планковскую регуляризацию трёхмерных уравнений Навье — Стокса на периодическом кубе $[0, L]^3$ как длинноволновый эффективный предел релятивистской гидродинамики $\nabla_\mu T^{\mu\nu} = 0$, термодинамики горизонтов Вальда, 4D конформной геометрии Вейля и петлевой квантовой гравитации (LQG/LQC), а также сопоставляет теоретические предсказания с открытыми данными гравитационно-волновых интерферометров LIGO (GWOSC):
+Проект решает три взаимосвязанные задачи:
 
-* **Конструктивный функциональный анализ (Слои 1–2):** с нуля доказаны сходимость 3D-дзета-ряда Эпштейна $Z_3(2) = \sum_{k \neq 0} |k|^{-4} < \infty$, точное неравенство Пуанкаре на кубе $[0, L]^3$ ($c_P = 1/L^2$), идемпотентность конструктивного проектора Лере — Гельмгольца и равномерная сходимость полных несимметричных тригонометрических рядов Фурье (`FullPeriodicFourierSolver.lean`).
-* **Замкнутая динамика УЧП, универсальность УФ-пополнения и глобальная регулярность (Слой 3):** доказаны коэрцитивность полного симметричного тензора вязких напряжений $\boldsymbol{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})$ (`SymmetricStrainDissipation.lean`), универсальность допустимых квантово-гравитационных УФ-пополнений с включением модели Ладыженской — Смагоринского (`UVUniversalityTheorem.lean`), замкнутый вывод баланса энстрофии и интегрального $H^2$-бюджета непосредственно из проекционного УЧП (`CubeEnergyBalanceFromPDE.lean`, `ClosedPDEConformalRegularity.lean`) и условная $C^\infty$-гладкость через критерий Била — Като — Майды (`MasterTheoremV3_GeometricZeta.lean`).
-* **4D геометрия Вейля, вывод из первых принципов, LIGO и беспараметрические предсказания (Слой 4):**
-  * Перенормировка вязкости $\nu_{\mathrm{eff}} = \nu \varphi^2(|\omega|)$ выведена из вариационной производной 1-петлевого лагранжиана Вальда $\partial\mathcal{L}_{\mathrm{Wald}}/\partial R$, предела Ковтуна — Сона — Старинца $\eta/s = \hbar/(4\pi k_B)$ и уравнения Райчаудхури (`WaldEntropyViscosity.lean`, `RelativisticFluidGravityLimit.lean`);
-  * Доказаны строгая конформная инвариантность смешанного 4D тензора Вейля $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$, конформное подавление приливной энергии Беля — Робинсона $\tilde{W}_{\mathrm{BR}} = W_{\mathrm{BR}}/\varphi^4 \le W_{\mathrm{BR}}$ и поглощение приливного растяжения Элерса — Эллиса конформной вязкостью (`WeylConformalGeometry.lean`);
-  * Уравнение отскока выведено из голономной полимеризации связности Аштекара и минимального кванта площади $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$ (`LQCHolonomyBounce.lean`) и обобщено на растягивающуюся цилиндрическую вихревую трубку в метрике Кантовского — Сакса ($\dot{b} \ge 0 \implies \dot{a}(t_0) = 0$, `CylindricalVortexBounce.lean`);
-  * Планковская интегральная граница ядра Био — Савара $4\pi(L - \ell_P)$ выведена из радиального обрезания ядра на радиусе отскока (`BiotSavartPlanckCutoff.lean`);
-  * Доказаны УФ-обрезка лапласиана спиновых сетей $SU(2)$, обобщённый второй закон термодинамики из преобразования Боголюбова, унитарность рассеяния Муханова — Сасаки ($|R(k)|^2 + |T(k)|^2 = 1$), диссипативное подавление эха при $\alpha \ge 1$ (`GravitationalWaveEchoUnitarity.lean`) и жёсткие законы без подгоночных параметров (`ParameterFreePredictions.lean`).
+1. **Конструктивный функциональный анализ и спектральные ОДУ (Слои 1–2):**
+   * С нуля доказаны сходимость 3D дзета-ряда Эпштейна $Z_3(2) = \sum_{k \neq 0} |k|^{-4}  0$ и предел Галёркина — Кантора (Слой 3):**
+   * Доказана коэрцитивность полного симметричного тензора вязких напряжений $\boldsymbol{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})$ (`SymmetricStrainDissipation.lean`) и универсальность допустимых квантово-гравитационных УФ-пополнений с включением модели Ладыженской — Смагоринского (`UVUniversalityTheorem.lean`).
+   * **Снятие порогового ограничения $\alpha \ge 1$:** доказаны безусловная субкритичность в пространстве Соболева $W^{1,4}(\mathbb{T}^3)$ (режим Лионса $p = 4 > 11/5$) при любом сколь угодно малом $\kappa > 0$ (`SubcriticalW14Coercivity.lean`), поглощение кросс-градиента $\nabla(\varphi^2)$ в $H^2$-норме (`NonlinearH2CrossGradientClosure.lean`), конструктивный вывод бюджетов из конечномерных галёркинских ОДУ (`GalerkinConformalClosure2.lean`), единая диагональная подпоследовательность Кантора по теореме Тихонова на $\mathbb{Z}^3 \times \mathbb{Q}$ (`CantorDiagonalGalerkin.lean`), её непрерывное продолжение на $[0, T]$ (`ContinuousTimeGalerkinLimit.lean`), $C^\infty$-гладкость через критерий Била — Като — Майды (`MasterTheoremV3_GeometricZeta.lean`) и стягивание меры ядра коллапса $\mu(\Omega_{\mathrm{core}}) \le 2E_0 \kappa \to 0$ при $\kappa \to 0^+$ (`VanishingPlanckLimit.lean`).
+3. **Машинно-верифицированный структурный изоморфизм с гравитацией и наблюдательные тесты (Слой 4):**
+   * В Lean 4 установлен строгий структурный изоморфизм между регуляризацией Навье — Стокса, перенормировкой вязкости из 1-петлевого лагранжиана Вальда $\partial\mathcal{L}_{\mathrm{Wald}}/\partial R = \varphi^2$ и предела Ковтуна — Сона — Старинца $\eta/s = \hbar/(4\pi k_B)$ (`WaldEntropyViscosity.lean`), конформной инвариантностью 4D тензора Вейля $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$ с подавлением приливной энергии Беля — Робинсона (`WeylConformalGeometry.lean`), голономным отскоком LQC ($\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$, `LQCHolonomyBounce.lean`, `CylindricalVortexBounce.lean`), обрезанием ядра Био — Савара $4\pi(L - \ell_P)$ (`BiotSavartPlanckCutoff.lean`) и унитарностью рассеяния гравитационных волн ($|R(k)|^2 + |T(k)|^2 = 1$, `GravitationalWaveEchoUnitarity.lean`).
 
-Все 4 слоя объединены в единую сквозную теорему `grand_unified_all_layers_theorem` (**17 сквозных следствий**) с конструктивным антивакуумным свидетелем `witness_grand_unified_all_layers` и замкнутую теорему динамики УЧП `grand_unified_closed_pde_master_theorem` в файле `GrandUnifiedEverything.lean`.
+Все 4 слоя объединены в единую сквозную теорему `grand_unified_all_layers_theorem` (**17 сквозных следствий**) с антивакуумным свидетелем `witness_grand_unified_all_layers`, замкнутую теорему динамики УЧП `grand_unified_closed_pde_master_theorem` и субкритическую мастер-теорему предела Галёркина — Кантора `grand_unified_subcritical_galerkin_master_theorem` в файле `GrandUnifiedEverything.lean`.
 
 ---
 
@@ -28,41 +26,26 @@
 ```text
 NavierStokesMathlib/
 ├── Layer1_Foundations/          # Неравенство Пуанкаре на [0,L]³, 3D дзета-ряд Эпштейна Z₃(2), div(rot u)=0
-├── Layer2_SpectralGalerkin/     # Конструктивный проектор Лере, полный решатель Пуассона на 𝕋³, галёркинский предел
-├── Layer3_ConformalRegularity/  # Замкнутый вывод баланса энстрофии из УЧП, тензор Π = 2νφ²S, универсальность УФ-пополнения
-├── Layer4_RicciEinsteinPlanck/  # 4D геометрия Вейля, LQC-отскок, энтропия Вальда, спиновые сети SU(2), Боголюбов, предсказания
-└── GrandUnifiedEverything.lean  # Главная сквозная теорема (17 следствий) и замкнутая теорема динамики УЧП
+├── Layer2_SpectralGalerkin/     # Конструктивный проектор Лере, полный решатель на 𝕋³, модовые ОДУ Галёркина
+├── Layer3_ConformalRegularity/  # Динамика УЧП, субкритичность W^{1,4} при κ > 0, предел Галёркина — Кантора, κ → 0⁺
+├── Layer4_RicciEinsteinPlanck/  # 4D геометрия Вейля, LQC-отскок, энтропия Вальда, спиновые сети SU(2), Боголюбов
+├── GrandUnifiedEverything.lean  # Главные сквозные теоремы проекта (17 следствий) и антивакуумный свидетель
+└── AuditAll.lean                # Централизованный аудит аксиом по 85 ключевым теоремам всех 77 модулей
 ```
 
 ---
 
-## Ключевые модули вывода из первых принципов
-
-| Модуль | Главные теоремы | Математический и физический результат |
-| :--- | :--- | :--- |
-| `ClosedPDEConformalRegularity.lean`<br>`CubeEnergyBalanceFromPDE.lean` | `derive_cube_energy_balance_from_projected_pde`<br>`closed_pde_geometric_zeta_regularity` | Замкнутый вывод производной энстрофии $E_L'(s)$ и интегрального $H^2$-бюджета $(2/\nu)D_L(0)$ непосредственно из проекционного УЧП без входных гипотез. |
-| `WeylConformalGeometry.lean` | `mixed_weyl_tensor_conformal_invariance`<br>`conformal_bel_robinson_suppression`<br>`weyl_tidal_stretching_absorbed_by_conformal_strain` | Конформная инвариантность 4D тензора Вейля $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$, подавление приливной энергии Беля — Робинсона $\tilde{W}_{\mathrm{BR}} = W_{\mathrm{BR}}/\varphi^4$ и поглощение прилива Элерса — Эллиса. |
-| `UVUniversalityTheorem.lean` | `uv_completion_universal_coercivity`<br>`ladyzhenskayaSmagorinsky_is_admissible_uv` | Доказана универсальность класса УФ-пополнений $\varphi_{\mathrm{UV}}^2 \ge \varphi_{\mathrm{log}}^2 \ge 1$ с включением гипервязкости Ладыженской — Смагоринского. |
-| `WaldEntropyViscosity.lean` | `hasDerivAt_waldOneLoopLagrangian`<br>`derive_viscosity_renorm_from_wald_kss`<br>`derive_conformal_viscosity_from_wald_entropy` | Из производной лагранжиана Вальда $\partial\mathcal{L}_{\mathrm{Wald}}/\partial R = \varphi^2$ и предела КСС $\eta/s = \hbar/(4\pi k_B)$ выведена эффективная вязкость $\nu_{\mathrm{eff}} = \nu\varphi^2(|\omega|)$. |
-| `SymmetricStrainDissipation.lean` | `strain_double_dot_grad_eq_norm_sq`<br>`conformal_symmetric_stress_coercivity` | Доказана коэрцитивность полного вязкого тензора напряжений $\boldsymbol{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})$: $\boldsymbol{\Pi} : \nabla\mathbf{u} = 2\nu\varphi^2\|\mathbf{S}\|_F^2 \ge 2\nu\|\mathbf{S}\|_F^2 \ge 0$. |
-| `CylindricalVortexBounce.lean`<br>`LQCHolonomyBounce.lean` | `lqcCriticalDensity_eq_explicit`<br>`derive_lqc_friedmann_bounce_from_holonomy`<br>`cylindrical_vortex_radial_bounce` | Из кванта площади $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$ выведены критическая плотность отскока $\rho_{\mathrm{crit}}^{\mathrm{LQC}}$ и радиальный отскок растягивающейся вихревой трубки в метрике Кантовского — Сакса. |
-| `GravitationalWaveEchoUnitarity.lean`<br>`ParameterFreePredictions.lean` | `wronskian_scattering_unitarity`<br>`viscous_echo_alpha_ge_one_suppression`<br>`mass_selective_echo_suppression` | Доказаны унитарность $|R(k)|^2 + |T(k)|^2 = 1$, диссипативное подавление эха при $\alpha \ge 1$ и масс-селективное затухание мягкого эха для Einstein Telescope. |
-
----
-
-## Сборка и аудит аксиом
+## Сборка и аудит аксиом Lean 4
 
 ### Требования
 * **Lean 4:** `v4.32.0-rc1` (управляется через `elan`)
-* **Python 3.10+** (для численной и наблюдательной верификации): `numpy`, `scipy`, `matplotlib`, `h5py`, `requests`, `gwosc`
-
-### Проверка формальных доказательств
+* **Python 3.10+:** `numpy`, `scipy`, `matplotlib`, `h5py`, `requests`, `gwosc`
 
 ```powershell
-# 1. Полная сборка всех 68 модулей библиотеки
+# 1. Полная сборка всех 77 модулей библиотеки (2806 задач)
 lake build
 
-# 2. Сборка главной сквозной теоремы (17 следствий) и замкнутой теоремы УЧП
+# 2. Сборка главных сквозных теорем
 lake build NavierStokesMathlib.GrandUnifiedEverything
 
 # 3. Запуск централизованного аудита аксиом
@@ -72,20 +55,35 @@ lake env lean NavierStokesMathlib/AuditAll.lean
 py scripts/update_all_theorems.py
 ```
 
-Все **304 теоремы и леммы** (включая конструктивные антивакуумные свидетели `witness_*`) зависят исключительно от трёх стандартных аксиом ядра Lean 4 (`propext`, `Classical.choice`, `Quot.sound`) и не содержат заглушек `sorryAx`.
+Все **328 теорем и лемм** зависят исключительно от трёх стандартных аксиом ядра Lean 4 (`propext`, `Classical.choice`, `Quot.sound`) и не содержат заглушек `sorryAx`.
 
 ---
 
-## Численная и наблюдательная верификация (`simulations/`, `figures/`)
+## Вычислительный и наблюдательный контур (19 Python-скриптов)
 
-В репозитории представлен полный комплекс вычислительной верификации на Python с сохранением графиков в директорию `figures/`:
+### 1. Прямое 3D псевдоспектральное CFD-моделирование / 3D DNS (`figures/`)
+* **`2.py`** и **`simulations/cfd_3d_conformal_tgv.py`** — 3D БПФ-моделирование вихря Тейлора — Грина на периодическом кубе $[0, 2\pi]^3$ ($48^3$ и $64^3$, $\nu = 5 \cdot 10^{-4}$, $\kappa = 0.08$, схема RK4, точный проектор Лере $\max|\nabla\cdot\mathbf{u}| \sim 10^{-16}$, деалиасинг $2/3$ Орзага): подавление пика энстрофии на **−46.0%**, палинстрофии на **−70.9%**, интегрального $H^2$-бюджета на **−68.7%** и интеграла Била — Като — Майды на **−32.5%** (`figures/verified_navier_stokes_mathlib.png`, `figures/cfd_3d_conformal_tgv.png`).
+* **`simulations/planck_regularized_3d_dns.py`** — 3D DNS сталкивающихся антипараллельных вихревых трубок на решётке $64^3$ ($\nu = 3 \cdot 10^{-4}$) при $\kappa \in \{0,\, 0.0005,\, 0.002,\, 0.006\}$: подтверждает насыщение пика завихрённости $\|\boldsymbol{\omega}\|_{L^\infty}$ (до $-10.23\%$), сходимость к классическому каскаду при $\kappa \to 0^+$ (отличие $-0.28\%$ при $\kappa = 0.0005$) и линейное стягивание доли объёма планковского ядра $\mu(\Omega_{\mathrm{core}})/(2\pi)^3 \le 2E_{\max}\kappa/(2\pi)^3 \to 0$ (`figures/planck_regularized_3d_dns.pdf`).
 
-1. **Прямое 3D псевдоспектральное CFD-моделирование вихря Тейлора — Грина** (`1.py` / `2.py`, `figures/verified_navier_stokes_mathlib.png`):
-   * Интегрирование 3D-уравнений Навье — Стокса на периодическом кубе $[0, 2\pi]^3$ схемой RK4 с точным проектором Лере — Гельмгольца ($\max |\nabla \cdot \mathbf{u}| = 4.987 \times 10^{-16}$) и правилом деалиасинга 2/3 Орзага ($\nu = 5 \cdot 10^{-4}$, $\kappa = 0.08$): подавление пика энстрофии $E(t)$ на **−46.0%**, пика палинстрофии $D(t)$ на **−70.9%**, интегрального $H^2$-бюджета на **−68.7%** и интеграла Била — Като — Майды на **−32.5%**.
-2. **`simulations/lqc_bogoliubov_bounce.py`** (`figures/lqc_bogoliubov_bounce.png`) — интегрирование эффективной системы ОДУ LQC и модовых уравнений Боголюбова методом `DOP853` при $\gamma \approx 0.237533$ (невязка уравнения Фридмана $2.193 \times 10^{-15}$, точность вронскиана $3.012 \times 10^{-11}$, генерация энтропии Паркера $S_{\mathrm{vN}} = 0.352964\,k_B/\ell_P^3 > 0$).
-3. **Наблюдательная проверка на открытых данных LIGO (GWOSC, GWTC-1/2/3)** (`simulations/ligo_echo_check3.py`, `simulations/soft_echo_search.py`, `simulations/ligo_gwtc_stacking.py`, `figures/ligo_gwtc_stacking.pdf`):
-• Когерентный многодетекторный (H1+L1) анализ одиночных слияний O1–O3a (GW150914, GW170814, GW190521: $|R| < 0.0768\text{–}0.0919$, узкое окно 25–65 Гц $\alpha \ge 0.272$) и строгий фазово-инвариантный стэкинг 15 слияний вращающихся чёрных дыр Керра (формула Кардозу — Франца — Пани + off-source PSD): $R_{\mathrm{rms,on}} = 0.0694$ при фоне $\langle R_{\mathrm{bg}} \rangle = 0.0668 \pm 0.0103$ ($p = 0.353$), верхний предел $|R| < 0.0849$ ($95%\text{ CL}$) и нижний предел на 1-петлевую квантовую вязкость горизонта $\alpha \ge 0.567$ ($95%\text{ CL}$).
-4. Космологический отпечаток и беспараметрические предсказания ($\gamma = 0.237533$, $\alpha = 1$) (simulations/cosmological_gw_imprint.py, simulations/parameter_free_predictions.py, figures/cosmological_gw_imprint.pdf, figures/parameter_free_predictions.pdf):
-	• Einstein Telescope: масс-селективное мягкое эхо в полосе 15–60 Гц для слияний звёздных масс ($62,M_\odot$, $\langle R_{\mathrm{soft}} \rangle = 0.0678$, $\mathrm{SNR}_{\mathrm{echo}} = 10.17\sigma$) при полном подавлении для сверхтяжёлых остатков ($142,M_\odot$, $\mathrm{SNR} = 0.02\sigma$);
-	• LISA / NANOGrav (PTA): универсальный резонансный излом спектра первичных гравитационных волн при $k_{\mathrm{break}} / k_{\mathrm{bounce}} = 0.0170$ с глубиной подавления $\mathcal{P}_T^{\mathrm{conf}} / \mathcal{P}_T^{\mathrm{LQC}} = 0.4669$ ($-53.3%$) и сдвигом наклона $\Delta n_T = +0.0054$ (точность вронскиана $1.94 \times 10^{-11}$).
-powershell py 1.py py 2.py py simulations/lqc_bogoliubov_bounce.py py simulations/gw_echo_spectrum.py py simulations/ligo_echo_check3.py py simulations/viscous_echo_bounds.py py simulations/soft_echo_search.py py simulations/ligo_gwtc_stacking.py py simulations/cosmological_gw_imprint.py py simulations/parameter_free_predictions.py 
+### 2. Наблюдательный и байесовский анализ открытых данных LIGO / GWOSC
+* **`simulations/ligo_echo_check.py`**, **`ligo_echo_check2.py`**, **`ligo_echo_check3.py`** — однодетекторный (`H1`) и когерентный двухдетекторный (`H1+L1`) анализ слияний O1–O3a (GW150914, GW170814, GW190521: $R_{\mathrm{upper}} < 0.0768\text{–}0.0919$, 95% CL) с off-source отбеливанием по спектру Уэлча.
+* **`simulations/viscous_echo_bounds.py`** и **`simulations/soft_echo_search.py`** — пересчёт ограничений LIGO на 1-петлевую константу вязкости горизонта $\alpha$ и целевой поиск «мягкого эха» в низкочастотном окне `25–65 Гц` (`figures/viscous_echo_bounds.pdf`, `figures/soft_echo_search.pdf`).
+* **`simulations/ligo_gwtc_stacking.py`** — фазово-инвариантный ансамблевый стэкинг 15–16 слияний чёрных дыр Керра из каталогов GWTC-1/2/3 с учётом спиновой задержки Кардозу — Франца — Пани: $R_{\mathrm{rms,on}} = 0.0694$ при фоне $\langle R_{\mathrm{bg}} \rangle = 0.0668 \pm 0.0103$ ($p = 0.353$), верхний предел $|R| < 0.0849$ и нижний предел $\alpha \ge 0.567$ (`figures/ligo_gwtc_stacking.pdf`).
+* **`simulations/bayesian_echo_constraints.py`** — байесовский отбор моделей на основе **точного распределения Райса** (`scipy.stats.rice`) и построение 2D-карты исключения в плоскости $(\alpha, R_0)$: решающий байесовский фактор $\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{mirror}} = +42.07$ ($\mathcal{B} = 1.87 \times 10^{18}$) против бездиссипативного зеркального горизонта ($\alpha = 0$), полная совместимость с ОТО ($\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{GR}} = -0.51$) и байесовский нижний предел $\alpha \ge 1.314$ при $R_0 = 1$ (`figures/ligo_bayesian_2d_exclusion.pdf`).
+
+### 3. Квантовая гравитация (LQC), беспараметрические прогнозы и валидаторы
+* **`simulations/lqc_bogoliubov_bounce.py`** и **`simulations/gw_echo_spectrum.py`** — интегрирование ОДУ Гамильтона LQC ($\gamma \approx 0.237533$), модовых уравнений Боголюбова (невязка вронскиана $\sim 10^{-11}$, энтропия Паркера $S_{\mathrm{vN}} = 0.352964\,k_B/\ell_P^3 > 0$) и векторного уравнения Муханова — Сасаки (`figures/lqc_bogoliubov_bounce.png`, `figures/gw_planck_echo_spectrum.png`).
+* **`simulations/cosmological_gw_imprint.py`** и **`simulations/parameter_free_predictions.py`** — расчёт предсказаний без свободных параметров ($\gamma = 0.237533$, $\alpha = 1$): масс-селективное мягкое эхо (`15–60 Гц`, $\mathrm{SNR} = 10.17\sigma$ при $62\,M_\odot$) для **Einstein Telescope**, универсальный резонансный излом спектра первичных гравитационных волн $k_{\mathrm{break}} / k_{\mathrm{bounce}} = 0.0170$ ($\mathcal{P}_T^{\mathrm{conf}}/\mathcal{P}_T^{\mathrm{LQC}} = 0.4669$) для **LISA / NANOGrav** и логарифмический хвост спектра 3D-турбулентности $E(k)$ (`figures/cosmological_gw_imprint.pdf`, `figures/parameter_free_predictions.pdf`).
+• 1.py, simulate_phase_transition.py, validate_theory.py, validate_advanced.py, validate_all.py — прямой assert-аудит аналитических тождеств Lean 4 и регрессионный комплекс из 19 модульных проверок.
+```powershell
+
+Запуск основных скриптов верификации
+
+py 1.py
+py 2.py
+py simulations/planck_regularized_3d_dns.py
+py simulations/ligo_gwtc_stacking.py
+py simulations/bayesian_echo_constraints.py
+py simulations/lqc_bogoliubov_bounce.py
+py simulations/cosmological_gw_imprint.py
+py simulations/parameter_free_predictions.py
