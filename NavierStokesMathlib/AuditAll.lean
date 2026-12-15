@@ -170,3 +170,4 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesGlobalAttractor.grashofNumber_nonneg
 #print axioms NavierStokesGlobalAttractor.global_attractor_finite_fractal_dimension
 #print axioms NavierStokesGlobalAttractor.witness_forced_conformal_attractor
+#print axioms NavierStokesWeyl5DLift.horizon_membrane_viscosity_from_5d_lift

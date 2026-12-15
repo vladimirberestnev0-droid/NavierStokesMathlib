@@ -483,7 +483,7 @@
 * `derive_conformal_viscosity_from_wald_entropy`
 * `witness_wald_entropy_viscosity`
 
-### 📄 `Layer4_RicciEinsteinPlanck/Weyl5DWarpedLift.lean` (7)
+### 📄 `Layer4_RicciEinsteinPlanck/Weyl5DWarpedLift.lean` (8)
 * `conformalFactorSq_ge_one`
 * `fifthScaleCoord_nonneg_and_brane_anchor`
 * `fifthScaleCoord_strictMono_nonneg`
@@ -491,6 +491,7 @@
 * `head_on_equal_vortex_collision_bounce`
 * `bel_robinson_5d_exponential_damping`
 * `witness_lorentz_5d_warped_lift`
+* `horizon_membrane_viscosity_from_5d_lift`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/WeylConformalGeometry.lean` (7)
 * `weylNormSq_nonneg`
@@ -522,6 +523,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 81
-* **Верифицированных теорем и лемм:** 351
-* **Всего строк:** 15352
-* **Чистых строк кода:** 13500
+* **Верифицированных теорем и лемм:** 352
+* **Всего строк:** 15395
+* **Чистых строк кода:** 13540

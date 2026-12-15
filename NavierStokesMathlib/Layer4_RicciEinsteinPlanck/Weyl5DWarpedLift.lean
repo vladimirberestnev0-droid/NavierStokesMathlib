@@ -2,6 +2,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
 
 /-!
 # 5D-геометрия расслоения масштабов и подъём над 4D-браной (Слой 4)
@@ -201,6 +203,47 @@ theorem witness_lorentz_5d_warped_lift :
   have h_bounce := head_on_equal_vortex_collision_bounce 1 1 1 1
     zero_lt_one zero_lt_one zero_lt_one dyn rfl
   exact ⟨dyn, rfl, h_bounce.1, h_bounce.2⟩
+/-- Конформно-индуцированная эффективная вязкость вакуума, растущая с высотой
+    подъёма над 4D-браной: `ν_eff(w) = ν · exp(2 y(w)) = ν · φ²(w)` -/
+noncomputable def bulkInducedViscosity (ν κ ω₀ w : ℝ) : ℝ :=
+  ν * Real.exp (2 * fifthScaleCoord κ ω₀ w)
+
+/-- Квантовый предел отношения сдвиговой вязкости к плотности энтропии горизонта
+    (предел Ковтуна — Сона — Старинца / энтропия Вальда): `η / s = ħ / (4π k_B)` -/
+noncomputable def kssHorizonViscosityRatio (hbar k_B : ℝ) : ℝ :=
+  hbar / (4 * Real.pi * k_B)
+
+/-- 7. СИНТЕЗ МЕМБРАННОЙ ВЯЗКОСТИ И 5D-ПОДЪЁМА:
+    Когда локальная плотность энтропии вихревого ядра `s_loc(w) = s₀ · exp(2 y(w))`
+    растёт при подъёме в 5-е измерение, насыщение квантового предела горизонта
+    `η_eff(w) / s_loc(w) = ħ / (4π k_B)` индуцирует в точности конформное усиление
+    вязкости `η_eff(w) = η₀ · φ²(w) ≥ η₀` (где `η₀ = s₀ · ħ / (4π k_B)`) -/
+theorem horizon_membrane_viscosity_from_5d_lift
+    (κ ω₀ hbar k_B s₀ w : ℝ)
+    (hκ : 0 < κ) (hω₀ : 0 < ω₀) (hhbar : 0 < hbar) (hkB : 0 < k_B) (hs₀ : 0 < s₀) :
+    let y := fifthScaleCoord κ ω₀ w
+    let s_loc := s₀ * Real.exp (2 * y)
+    let η₀ := s₀ * kssHorizonViscosityRatio hbar k_B
+    let η_eff := s_loc * kssHorizonViscosityRatio hbar k_B
+    η_eff = η₀ * conformalFactorSq κ ω₀ w ∧ η₀ ≤ η_eff := by
+  intro y s_loc η₀ η_eff
+  have hphi_ge : 1 ≤ conformalFactorSq κ ω₀ w := conformalFactorSq_ge_one κ ω₀ w hκ hω₀
+  have hphi_pos : 0 < conformalFactorSq κ ω₀ w := by linarith
+  have hexp2 : Real.exp (2 * y) = conformalFactorSq κ ω₀ w := by
+    dsimp [y, fifthScaleCoord]
+    have h2 : 2 * ((1 / 2 : ℝ) * Real.log (conformalFactorSq κ ω₀ w)) =
+        Real.log (conformalFactorSq κ ω₀ w) := by ring
+    rw [h2, Real.exp_log hphi_pos]
+  have heq : η_eff = η₀ * conformalFactorSq κ ω₀ w := by
+    dsimp [η_eff, η₀, s_loc]
+    rw [hexp2]
+    ring
+  refine ⟨heq, ?_⟩
+  have hη₀_pos : 0 < η₀ := by
+    dsimp [η₀, kssHorizonViscosityRatio]
+    positivity
+  rw [heq]
+  nlinarith
 
 end NavierStokesWeyl5DLift
 

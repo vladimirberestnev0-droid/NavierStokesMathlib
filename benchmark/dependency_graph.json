@@ -3,8 +3,8 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 351,
-  "total_dependency_edges": 385,
+  "total_theorems_and_lemmas": 352,
+  "total_dependency_edges": 386,
   "witness_count": 50,
   "nodes": [
     {
@@ -2757,7 +2757,15 @@
       "kind": "theorem",
       "is_witness": true,
       "in_degree": 1,
-      "proof_lines": 11
+      "proof_lines": 26
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.horizon_membrane_viscosity_from_5d_lift",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 18
     },
     {
       "id": "NavierStokesWeylGeometry.weylNormSq_nonneg",
@@ -4340,6 +4348,10 @@
     {
       "source": "NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce",
       "target": "NavierStokesWeyl5DLift.witness_lorentz_5d_warped_lift"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "target": "NavierStokesWeyl5DLift.horizon_membrane_viscosity_from_5d_lift"
     },
     {
       "source": "NavierStokesWeylGeometry.weylNormSq_nonneg",
