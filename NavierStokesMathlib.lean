@@ -1,4 +1,4 @@
--- Root module for NavierStokesMathlib (68 verified modules across 4 architectural layers)
+-- Root module for NavierStokesMathlib (71 verified modules across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
 import NavierStokesMathlib.Layer1_Foundations.Core
@@ -43,6 +43,9 @@ import NavierStokesMathlib.Layer3_ConformalRegularity.MasterTheoremV3_GeometricZ
 import NavierStokesMathlib.Layer3_ConformalRegularity.suppressionH1
 import NavierStokesMathlib.Layer3_ConformalRegularity.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.UVUniversalityTheorem
+import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14Coercivity
+import NavierStokesMathlib.Layer3_ConformalRegularity.NonlinearH2CrossGradientClosure
+import NavierStokesMathlib.Layer3_ConformalRegularity.VanishingPlanckLimit
 
 -- Layer 4: Ricci-Einstein-Planck Conformal Bridge, Weyl Geometry, LQC Bounce & Predictions
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.Basic
@@ -92,3 +95,6 @@ import NavierStokesMathlib.GrandUnifiedEverything
 #print axioms NavierStokesGrandEverything.grand_unified_all_layers_theorem
 #print axioms NavierStokesGrandEverything.witness_grand_unified_all_layers
 #print axioms NavierStokesGrandEverything.grand_unified_closed_pde_master_theorem
+#print axioms NavierStokesSubcriticalW14.cubic_nonlinearity_absorbed_by_quartic_dissipation
+#print axioms NavierStokesNonlinearH2Closure.nonlinear_h2_palinstrophy_closure
+#print axioms NavierStokesVanishingPlanck.planck_core_measure_shrinks_with_kappa

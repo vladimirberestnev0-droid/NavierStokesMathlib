@@ -203,6 +203,9 @@
 ### 📄 `Layer3_ConformalRegularity/CubeEnergyBalanceFromPDE.lean` (1)
 * `derive_cube_energy_balance_from_projected_pde`
 
+### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure.lean` (1)
+* `galerkin_conformal_limit_closure_theorem`
+
 ### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
 * `palinstrophyCube_nonneg`
@@ -255,6 +258,16 @@
 * `local_conformal_dissipation_coercivity`
 * `master_geometric_zeta_regularity`
 
+### 📄 `Layer3_ConformalRegularity/NonlinearH2CrossGradientClosure.lean` (3)
+* `conformal_factor_derivative_bound`
+* `pointwise_cross_gradient_young_absorption`
+* `nonlinear_h2_palinstrophy_closure`
+
+### 📄 `Layer3_ConformalRegularity/SubcriticalW14Coercivity.lean` (3)
+* `pointwise_quartic_logarithmic_coercivity`
+* `cubic_nonlinearity_absorbed_by_quartic_dissipation`
+* `w14_korn_subcritical_energy_bound`
+
 ### 📄 `Layer3_ConformalRegularity/SymmetricStrainDissipation.lean` (6)
 * `sum_fin3`
 * `grad_eq_strain_add_rotation`
@@ -267,6 +280,11 @@
 * `uv_completion_universal_coercivity`
 * `ladyzhenskayaSmagorinsky_is_admissible_uv`
 * `witness_uv_universality`
+
+### 📄 `Layer3_ConformalRegularity/VanishingPlanckLimit.lean` (3)
+* `vanishing_planck_defect_bound`
+* `planck_core_measure_shrinks_with_kappa`
+* `tendsto_planck_core_bound_zero`
 
 ### 📄 `Layer3_ConformalRegularity/suppressionH1.lean` (1)
 * `derive_conformal_suppression_H1`
@@ -447,7 +465,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 68
-* **Верифицированных теорем и лемм:** 303
-* **Всего строк:** 12965
-* **Чистых строк кода:** 11400
+* **Рабочих модулей (.lean):** 72
+* **Верифицированных теорем и лемм:** 313
+* **Всего строк:** 13485
+* **Чистых строк кода:** 11839
