@@ -2,3 +2,7 @@
 
 .lake/
 __pycache__/
+
+simulations/cache/
+*.hdf5
+.lake/

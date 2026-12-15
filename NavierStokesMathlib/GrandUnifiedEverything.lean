@@ -43,9 +43,10 @@ namespace NavierStokesGrandEverything
 -- ============================================================================
 
 /-- ПОЛНАЯ СКВОЗНАЯ СИСТЕМА «ПЕРВЫЕ ПРИНЦИПЫ → 3D НАВЬЕ — СТОКС → LQC-ОТСКОК И СУБПЛАНК»:
-    Объединяет в одну замкнутую логическую конструкцию все 4 слоя репозитория (64 модуля, 15 следствий),
-    включая универсальность УФ-пополнения (`AdmissibleUVCompletion`) и полный тригонометрический
-    решатель Пуассона на торе 𝕋³ без симметрии чётности (`FullFourierH2Divergence`) -/
+    Объединяет в одну замкнутую логическую конструкцию все 4 слоя репозитория (64 модуля, 16 следствий),
+    включая универсальность УФ-пополнения (`AdmissibleUVCompletion`), полный тригонометрический
+    решатель Пуассона на торе 𝕋³ без симметрии чётности (`FullFourierH2Divergence`)
+    и диссипативное затухание гравитационно-волнового эха при α ≥ 1 -/
 structure GrandUnifiedAllLayersSystem
     {V : Type*} [Fintype V] [DecidableEq V]
     (lqc : LQCParameters) (k_B alpha : ℝ)
@@ -91,18 +92,19 @@ structure GrandUnifiedAllLayersSystem
   gw_scattering : MukhanovSasakiScatteringSystem A_in_sq A_ref_sq
   /-- 10. Универсальное УФ-пополнение вязкости φ_UV² ≥ φ_log² -/
   uv_completion : AdmissibleUVCompletion phi_uv_sq (oneLoopRelativisticKappa alpha lqc.p) omega0
-
 -- ============================================================================
--- 2. ГЛАВНАЯ СКВОЗНАЯ ТЕОРЕМА ПРОЕКТА (15 СКВОЗНЫХ СЛЕДСТВИЙ)
+-- 2. ГЛАВНАЯ СКВОЗНАЯ ТЕОРЕМА ПРОЕКТА (16 СКВОЗНЫХ СЛЕДСТВИЙ)
 -- ============================================================================
 
-/-- ГЛАВНАЯ ТЕОРЕМА ВСЕГО РЕПОЗИТОРИЯ `NavierStokesMathlib` (15 СКВОЗНЫХ СЛЕДСТВИЙ):
+/-- ГЛАВНАЯ ТЕОРЕМА ВСЕГО РЕПОЗИТОРИЯ `NavierStokesMathlib` (16 СКВОЗНЫХ СЛЕДСТВИЙ):
     (1)–(13) Базовые утверждения Слоёв 1–4, энтропии Вальда, обрезания Био — Савара,
              тензора деформаций S_ij и цилиндрического отскока Кантовского — Сакса;
     (14) [Слой 3: Универсальность УФ-пополнения] Коэрцитивность диссипации для произвольного
           допустимого УФ-пополнения φ_UV² ≥ φ_log² (1-петлевой логарифм как минимальный порог);
     (15) [Слой 2: Полный решатель на торе 𝕋³] Равномерная и абсолютная сходимость по Вейерштрассу
-          и разрешимость уравнения Пуассона для произвольных несимметричных полей (cos + sin) -/
+          и разрешимость уравнения Пуассона для произвольных несимметричных полей (cos + sin);
+    (16) [Слой 4 + LIGO] Диссипативное подавление гравитационно-волнового эха при α ≥ 1
+          и сужение модуляционной огибающей Фабри — Перо -/
 theorem grand_unified_all_layers_theorem
     {V : Type*} [Fintype V] [DecidableEq V]
     (lqc : LQCParameters) (k_B alpha : ℝ)
@@ -130,7 +132,9 @@ theorem grand_unified_all_layers_theorem
     (f : V → ℝ) (delta_phi : ℝ)
     (rho0 omega_norm : ℝ)
     (hnu_pos : 0 < nu) (hrho0_pos : 0 < rho0) (homega0_pos : 0 < omega0)
-    (G_grad : GradMatrix3) :
+    (G_grad : GradMatrix3)
+    (R0 gamma_base omega_dimless : ℝ)
+    (hR0_nn : 0 ≤ R0) (hR0_le : R0 ≤ 1) (hgamma_nn : 0 ≤ gamma_base) :
     -- (1) Сходимость 3D-ряда Эпштейна
     Summable NavierStokesEpsteinZeta.epsteinTerm ∧
     -- (2) Соленоидальность эволюции
@@ -157,11 +161,11 @@ theorem grand_unified_all_layers_theorem
     -- (10) Вывод конформной вязкости ν_eff = ν · φ² из энтропии Вальда и предела КСС
     (let p_th : EinsteinPlanckThermoConstants := { toEinsteinPlanckConstants := lqc.p, k_B := k_B, hkB_pos := h_all.hkB_pos }
      let R := vorticityInducedCurvature lqc.p.c omega_norm
-     let R0 := vorticityInducedCurvature lqc.p.c omega0
-     let dL_dR := 1 + alpha * planckLengthSq lqc.p * R * Real.log (1 + R / R0)
+     let R0_curv := vorticityInducedCurvature lqc.p.c omega0
+     let dL_dR := 1 + alpha * planckLengthSq lqc.p * R * Real.log (1 + R / R0_curv)
      let eta0 := nu * rho0
      let eta_eff := eta0 * (kssWaldEffectiveViscosity p_th dL_dR / kssMembraneBaseViscosity p_th)
-     HasDerivAt (waldOneLoopLagrangian alpha (planckLengthSq lqc.p) R0) dL_dR R ∧
+     HasDerivAt (waldOneLoopLagrangian alpha (planckLengthSq lqc.p) R0_curv) dL_dR R ∧
      eta_eff / rho0 = nu * conformalFactorSq (oneLoopRelativisticKappa alpha lqc.p) omega0 omega_norm) ∧
     -- (11) Планковская оценка интеграла ядра Био — Савара с обрезанием на радиусе отскока a(t) ≥ ℓ_P
     (∀ t : ℝ,
@@ -194,7 +198,12 @@ theorem grand_unified_all_layers_theorem
      (∀ {k : Lattice3}, k ≠ 0 → ∀ x : NavierStokesFullFourier.Vec3,
        waveNormSq L k * fullPoissonMode L fourier_data k x =
          fourier_data.d_cos k * Real.cos (wavePhase L k x) +
-         fourier_data.d_sin k * Real.sin (wavePhase L k x))) := by
+         fourier_data.d_sin k * Real.sin (wavePhase L k x))) ∧
+    -- (16) Диссипативное подавление гравитационно-волнового эха при α ≥ 1
+    (viscousEchoReflectivity R0 gamma_base alpha omega_dimless ≤
+       viscousEchoReflectivity R0 gamma_base 1 omega_dimless ∧
+     gwEchoPowerModulation (viscousEchoReflectivity R0 gamma_base alpha omega_dimless) delta_phi ≤
+       (1 + viscousEchoReflectivity R0 gamma_base 1 omega_dimless) ^ 2) := by
   -- 1–3. Извлекаем регулярность Слоя 3 (`MasterTheoremV3_GeometricZeta`)
   obtain ⟨h_sol, h_ET, h_smooth, _⟩ :=
     master_geometric_zeta_regularity L lerayProj u ω dω_dt stretch_vec advect_vec conf_lap_vec
@@ -307,15 +316,17 @@ theorem grand_unified_all_layers_theorem
           fourier_data.d_sin k * Real.sin (wavePhase L k x)) :=
     ⟨h_full_unif.1, h_full_unif.2,
      fun hk x ↦ fullPoissonMode_satisfies_poisson hL_pos fourier_data hk x⟩
+  -- 16. Диссипативное подавление гравитационно-волнового эха при α ≥ 1
+  have h_visc_echo := viscous_echo_alpha_ge_one_suppression
+    R0 gamma_base alpha omega_dimless delta_phi hR0_nn hR0_le hgamma_nn h_all.halpha_ge_one
   exact ⟨NavierStokesEpsteinZeta.summable_epsteinTerm,
     h_sol, ⟨h_ET, h_smooth⟩, h_lqc_dens, h_einstein, h_ricci, h_su2, h_thermo, h_gw,
-    h_wald, h_bs_cutoff, h_strain_coerc, h_cyl_bounce, h_uv_univ, h_full_solver⟩
-
+    h_wald, h_bs_cutoff, h_strain_coerc, h_cyl_bounce, h_uv_univ, h_full_solver, h_visc_echo⟩
 -- ============================================================================
 -- 3. НЕТРИВИАЛЬНЫЙ АНТИВАКУУМНЫЙ СВИДЕТЕЛЬ ВСЕХ ЧЕТЫРЁХ СЛОЁВ
 -- ============================================================================
 
-/-- ЯВНЫЙ СВИДЕТЕЛЬ СОВМЕСТИМОСТИ ВСЕХ ПОЛЕЙ `GrandUnifiedAllLayersSystem` (64 МОДУЛЯ, 15 СЛЕДСТВИЙ):
+/-- ЯВНЫЙ СВИДЕТЕЛЬ СОВМЕСТИМОСТИ ВСЕХ ПОЛЕЙ `GrandUnifiedAllLayersSystem` (64 МОДУЛЯ, 16 СЛЕДСТВИЙ):
     Конструктивно собирает все 4 слоя, включая модель Ладыженской — Смагоринского
     в классе допустимых УФ-пополнений и несимметричный тригонометрический решатель (cos + sin)
     без единого sorry -/
@@ -472,4 +483,4 @@ end NavierStokesGrandEverything
 
 #print axioms NavierStokesGrandEverything.grand_unified_all_layers_theorem
 #print axioms NavierStokesGrandEverything.witness_grand_unified_all_layers
-#eval IO.println "🏆 ГЛАВНАЯ СКВОЗНАЯ ТЕОРЕМА (15 СЛЕДСТВИЙ, 64 МОДУЛЯ) ВЕРИФИЦИРОВАНА БЕЗ SORRY!"
+#eval IO.println "🏆 ГЛАВНАЯ СКВОЗНАЯ ТЕОРЕМА (16 СЛЕДСТВИЙ, 64 МОДУЛЯ) ВЕРИФИЦИРОВАНА БЕЗ SORRY!"

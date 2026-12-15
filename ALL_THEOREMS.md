@@ -326,10 +326,13 @@
 * `grand_subplanckian_master_bridge`
 * `witness_grand_subplanckian_bridge`
 
-### 📄 `Layer4_RicciEinsteinPlanck/GravitationalWaveEchoUnitarity.lean` (3)
+### 📄 `Layer4_RicciEinsteinPlanck/GravitationalWaveEchoUnitarity.lean` (6)
 * `wronskian_scattering_unitarity`
 * `gw_echo_power_spectrum_envelope`
 * `witness_gw_echo_unitarity`
+* `viscous_echo_reflectivity_bounds`
+* `viscous_echo_alpha_ge_one_suppression`
+* `witness_viscous_echo_suppression`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/HydroRicciPerelmanDerivation.lean` (7)
 * `axial_stretch_induces_radial_neck_collapse`
@@ -424,6 +427,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 64
-* **Верифицированных теорем и лемм:** 287
-* **Всего строк:** 12112
-* **Чистых строк кода:** 10657
+* **Верифицированных теорем и лемм:** 290
+* **Всего строк:** 12200
+* **Чистых строк кода:** 10737
