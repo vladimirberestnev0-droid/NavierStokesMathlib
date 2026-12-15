@@ -1,6 +1,6 @@
 # NavierStokesMathlib
 
-[![DOI](https://zenodo.org10.5281/zenodo.25236700.svg)](https://doi.orgzenodo.25236700)
+[![DOI](https://zenodo.org10.5281/zenodo.25236700.svg)](https://doi.org)
 
 **Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации 3D-уравнений Навье — Стокса, структурного изоморфизма с 4D геометрией Вейля и LQC, 3D DNS и байесовского анализа данных LIGO**
 
@@ -114,6 +114,6 @@ py simulations/parameter_free_predictions.py
   publisher    = {Zenodo},
   version      = {v1.0.1},
   doi          = {10.5281/zenodo.25236700},
-  url          = {https://doi.orgzenodo.25236700}
+  url          = {https://doi.org}
 }
 ```
