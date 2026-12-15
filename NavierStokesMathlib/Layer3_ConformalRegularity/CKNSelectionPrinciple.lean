@@ -104,7 +104,6 @@ theorem ckn_selection_principle_vanishing_kappa
     (h_rhs_lim : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ κ : ℝ, 0 < κ → κ < δ → fam.cknLocalRHS κ ≤ RHS₀ + ε) :
     LHS₀ ≤ RHS₀ := by
   by_contra h_not
-  push_neg at h_not
   let ε := (LHS₀ - RHS₀) / 3
   have hε : 0 < ε := by dsimp [ε]; linarith
   rcases h_lsc ε hε with ⟨δ₁, hδ₁, h_lhs_bound⟩
