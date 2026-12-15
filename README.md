@@ -131,3 +131,8 @@ py simulations/parameter_free_predictions.py
   url          = {https://doi.org}
 }
 ```
+
+
+## Прикладная экосистема (6 инженерных пакетов)
+
+Подробное описание прикладных модулей на Python, PyTorch/JAX и C99 (cfd_stabilizer/, sciml_pinn/, gw_echo_bayes/, cfl_codegen/, singularity_monitor/, enchmark/) см. в [APPLIED_TOOLS.md](APPLIED_TOOLS.md).
