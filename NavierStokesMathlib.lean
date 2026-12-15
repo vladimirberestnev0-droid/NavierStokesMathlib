@@ -1,4 +1,4 @@
--- Root module for NavierStokesMathlib (71 verified modules across 4 architectural layers)
+-- Root module for NavierStokesMathlib (75 verified modules across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
 import NavierStokesMathlib.Layer1_Foundations.Core
@@ -26,25 +26,29 @@ import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayOrthogonalityL2
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayProjectorConstructive
 import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver
 
--- Layer 3: Conformal Regularity, Closed PDE Derivation, Strain Tensor & UV Universality
+-- Layer 3: Conformal Regularity, Closed PDE, Subcritical W^{1,4}, H² Closure & Cantor-Galerkin Limit
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartLogBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartSobolevBound
 import NavierStokesMathlib.Layer3_ConformalRegularity.BKMRegularityBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.BrezisGallouetLogBound
+import NavierStokesMathlib.Layer3_ConformalRegularity.CantorDiagonalGalerkin
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDEConformalRegularity
+import NavierStokesMathlib.Layer3_ConformalRegularity.ConstructiveGalerkinODE
 import NavierStokesMathlib.Layer3_ConformalRegularity.ContDiff
+import NavierStokesMathlib.Layer3_ConformalRegularity.ContinuousTimeGalerkinLimit
 import NavierStokesMathlib.Layer3_ConformalRegularity.CubeEnergyBalanceFromPDE
+import NavierStokesMathlib.Layer3_ConformalRegularity.GalerkinConformalClosure2
 import NavierStokesMathlib.Layer3_ConformalRegularity.GrandUnifiedNavierStokes
 import NavierStokesMathlib.Layer3_ConformalRegularity.H1ToH2BudgetBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.Koshi
 import NavierStokesMathlib.Layer3_ConformalRegularity.LocalGeometric
 import NavierStokesMathlib.Layer3_ConformalRegularity.MainLinkage
 import NavierStokesMathlib.Layer3_ConformalRegularity.MasterTheoremV3_GeometricZeta
+import NavierStokesMathlib.Layer3_ConformalRegularity.NonlinearH2CrossGradientClosure
+import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14Coercivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.suppressionH1
 import NavierStokesMathlib.Layer3_ConformalRegularity.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.UVUniversalityTheorem
-import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14Coercivity
-import NavierStokesMathlib.Layer3_ConformalRegularity.NonlinearH2CrossGradientClosure
 import NavierStokesMathlib.Layer3_ConformalRegularity.VanishingPlanckLimit
 
 -- Layer 4: Ricci-Einstein-Planck Conformal Bridge, Weyl Geometry, LQC Bounce & Predictions
@@ -71,7 +75,7 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.SubPlanckianThermodynamics
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.WaldEntropyViscosity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.WeylConformalGeometry
 
--- Top-Level Grand Unified Theorem (17 Cross-Layer Consequences & Closed PDE Master Theorem)
+-- Top-Level Grand Unified Theorem (18 Cross-Layer Consequences & Closed PDE Master Theorem)
 import NavierStokesMathlib.GrandUnifiedEverything
 
 -- Verification of axiom cleanliness across all 4 layers
@@ -85,6 +89,14 @@ import NavierStokesMathlib.GrandUnifiedEverything
 #print axioms NavierStokesSymmetricStrain.conformal_symmetric_stress_coercivity
 #print axioms NavierStokesUVUniversality.uv_completion_universal_coercivity
 #print axioms NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity
+#print axioms NavierStokesSubcriticalW14.cubic_nonlinearity_absorbed_by_quartic_dissipation
+#print axioms NavierStokesNonlinearH2Closure.nonlinear_h2_palinstrophy_closure
+#print axioms NavierStokesVanishingPlanck.planck_core_measure_shrinks_with_kappa
+#print axioms NavierStokesConstructiveGalerkinODE.derive_w14_budget_from_galerkin_energy_ode
+#print axioms NavierStokesGalerkinClosure.constructive_galerkin_ode_to_limit_closure
+#print axioms NavierStokesGalerkinClosure.witness_constructive_galerkin_ode
+#print axioms NavierStokesCantorGalerkin.cantor_limit_global_hm_and_lipschitz
+#print axioms NavierStokesContinuousTimeLimit.continuous_time_global_hm_limit
 #print axioms NavierStokesLQCBounce.derive_lqc_friedmann_bounce_from_holonomy
 #print axioms NavierStokesWaldEntropy.derive_conformal_viscosity_from_wald_entropy
 #print axioms NavierStokesCylindricalBounce.cylindrical_vortex_radial_bounce
@@ -95,6 +107,4 @@ import NavierStokesMathlib.GrandUnifiedEverything
 #print axioms NavierStokesGrandEverything.grand_unified_all_layers_theorem
 #print axioms NavierStokesGrandEverything.witness_grand_unified_all_layers
 #print axioms NavierStokesGrandEverything.grand_unified_closed_pde_master_theorem
-#print axioms NavierStokesSubcriticalW14.cubic_nonlinearity_absorbed_by_quartic_dissipation
-#print axioms NavierStokesNonlinearH2Closure.nonlinear_h2_palinstrophy_closure
-#print axioms NavierStokesVanishingPlanck.planck_core_measure_shrinks_with_kappa
+#print axioms NavierStokesGrandEverything.grand_unified_subcritical_galerkin_master_theorem

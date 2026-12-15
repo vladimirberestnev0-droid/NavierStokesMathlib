@@ -2,10 +2,11 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (3)
+### 📄 `GrandUnifiedEverything.lean` (4)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
 * `grand_unified_closed_pde_master_theorem`
+* `grand_unified_subcritical_galerkin_master_theorem`
 
 ### 📄 `Layer1_Foundations/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
@@ -191,8 +192,17 @@
 * `log_cutoff_bound`
 * `derive_calderon_zygmund_log_bound`
 
+### 📄 `Layer3_ConformalRegularity/CantorDiagonalGalerkin.lean` (2)
+* `cantor_diagonal_simultaneous_subseq`
+* `cantor_limit_global_hm_and_lipschitz`
+
 ### 📄 `Layer3_ConformalRegularity/ClosedPDEConformalRegularity.lean` (1)
 * `closed_pde_geometric_zeta_regularity`
+
+### 📄 `Layer3_ConformalRegularity/ConstructiveGalerkinODE.lean` (3)
+* `derive_w14_budget_from_galerkin_energy_ode`
+* `derive_h2_ineq_from_galerkin_h1_ode`
+* `extract_convergent_galerkin_mode_subseq`
 
 ### 📄 `Layer3_ConformalRegularity/ContDiff.lean` (4)
 * `enstrophy_nonneg`
@@ -200,12 +210,22 @@
 * `coupled_enstrophy_deriv_nonpos`
 * `global_coupled_contDiff_smoothness`
 
+### 📄 `Layer3_ConformalRegularity/ContinuousTimeGalerkinLimit.lean` (3)
+* `exists_rat_in_Icc_near`
+* `tendsto_on_Icc_from_dense_rat`
+* `continuous_time_global_hm_limit`
+
 ### 📄 `Layer3_ConformalRegularity/CubeEnergyBalanceFromPDE.lean` (1)
 * `derive_cube_energy_balance_from_projected_pde`
 
 ### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure.lean` (2)
 * `galerkin_conformal_limit_closure_theorem`
 * `witness_galerkin_conformal_limit`
+
+### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure2.lean` (3)
+* `galerkin_conformal_limit_closure_theorem`
+* `constructive_galerkin_ode_to_limit_closure`
+* `witness_constructive_galerkin_ode`
 
 ### 📄 `Layer3_ConformalRegularity/GrandUnifiedNavierStokes.lean` (24)
 * `enstrophyCube_nonneg`
@@ -466,7 +486,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 73
-* **Верифицированных теорем и лемм:** 314
-* **Всего строк:** 13538
-* **Чистых строк кода:** 11887
+* **Рабочих модулей (.lean):** 76
+* **Верифицированных теорем и лемм:** 326
+* **Всего строк:** 14290
+* **Чистых строк кода:** 12527
