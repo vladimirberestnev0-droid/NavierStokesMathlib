@@ -142,9 +142,11 @@
 * `spectralLeray_projects_to_solenoidal`
 * `spectralLeray_fixes_solenoidal`
 
-### 📄 `Layer2_SpectralGalerkin/SpectralGalerkinODEIdentity.lean` (2)
+### 📄 `Layer2_SpectralGalerkin/SpectralGalerkinODEIdentity.lean` (4)
+* `pressure_orthogonal_to_divergence_free`
 * `derive_galerkin_energy_deriv_from_modes`
-* `galerkin_energy_ode_identity_from_skew_nonlinearity`
+* `galerkin_energy_ode_identity_from_modes`
+* `witness_spectral_galerkin_ode`
 
 ### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Basic.lean` (1)
 * `measurableSet_Cube3`
@@ -491,6 +493,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 77
-* **Верифицированных теорем и лемм:** 328
-* **Всего строк:** 14412
-* **Чистых строк кода:** 12637
+* **Верифицированных теорем и лемм:** 330
+* **Всего строк:** 14523
+* **Чистых строк кода:** 12732
