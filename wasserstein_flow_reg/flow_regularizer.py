@@ -1,17 +1,24 @@
 ﻿"""
 WassersteinFlowRegularizer: W^{1,4}-Coercive Trajectory Regularizer for Flow Matching & CNFs.
+Supports both PyTorch (with autograd) and NumPy backends in arbitrary dimension d >= 2.
 Derived from NavierStokesMathlib (SubcriticalW14Coercivity.lean, DOI: 10.5281/zenodo.25236700).
 """
 
 import numpy as np
 
+try:
+    import torch
+    HAS_TORCH = True
+except ImportError:
+    HAS_TORCH = False
+
+
 class WassersteinFlowRegularizer:
     """
-    Неинвазивный геометрический регуляризатор векторного поля скоростей v_theta(t, x)
-    в генеративных моделях Flow Matching / Continuous Normalizing Flows:
-      - В разреженных областях (||curl v|| << omega_0) множитель phi^2 ~ 1 (не мешает обучению).
-      - В зонах резкого сдвига и пересечения траекторий вводит квартично-логарифмический штраф
-        W^{1,4}, запрещая схлопывание якобиана и выпрямляя траектории генерации.
+    Геометрический регуляризатор векторного поля скоростей v_theta(t, x) в произвольной
+    размерности d >= 2 (Flow Matching / Continuous Normalizing Flows).
+    Контролирует как вихревой сдвиг (антисимметричная часть Omega), так и лобовое
+    схлопывание траекторий (симметричная часть деформаций S).
     """
 
     def __init__(self, kappa: float = 5e-3, omega_0: float = 1.0, lambda_reg: float = 1e-2):
@@ -19,23 +26,34 @@ class WassersteinFlowRegularizer:
         self.omega_0_sq = float(omega_0 ** 2)
         self.lambda_reg = float(lambda_reg)
 
-    def compute_penalty(self, jacobian_v: np.ndarray) -> dict:
+    def compute_penalty(self, jacobian_v):
         """
-        jacobian_v: тензор пространственных градиентов поля скоростей формы (B, 3, 3),
-                    где J[:, i, j] = dv_i / dx_j.
+        jacobian_v: тензор пространственных градиентов поля скоростей формы (B, d, d),
+                    где J[:, i, j] = dv_i / dx_j (torch.Tensor или np.ndarray).
         """
+        if HAS_TORCH and torch.is_tensor(jacobian_v):
+            J = jacobian_v
+            S = 0.5 * (J + J.transpose(1, 2))
+            strain_sq = torch.sum(S ** 2, dim=(1, 2))
+            grad_norm_sq = torch.sum(J ** 2, dim=(1, 2))
+
+            phi_sq = 1.0 + self.kappa * grad_norm_sq * torch.log1p(grad_norm_sq / self.omega_0_sq)
+            excess_density = (phi_sq - 1.0) * strain_sq
+            penalty = self.lambda_reg * torch.mean(excess_density)
+
+            return {
+                "flow_reg_loss": penalty,
+                "phi_sq_mean": float(torch.mean(phi_sq).detach().cpu()),
+                "phi_sq_max": float(torch.max(phi_sq).detach().cpu()),
+                "active_shear_fraction": float(torch.mean((phi_sq > 1.05).float()).detach().cpu()),
+            }
+
         J = np.asarray(jacobian_v, dtype=np.float64)
-        # Симметричная часть S (растяжение/сдвиг) и антисимметричная роторная часть omega
         S = 0.5 * (J + np.swapaxes(J, 1, 2))
         strain_sq = np.sum(S ** 2, axis=(1, 2))
+        grad_norm_sq = np.sum(J ** 2, axis=(1, 2))
 
-        ox = J[:, 2, 1] - J[:, 1, 2]
-        oy = J[:, 0, 2] - J[:, 2, 0]
-        oz = J[:, 1, 0] - J[:, 0, 1]
-        vort_sq = ox ** 2 + oy ** 2 + oz ** 2
-
-        phi_sq = 1.0 + self.kappa * vort_sq * np.log1p(vort_sq / self.omega_0_sq)
-        # Избыточная плотность диссипации сверх стандартного L2-штрафа (phi^2 - 1) * ||S||_F^2
+        phi_sq = 1.0 + self.kappa * grad_norm_sq * np.log1p(grad_norm_sq / self.omega_0_sq)
         excess_density = (phi_sq - 1.0) * strain_sq
         penalty = self.lambda_reg * float(np.mean(excess_density))
 
@@ -46,22 +64,23 @@ class WassersteinFlowRegularizer:
             "active_shear_fraction": float(np.mean(phi_sq > 1.05)),
         }
 
+
 if __name__ == "__main__":
-    print("=" * 84)
-    print("ТЕСТ РЕГУЛЯРИЗАТОРА FLOW MATCHING WassersteinFlowRegularizer (W^{1,4}-Coercivity)")
-    print("=" * 84)
+    print("=" * 88)
+    print("ТЕСТ РЕГУЛЯРИЗАТОРА FLOW MATCHING WassersteinFlowRegularizer (d=16, W^{1,4}-Coercivity)")
+    print("=" * 88)
     rng = np.random.default_rng(21)
     reg = WassersteinFlowRegularizer(kappa=5e-3, omega_0=1.0, lambda_reg=1e-2)
 
-    # 1. Гладкое латентное пространство (почти прямые траектории)
-    J_smooth = rng.normal(0.0, 0.25, size=(256, 3, 3))
+    # 1. Гладкий 16-мерный латентный поток
+    J_smooth = rng.normal(0.0, 0.10, size=(256, 16, 16))
     r_smooth = reg.compute_penalty(J_smooth)
 
-    # 2. Зона коллапса / пересечения траекторий на мультимодальном распределении
-    J_tangled = rng.normal(0.0, 0.25, size=(256, 3, 3))
-    J_tangled[:32] += rng.normal(0.0, 6.0, size=(32, 3, 3))
-    r_tangled = reg.compute_penalty(J_tangled)
+    # 2. Лобовое сжатие / коллапс траекторий (безвихревой диагональный сдвиг)
+    J_collapse = rng.normal(0.0, 0.10, size=(256, 16, 16))
+    J_collapse[:32, 0, 0] = -12.0
+    r_collapse = reg.compute_penalty(J_collapse)
 
-    print(f"1. Гладкий поток (нет пересечений) : Loss={r_smooth['flow_reg_loss']:.6f} | mean(phi^2)={r_smooth['phi_sq_mean']:.4f} | активных точек={r_smooth['active_shear_fraction']*100:.1f}%")
-    print(f"2. Спутанные траектории (сдвиг)    : Loss={r_tangled['flow_reg_loss']:.6f} | max(phi^2) ={r_tangled['phi_sq_max']:.2f} | активных точек={r_tangled['active_shear_fraction']*100:.1f}%")
-    print("=" * 84)
+    print(f"1. Гладкий 16D поток            : Loss={r_smooth['flow_reg_loss']:.6f} | mean(phi^2)={r_smooth['phi_sq_mean']:.4f} | активных={r_smooth['active_shear_fraction']*100:.1f}%")
+    print(f"2. Схлопывание траекторий (16D) : Loss={r_collapse['flow_reg_loss']:.6f} | max(phi^2) ={r_collapse['phi_sq_max']:.2f} | активных={r_collapse['active_shear_fraction']*100:.1f}%")
+    print("=" * 88)
