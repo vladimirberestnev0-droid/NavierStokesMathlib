@@ -1,6 +1,7 @@
 -- Root module for NavierStokesMathlib (80 verified modules across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.Weyl5DWarpedLift
 import NavierStokesMathlib.Layer3_ConformalRegularity.ConformalHelicityDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.CKNSelectionPrinciple
 import NavierStokesMathlib.Layer3_ConformalRegularity.GlobalAttractorDimension

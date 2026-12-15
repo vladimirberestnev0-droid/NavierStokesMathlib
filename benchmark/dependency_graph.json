@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 344,
-  "total_dependency_edges": 377,
-  "witness_count": 49,
+  "total_theorems_and_lemmas": 351,
+  "total_dependency_edges": 385,
+  "witness_count": 50,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -1117,7 +1117,7 @@
       "kind": "theorem",
       "is_witness": false,
       "in_degree": 1,
-      "proof_lines": 28
+      "proof_lines": 27
     },
     {
       "id": "NavierStokesCKNSelection.witness_ckn_selection_principle",
@@ -2704,6 +2704,62 @@
       "proof_lines": 35
     },
     {
+      "id": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 11
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.fifthScaleCoord_nonneg_and_brane_anchor",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 9
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.fifthScaleCoord_strictMono_nonneg",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 35
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.lorentz_5d_simultaneous_slice_separation",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 18
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 15
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.bel_robinson_5d_exponential_damping",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 19
+    },
+    {
+      "id": "NavierStokesWeyl5DLift.witness_lorentz_5d_warped_lift",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 11
+    },
+    {
       "id": "NavierStokesWeylGeometry.weylNormSq_nonneg",
       "layer": "Layer4_RicciEinsteinPlanck",
       "kind": "lemma",
@@ -2838,10 +2894,6 @@
       "target": "NavierStokesGrandEverything.grand_unified_all_layers_theorem"
     },
     {
-      "source": "NavierStokesPlanckPhysics.conformalFactorSq_ge_one",
-      "target": "NavierStokesGrandEverything.grand_unified_all_layers_theorem"
-    },
-    {
       "source": "NavierStokesRicciBarrier.planck_ricci_curvature_bound",
       "target": "NavierStokesGrandEverything.grand_unified_all_layers_theorem"
     },
@@ -2859,6 +2911,10 @@
     },
     {
       "source": "NavierStokesWaldEntropy.derive_conformal_viscosity_from_wald_entropy",
+      "target": "NavierStokesGrandEverything.grand_unified_all_layers_theorem"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
       "target": "NavierStokesGrandEverything.grand_unified_all_layers_theorem"
     },
     {
@@ -3806,15 +3862,15 @@
       "target": "NavierStokesSymmetricStrain.witness_symmetric_strain_dissipation"
     },
     {
-      "source": "NavierStokesPlanckPhysics.conformalFactorSq_ge_one",
-      "target": "NavierStokesUVUniversality.uv_completion_universal_coercivity"
-    },
-    {
       "source": "NavierStokesSymmetricStrain.conformal_symmetric_stress_coercivity",
       "target": "NavierStokesUVUniversality.uv_completion_universal_coercivity"
     },
     {
       "source": "NavierStokesSymmetricStrain.sum_fin3",
+      "target": "NavierStokesUVUniversality.uv_completion_universal_coercivity"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
       "target": "NavierStokesUVUniversality.uv_completion_universal_coercivity"
     },
     {
@@ -4162,7 +4218,7 @@
       "target": "NavierStokesParameterFree.mass_selective_echo_suppression"
     },
     {
-      "source": "NavierStokesPlanckPhysics.conformalFactorSq_ge_one",
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
       "target": "NavierStokesPlanckPhysics.correspondence_classical_deviation_bound"
     },
     {
@@ -4252,6 +4308,38 @@
     {
       "source": "NavierStokesWaldEntropy.hasDerivAt_waldOneLoopLagrangian",
       "target": "NavierStokesWaldEntropy.witness_wald_entropy_viscosity"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "target": "NavierStokesWeyl5DLift.fifthScaleCoord_nonneg_and_brane_anchor"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "target": "NavierStokesWeyl5DLift.fifthScaleCoord_strictMono_nonneg"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "target": "NavierStokesWeyl5DLift.lorentz_5d_simultaneous_slice_separation"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.fifthScaleCoord_strictMono_nonneg",
+      "target": "NavierStokesWeyl5DLift.lorentz_5d_simultaneous_slice_separation"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.fifthScaleCoord_strictMono_nonneg",
+      "target": "NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.lorentz_5d_simultaneous_slice_separation",
+      "target": "NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.conformalFactorSq_ge_one",
+      "target": "NavierStokesWeyl5DLift.bel_robinson_5d_exponential_damping"
+    },
+    {
+      "source": "NavierStokesWeyl5DLift.head_on_equal_vortex_collision_bounce",
+      "target": "NavierStokesWeyl5DLift.witness_lorentz_5d_warped_lift"
     },
     {
       "source": "NavierStokesWeylGeometry.weylNormSq_nonneg",
