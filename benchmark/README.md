@@ -26,7 +26,7 @@ configs:
 
 **Machine-verified Lean 4 / Mathlib benchmark for nonlinear PDEs, constructive functional analysis, 4D Weyl conformal geometry, and Loop Quantum Cosmology (344 theorems & lemmas, 49 anti-vacuity witnesses, 377 dependency edges, zero `sorryAx`).**
 
-* **Source Repository:** [https://github.com](https://github.com)
+* **Source Repository:** [https://github.com](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)
 * **Archival DOI (Zenodo):** [10.5281/zenodo.25236700](https://doi.org)
 * **Lean Toolchain:** `v4.32.0-rc1` (Mathlib)
 
