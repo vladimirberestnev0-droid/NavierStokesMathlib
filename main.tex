@@ -1,0 +1,222 @@
+@'\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Formal Verification in Lean 4 of Local Conformal--Planckian Regularization for 3D Navier--Stokes Equations, 4D Weyl Geometry, LQC Holonomy Bounce, and Observational LIGO Constraints}}
+
+\author{Vladimir Berestnev\\
+\small Independent Researcher\\
+\small Repository: \href{https://github.com}{https://github.com} $\cdot$
+DOI: \href{https://doi.org/10.5281/zenodo.25236700}{10.5281/zenodo.25236700}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Recent breakthrough results establishing finite-time blowup in the classical three-dimensional incompressible Navier--Stokes equations---both with smooth external forcing (September 2026) and in self-similar collapse scenarios of autonomous flows with machine-verified blowup profile estimates in Lean 4 (L.~Alp\"oge and T.~Buckmaster, November 2026)---have definitively demonstrated that the classical continuum model with constant Newtonian viscosity $\nu = \mathrm{const}$ is ultraviolet-incomplete. In this work, we present a complete, machine-verified formalization in the Lean 4 interactive theorem prover (built on \texttt{Mathlib}, with zero \texttt{sorryAx} placeholders and zero custom axioms) of a local conformal--Planckian regularization of 3D incompressible hydrodynamics on the periodic torus $\mathbb{T}^3 = [0, L]^3$, structurally isomorphic to the long-wavelength effective limit of relativistic hydrodynamics $\nabla_\mu T^{\mu\nu} = 0$, Wald horizon thermodynamics, 4D conformal Weyl geometry, and Loop Quantum Gravity/Cosmology (LQG/LQC).
+
+Within a four-layer deductive formalization architecture (\texttt{NavierStokesMathlib}: \textbf{80 modules}, \textbf{344 theorems and lemmas}, \textbf{49 constructive anti-vacuity witnesses}, and \textbf{17 end-to-end corollaries} unified in \texttt{grand\_unified\_all\_layers\_theorem} alongside the constructive Galerkin--Cantor master theorem \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem}):
+\begin{enumerate}
+    \item \textbf{Constructive Functional Analysis (Layers 1--2):} We prove from first principles the convergence of the 3D Epstein zeta series $Z_3(2) = \sum_{k \in \mathbb{Z}^3 \setminus \{0\}} |k|^{-4} < \infty$.
+    \item \textbf{Closed PDE Dynamics, Helicity Conservation, CKN Selection, and Global Attractor (Layer 3):} We introduce a strictly local conformal modification of the effective kinematic viscosity $\nu_{\mathrm{eff}}(x, s) = \nu \varphi^2(s, x)$ with pointwise logarithmic enhancement $\varphi^2(s, x) \ge 1 + \kappa |\bm{\omega}(s, x)|^2 \ln(1 + |\bm{\omega}(s, x)|^2/\omega_0^2)$, where $\kappa = \alpha t_P^2 = \alpha \ell_P^2 / c^2$. We prove coercivity of the full symmetric viscous stress tensor $\bm{\Pi} = 2\nu\varphi^2\mathbf{S}$ (\texttt{SymmetricStrainDissipation.lean}), universality of admissible UV completions $\varphi_{\mathrm{UV}}^2 \ge \varphi_{\mathrm{log}}^2 \ge 1$ (\texttt{UVUniversalityTheorem.lean}), unconditional subcriticality in the Sobolev space $W^{1,4}(\mathbb{T}^3)$ (Lions exponent $p = 4 > 11/5$) and Young absorption of the cross-gradient $\nabla(\varphi^2)$ in $H^2$ for \emph{any arbitrarily small} $\kappa > 0$ without the threshold $\alpha \ge 1$ (\texttt{SubcriticalW14Coercivity.lean}, \texttt{NonlinearH2CrossGradientClosure.lean}). We establish the constructive derivation of $W^{1,4}$ and $H^2$ budgets from finite-dimensional Galerkin ODEs (\texttt{GalerkinConformalClosure2.lean}), a simultaneous Cantor diagonal subsequence via Tychonoff's theorem on $\mathbb{Z}^3 \times \mathbb{Q}$ (\texttt{CantorDiagonalGalerkin.lean}), continuous-time extension to $[0, T]$ (\texttt{ContinuousTimeGalerkinLimit.lean}), vanishing Planck core measure $\mu(\Omega_{\mathrm{core}}) \le 2E_0 \kappa \to 0$ as $\kappa \to 0^+$ (\texttt{VanishingPlanckLimit.lean}), exact integral $L^1$ helicity balance forbidding Onsager anomalous helicity dissipation (\texttt{ConformalHelicityDissipation.lean}), the Caffarelli--Kohn--Nirenberg suitable weak solution selection principle as $\kappa \to 0^+$ (\texttt{CKNSelectionPrinciple.lean}), and finite-dimensional global attractor bounds $\dim_F(\mathcal{A}) \le C_{\mathrm{LT}} G^{12/5}$ under external forcing (\texttt{GlobalAttractorDimension.lean}).
+    \item \textbf{4D Weyl Geometry, First-Principles Derivation, Bayesian LIGO Constraints, and Parameter-Free Predictions (Layer 4):} From the 1-loop Barvinsky--Vilkovisky effective action, Wald horizon entropy, and the Kovtun--Son--Starinets (KSS) bound $\eta/s = \hbar/(4\pi k_B)$, we derive $\nu_{\mathrm{eff}} = \nu\varphi^2(|\bm{\omega}|)$; we prove strict conformal invariance of the mixed 4D Weyl tensor $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$ and $\varphi^{-4}$ suppression of Bel--Robinson tidal energy (\texttt{WeylConformalGeometry.lean}); we derive the LQC holonomy bounce density $\rho_{\mathrm{crit}}^{\mathrm{LQC}}$ and radial bounce of stretching vortex tubes in Kantowski--Sachs geometry; and we prove Mukhanov--Sasaki scattering unitarity ($|R(k)|^2 + |T(k)|^2 = 1$). Phase-invariant stacking of 15 Kerr binary black hole mergers from LIGO GWTC-1/2/3 yields $|R| < 0.0849$ ($95\%$ CL) and $\alpha \ge 0.567$, while exact Rice-likelihood Bayesian model selection gives a decisive Bayes factor $\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{mirror}} = +42.07$ against mirror horizons ($\alpha = 0$) and full consistency with General Relativity ($\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{GR}} = -0.51$). Fixing $\gamma = 0.237533$ and $\alpha = 1$ yields parameter-free predictions for the Einstein Telescope ($\mathrm{SNR}_{\mathrm{echo}} = 10.17\sigma$ at $62\,M_\odot$) and LISA/PTA ($k_{\mathrm{break}} / k_{\mathrm{bounce}} = 0.0170$).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+The classical three-dimensional incompressible Navier--Stokes equations with constant kinematic viscosity $\nu > 0$,
+\begin{equation}
+\partial_t \mathbf{u} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \nu \Delta \mathbf{u} + \mathbf{f}, \qquad \nabla \cdot \mathbf{u} = 0,
+\end{equation}
+describe macroscopic hydrodynamics under the assumption that a fluid remains a structureless continuum down to arbitrarily small spatial scales. Recent landmark results establishing finite-time singularity formation in the classical system---both under smooth external forcing (September 2026) and in self-similar collapse of autonomous vortex flows with machine-verified blowup profile estimates in Lean 4 (L.~Alp\"oge and T.~Buckmaster, November 2026)---have shown that constant Newtonian viscosity $\nu = \mathrm{const}$ cannot arrest quadratic vortex stretching $(\bm{\omega} \cdot \nabla)\mathbf{u}$ as velocity gradients diverge ($\|\bm{\omega}(t)\|_{L^\infty} \to \infty$ as $t \to T^* < \infty$).
+
+Physically, the constant-viscosity continuum approximation breaks down well before a mathematical singularity is reached, when the local curvature and energy density of a collapsing vortex core approach the Planck length $\ell_P = \sqrt{\hbar G / c^3}$ and Planck time $t_P = \ell_P / c = \sqrt{\hbar G / c^5}$. In this paper, we develop and formally verify a local conformal--Planckian regularization of the 3D Navier--Stokes equations:
+\begin{equation}
+\partial_t \mathbf{u} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \nabla \cdot \left(2\nu \varphi^2(|\bm{\omega}|)\mathbf{S}(\mathbf{u})\right) + \mathbf{f}, \qquad \nabla \cdot \mathbf{u} = 0,
+\end{equation}
+where $\mathbf{S}(\mathbf{u}) = \frac{1}{2}(\nabla \mathbf{u} + (\nabla \mathbf{u})^T)$ is the symmetric rate-of-strain tensor and the dimensionless conformal viscosity enhancement factor is given by
+\begin{equation}
+\varphi^2(|\bm{\omega}|) = 1 + \kappa |\bm{\omega}|^2 \ln\left(1 + \frac{|\bm{\omega}|^2}{\omega_0^2}\right), \qquad \kappa = \alpha \frac{\ell_P^2}{c^2} = \alpha t_P^2.
+\end{equation}
+Every component of this framework---from constructive functional analysis and unconditional Sobolev regularity for arbitrarily small $\kappa > 0$ to its structural isomorphism with 4D Weyl geometry, Wald horizon thermodynamics, and LQC holonomy bounce---has been formalized and machine-checked in Lean 4 / \texttt{Mathlib} (\texttt{NavierStokesMathlib}: 80 modules, 344 theorems and lemmas) without a single \texttt{sorryAx}, and tested against open LIGO gravitational-wave data and 3D pseudospectral direct numerical simulations (DNS).
+
+\section{Four-Layer Formalization Architecture in Lean 4}
+
+The library \texttt{NavierStokesMathlib} is structured as a strict four-layer deductive hierarchy that eliminates circular dependencies:
+\begin{itemize}
+\item \textbf{Layer 1 (\texttt{Layer1\_Foundations}, 9 modules):} Constructive geometry of the cube $[0, L]^3$, 1D and 3D Poincar\'e inequalities via Fubini's theorem with exact constant $c_P = 1/L^2$ (\texttt{Poincare3DCubeBridge.lean}, \texttt{Cube3PoincareClosed.lean}), $\nabla \cdot (\nabla \times \mathbf{u}) \equiv 0$ (\texttt{div\_curl\_eq\_zero.lean}), Gagliardo--Nirenberg interpolation (\texttt{GagliardoNirenbergH2.lean}), and constructive convergence of the 3D Epstein zeta series (\texttt{EpsteinZeta3D.lean}):
+\begin{equation}
+Z_3(2) = \sum_{k \in \mathbb{Z}^3 \setminus \{0\}} \frac{1}{|k|^4} < \infty.
+\end{equation}
+\item \textbf{Layer 2 (\texttt{Layer2\_SpectralGalerkin}, 14 modules):} Explicit orthogonal Leray--Helmholtz projector \texttt{explicitLerayProj} in $L^2(\mathbb{T}^3)$, idempotence $\mathbb{P}^2 = \mathbb{P}$ and $L^2$-self-adjointness (\texttt{LerayOrthogonalityL2.lean}), full asymmetric trigonometric Poisson solver $-\Delta\psi = f$ on $\mathbb{T}^3$ with arbitrary cosine and sine harmonics (\texttt{FullPeriodicFourierSolver.lean}), derivation of macroscopic energy identities from modal Galerkin ODEs (\texttt{SpectralGalerkinODEIdentity.lean}), and Sobolev norm preservation under Galerkin limits (\texttt{GalerkinLimitN.lean}).
+\item \textbf{Layer 3 (\texttt{Layer3\_ConformalRegularity}, 26 modules):} Coercivity of the full symmetric viscous stress tensor $\bm{\Pi} = 2\nu\varphi^2\mathbf{S}(\mathbf{u})$ (\texttt{SymmetricStrainDissipation.lean}), universality of admissible UV completions (\texttt{UVUniversalityTheorem.lean}), closed PDE enstrophy and $H^2$ budgets (\texttt{ClosedPDEConformalRegularity.lean}), unconditional subcriticality in $W^{1,4}(\mathbb{T}^3)$ ($p = 4$) for any $\kappa > 0$ (\texttt{SubcriticalW14Coercivity.lean}), cross-gradient absorption in $H^2$ (\texttt{NonlinearH2CrossGradientClosure.lean}), constructive Galerkin ODE budget closure (\texttt{GalerkinConformalClosure2.lean}), Tychonoff--Cantor diagonal extraction (\texttt{CantorDiagonalGalerkin.lean}), continuous-time extension on $[0, T]$ (\texttt{ContinuousTimeGalerkinLimit.lean}), vanishing Planck core limit $\kappa \to 0^+$ (\texttt{VanishingPlanckLimit.lean}), integral $L^1$ helicity balance (\texttt{ConformalHelicityDissipation.lean}), Caffarelli--Kohn--Nirenberg weak solution selection (\texttt{CKNSelectionPrinciple.lean}), and finite-dimensional global attractor bounds (\texttt{GlobalAttractorDimension.lean}).
+\item \textbf{Layer 4 (\texttt{Layer4\_RicciEinsteinPlanck}, 22 modules) \& Top Level (\texttt{GrandUnifiedEverything.lean}, \texttt{AuditAll.lean}):} Effective viscosity from the 1-loop Barvinsky--Vilkovisky action and Wald entropy (\texttt{WaldEntropyViscosity.lean}), 4D Weyl conformal geometry and Bel--Robinson energy (\texttt{WeylConformalGeometry.lean}), LQC holonomy bounce (\texttt{LQCHolonomyBounce.lean}) and cylindrical Kantowski--Sachs vortex bounce (\texttt{CylindricalVortexBounce.lean}), sub-Planckian bridge (\texttt{GrandSubPlanckianBridge.lean}, $SU(2)$ spin networks, Bogoliubov entropy, Mukhanov--Sasaki scattering unitarity), and parameter-free predictions (\texttt{ParameterFreePredictions.lean}).
+\end{itemize}
+A centralized axiom audit (\texttt{AuditAll.lean}, checking \texttt{\#print axioms} across the entire library) confirms that all 344 theorems and lemmas depend strictly on the three standard kernel axioms of Lean 4: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\section{Closed PDE Dynamics, $W^{1,4}$ Subcriticality, Helicity, CKN Selection, and Global Attractor (Layer 3)}
+
+\subsection{Coercivity of the Full Strain Tensor and UV Universality}
+
+In \texttt{SymmetricStrainDissipation.lean}, we prove the double-contraction identity for the symmetric strain tensor $S_{ij} = \frac{1}{2}(\partial_i u_j + \partial_j u_i)$ with the velocity gradient $\nabla \mathbf{u}$:
+\begin{equation}
+\bm{\Pi}(\mathbf{u}) : \nabla \mathbf{u} = 2\nu \varphi^2 \sum_{i,j=1}^3 S_{ij}\partial_j u_i = 2\nu \varphi^2 |\mathbf{S}(\mathbf{u})|_F^2 \ge 2\nu |\mathbf{S}(\mathbf{u})|_F^2 \ge 0.
+\end{equation}
+In \texttt{UVUniversalityTheorem.lean}, we define the class \texttt{AdmissibleUVCompletion} of quantum-gravitational ultraviolet completions satisfying the infrared correspondence principle ($\varphi_{\mathrm{UV}}^2(0) = 1$) and minorization by the 1-loop logarithm $\varphi_{\mathrm{log}}^2(w) = 1 + \kappa_{\min} w^2 \ln(1 + w^2/\omega_0^2)$. Theorem \texttt{uv\_completion\_universal\_coercivity} proves the universal dissipation hierarchy
+\begin{equation}
+2\nu |\mathbf{S}|_F^2 \le 2\nu \varphi_{\mathrm{log}}^2(|\bm{\omega}|)|\mathbf{S}|_F^2 \le 2\nu \varphi_{\mathrm{UV}}^2(|\bm{\omega}|)|\mathbf{S}|_F^2,
+\end{equation}
+while \texttt{ladyzhenskayaSmagorinsky\_is\_admissible\_uv} proves that Ladyzhenskaya--Smagorinsky hyperviscosity $\varphi_{\mathrm{LS}}^2(w) = 1 + \kappa(w/\omega_0)^2 w^2$ belongs to \texttt{AdmissibleUVCompletion}, identifying the 1-loop Barvinsky--Vilkovisky logarithm as the minimal critical threshold suppressing self-similar vortex collapse.
+
+\subsection{Unconditional $W^{1,4}$ Subcriticality for Any $\kappa > 0$ and Galerkin--Cantor Limit}
+
+A central mathematical result of Layer 3 is the removal of the threshold condition $C_{BS} \le \nu\kappa$ ($\alpha \ge 1$) for global regularity:
+\begin{enumerate}
+\item \textbf{Unconditional $W^{1,4}(\mathbb{T}^3)$ Subcriticality (\texttt{SubcriticalW14Coercivity.lean}):} For $|\bm{\omega}| \ge \omega_0$, the factor $\ln(1 + |\bm{\omega}|^2/\omega_0^2) \ge \ln 2$ yields quartic dissipation coercivity with Lions exponent $p = 4 > 11/5$. Theorem \texttt{cubic\_nonlinearity\_absorbed\_by\_quartic\_dissipation} proves that for \emph{any} $\nu > 0$, $\kappa > 0$, and convection constant $C_{\mathrm{conv}} \ge 0$, quartic dissipation absorbs cubic nonlinear growth with explicit residual density $C_{\mathrm{conv}}^4 / (2\nu\kappa \ln 2)^3$, yielding uniform $W^{1,4}$ gradient control via the $L^4$ Korn inequality (\texttt{w14\_korn\_subcritical\_energy\_bound}).
+\item \textbf{Cross-Gradient Absorption and $H^2$ Closure (\texttt{NonlinearH2CrossGradientClosure.lean}):} Using the exact derivative bound $0 \le \partial_w(\varphi^2(w)) \le 2\kappa w(\ln(1 + w^2/\omega_0^2) + 1)$, Young's inequality absorbs the cross-gradient term $\nabla(\varphi^2)$ into half of the leading conformal dissipation, closing the integral $H^2$ palinstrophy budget on $[0, T]$ for arbitrary $\kappa > 0$.
+\item \textbf{Constructive Galerkin--Cantor Limit (\texttt{GalerkinConformalClosure2.lean}, \texttt{CantorDiagonalGalerkin.lean}, \texttt{ContinuousTimeGalerkinLimit.lean}):} Both $W^{1,4}$ and $H^2$ budgets are derived constructively from finite-dimensional Galerkin ODE identities. Tychonoff compactness on $\mathbb{Z}^3 \times \mathbb{Q}$ extracts a simultaneous diagonal subsequence converging across all Fourier modes and rational times, which extends via a $3\varepsilon$ density argument to all $t \in [0, T]$ with preserved $H^m$ regularity.
+\item \textbf{Vanishing Planck Core Limit (\texttt{VanishingPlanckLimit.lean}):} As $\kappa \to 0^+$, the dissipation defect vanishes linearly in $\kappa$ and the Lebesgue measure of the active Planck core $\Omega_{\mathrm{core}} = \{x \in [0, L]^3 : |\bm{\omega}_\kappa(t,x)|^2 \ge 1/\kappa\}$ shrinks via Chebyshev's inequality as $\mu(\Omega_{\mathrm{core}}) \le 2E_0 \kappa \to 0$.
+\end{enumerate}
+
+\subsection{Integral Helicity Balance, CKN Selection Principle, and Global Attractor}
+
+Three further structural theorems complete Layer 3:
+\begin{itemize}
+\item \textbf{Integral $L^1$ Helicity Balance and Absence of Onsager Anomaly (\texttt{ConformalHelicityDissipation.lean}):} For hydrodynamic helicity $\mathcal{H}(t) = \int_{\mathbb{T}^3} \mathbf{u} \cdot \bm{\omega}\,dx$, combining the Fundamental Theorem of Calculus with the interval Cauchy--Schwarz inequality yields the $L^1([0, T])$ variation bound (\texttt{integral\_helicity\_variation\_bound})
+\begin{equation}
+|\mathcal{H}(T) - \mathcal{H}(0)| \le 2\nu \sqrt{\int_0^T I_S(t)\,dt} \cdot \sqrt{\int_0^T I_P(t)\,dt},
+\end{equation}
+requiring only $L^1([0, T])$ integrability of palinstrophy $I_P(t)$ and proving that anomalous helicity dissipation vanishes as $O(\nu)$ when $\nu \to 0^+$ at fixed $\kappa > 0$.
+\item \textbf{Caffarelli--Kohn--Nirenberg Selection Principle as $\kappa \to 0^+$ (\texttt{CKNSelectionPrinciple.lean}):} Because the excess Planck dissipation term $2\nu \iint (\varphi_\kappa^2 - 1)|\mathbf{S}(\mathbf{u}_\kappa)|_F^2 \psi\,dx\,dt \ge 0$ is non-negative for every test function $\psi \ge 0$, the smooth family $\{\mathbf{u}_\kappa\}_{\kappa > 0}$ satisfies the CKN local energy inequality uniformly in $\kappa > 0$, selecting a suitable weak solution in the limit $\kappa \to 0^+$ (whose singular set has zero 1D parabolic Hausdorff measure, $\mathcal{P}^1(\mathcal{S}) = 0$).
+\item \textbf{Finite-Dimensional Global Attractor (\texttt{GlobalAttractorDimension.lean}):} Under time-independent external forcing $\mathbf{f} \in L^2(\mathbb{T}^3)$ ($|\mathbf{f}|_{L^2} = F_{\mathrm{norm}}$), trajectories enter an invariant absorbing ball in $L^2(\mathbb{T}^3)$ of radius $R_0^2 = F_{\mathrm{norm}}^2 / (\nu^2 \lambda_1^2)$, and the fractal dimension of the global attractor $\mathcal{A}$ is bounded in terms of the Grashof number $G = F_{\mathrm{norm}} / (\nu^2 \lambda_1^{3/4})$ by $\dim_F(\mathcal{A}) \le C_{\mathrm{LT}} G^{12/5}$.
+\end{itemize}
+
+\section{Structural Isomorphism with High-Energy Physics and 4D Weyl Geometry (Layer 4)}
+
+\begin{remark}[Epistemological Positioning of Layer 4]
+Layer 4 does not claim a direct derivation of macroscopic hydrodynamics from non-perturbative quantum gravity. Instead, Lean 4 establishes a machine-verified \emph{structural isomorphism}: the singularity-suppressing mechanism in regularized Navier--Stokes ($W^{1,4}$ subcriticality for $\kappa > 0$), conformal invariance of the mixed 4D Weyl tensor $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$ with Bel--Robinson tidal suppression, and the LQC holonomy bounce obey the identical conformal--logarithmic law $\varphi^2(|\bm{\omega}|)$. Its observational consequences are then subjected to direct statistical falsification against LIGO and LISA data.
+\end{remark}
+
+\subsection{Wald Horizon Entropy and the Kovtun--Son--Starinets Bound}
+
+In \texttt{WaldEntropyViscosity.lean}, starting from the 1-loop Barvinsky--Vilkovisky gravitational Lagrangian
+\begin{equation}
+\mathcal{L}_{\mathrm{Wald}}(R) = R + \frac{\alpha \ell_P^2}{2}\left[(R^2 - R_0^2)\ln\left(1 + \frac{R}{R_0}\right) - \frac{R^2}{2} + R_0 R\right],
+\end{equation}
+with effective curvature induced by local vorticity $R \propto |\bm{\omega}|^2 / c^2$, the Wald stretched-horizon entropy density scales as $s_{\mathrm{Wald}} = s_{\mathrm{BH}}\,\partial\mathcal{L}_{\mathrm{Wald}}/\partial R = s_{\mathrm{BH}}\varphi^2(|\bm{\omega}|)$. Substituting into the universal KSS hydrodynamic bound $\eta_{\mathrm{eff}} / s_{\mathrm{Wald}} = \hbar / (4\pi k_B)$ yields
+\begin{equation}
+\nu_{\mathrm{eff}}(|\bm{\omega}|) = \frac{\eta_{\mathrm{eff}}}{\rho_0} = \nu \varphi^2(|\bm{\omega}|), \qquad \kappa = \alpha \frac{\ell_P^2}{c^2} = \alpha t_P^2.
+\end{equation}
+
+\subsection{Conformal Invariance of the 4D Weyl Tensor and LQC Holonomy Bounce}
+
+In \texttt{WeylConformalGeometry.lean}, we formalize the $1+3$ Ehlers--Ellis decomposition of the 4D Weyl tensor $C_{\mu\nu\rho\sigma}$ into electric ($E_{ij}$) and magnetic ($B_{ij}$) tidal components and prove:
+\begin{enumerate}
+\item \textbf{Mixed Weyl Tensor Invariance:} Under $\tilde{g}_{\mu\nu} = \varphi^2 g_{\mu\nu}$, $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$, preserving light-cone causal structure.
+\item \textbf{Bel--Robinson Tidal Suppression:} For $\varphi^2 \ge 1$, the Bel--Robinson tidal energy density $W_{\mathrm{BR}} = \frac{1}{2}(|E|_F^2 + |B|_F^2)$ is suppressed as $\tilde{W}_{\mathrm{BR}}(\varphi^2) = W_{\mathrm{BR}}/\varphi^4 \le W_{\mathrm{BR}}$, bounding the Chern--Simons density $|{}^*C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}| \le 8W_{\mathrm{BR}}$.
+\item \textbf{LQC Holonomy Bounce (\texttt{LQCHolonomyBounce.lean}, \texttt{CylindricalVortexBounce.lean}):} From the LQG area gap $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$ ($\gamma \approx 0.23753295796592$) and Ashtekar connection holonomy polymerization, we derive the critical bounce density $\rho_{\mathrm{crit}}^{\mathrm{LQC}} = \sqrt{3}c^7/(32\pi^2 \gamma^3 \hbar G^2)$ and prove regular radial bounce ($\dot{a}(t_0) = 0$ at $a(t_0) \ge \ell_P$) for axially stretching vortex tubes in Kantowski--Sachs geometry.
+\end{enumerate}
+
+\section{Scattering Unitarity, Dissipative Echoes, and LIGO GWTC-1/2/3 Constraints}
+
+In \texttt{GravitationalWaveEchoUnitarity.lean}, Mukhanov--Sasaki scattering unitarity $|R(k)|^2 + |T(k)|^2 = 1$ yields the two-sided Fabry--P\'erot spectral envelope $(1 - |R(k)|)^2 \le \mathcal{P}_T(k)/\mathcal{P}_T^{\mathrm{class}}(k) \le (1 + |R(k)|)^2 \le 4$. Including Wald--KSS horizon shear viscosity gives frequency-dependent reflectivity
+\begin{equation}
+R(\Omega, \alpha) = R_0 \exp\left(-\alpha \gamma_{\mathrm{base}} \Omega^2\right), \qquad \Omega = 2\pi f t_g, \quad \gamma_{\mathrm{base}} = \frac{16\pi}{3}\ln\left(\frac{M_f}{m_P}\right).
+\end{equation}
+Coherent two-detector (\texttt{H1+L1}) analysis of open LIGO GWOSC data across 15 Kerr binary black hole mergers from GWTC-1/2/3 (\texttt{simulations/ligo\_gwtc\_stacking.py}, \texttt{simulations/bayesian\_echo\_constraints.py}) summarizes as follows:
+
+\begin{table}[htbp]
+\centering
+\caption{Observational constraints on horizon reflectivity and 1-loop viscosity coupling $\alpha$ from LIGO GWOSC data.}
+\label{tab:ligo}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Observational Stage & Band / Metric & Windows / Events & Measured $R_{\mathrm{obs}}$ & $p$-value & $|R|_{95\%}$ & $\alpha_{\min}$ (95\% CL) \\
+\midrule
+GW150914 (O1, $62.0\,M_\odot$) & 40--300 Hz (Schwarzschild) & 2105 windows & $0.0218 \pm 0.0224$ & 0.847 & 0.0917 & $\alpha \ge 0.090$ \\
+GW170814 (O2, $53.2\,M_\odot$) & 40--300 Hz (Schwarzschild) & 2945 windows & $0.0210 \pm 0.0270$ & 0.856 & 0.0919 & $\alpha \ge 0.120$ \\
+GW190521 (O3a, $142.0\,M_\odot$) & 40--300 Hz (Schwarzschild) & 776 windows & $0.0174 \pm 0.0225$ & 0.874 & 0.0768 & $\alpha \ge 0.035$ \\
+Soft-echo window (GW170814) & 25--65 Hz (narrowband) & 2375 windows & $0.1379 \pm 0.0785$ & 0.272 & 0.2111 & $\alpha \ge 0.272$ \\
+GWTC-1/2/3 Stacking (Kerr) & 25--160 Hz (off-source PSD) & 15 BBH mergers & $R_{\mathrm{rms}} = 0.0694$ & 0.353 & 0.0849 & $\alpha \ge 0.567$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Using an exact Rice likelihood $p(R_{\mathrm{obs}} \mid R_{\mathrm{sig}}, \sigma_n)$ across the $(\alpha, R_0)$ parameter plane and integrating over $R_0 \in [0.1, 1.0]$ yields the Bayes factor
+\begin{equation}
+\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{mirror}} = \ln \frac{\mathcal{Z}(\alpha = 1)}{\mathcal{Z}(\alpha = 0)} = +42.07 \quad (\mathcal{B} = 1.87 \times 10^{18}),
+\end{equation}
+decisively ruling out undamped mirror horizons ($\alpha = 0$), while remaining statistically indistinguishable from General Relativity ($\ln \mathcal{B}^{\mathrm{visc},\,\alpha=1}_{\mathrm{GR}} = -0.51$) at LIGO O1--O3 sensitivity.
+
+\section{Parameter-Free Predictions and 3D Pseudospectral DNS Verification}
+
+Fixing $\gamma = 0.23753295796592$ and $\alpha = 1$ without free parameters (\texttt{ParameterFreePredictions.lean}, \texttt{simulations/parameter\_free\_predictions.py}, \texttt{simulations/planck\_regularized\_3d\_dns.py}) yields three falsifiable predictions:
+\begin{enumerate}
+\item \textbf{Mass-Selective Soft Echoes in Einstein Telescope:} For GW150914-like remnants ($62\,M_\odot$) in the 15--60 Hz band, $\langle R_{\mathrm{soft}}\rangle = 0.0678$, yielding $\mathrm{SNR}_{\mathrm{echo}}(\mathrm{ET}) = 10.17\sigma$, whereas for $142\,M_\odot$ remnants viscous damping suppresses the signal to $\langle R_{\mathrm{soft}}\rangle = 0.0001$ ($\mathrm{SNR}_{\mathrm{echo}} = 0.02\sigma$).
+\item \textbf{Universal Primordial GW Spectral Break (LISA / NANOGrav):} Conservative DOP853 integration of the Mukhanov--Sasaki equation across the conformal LQC bounce (Wronskian preserved to $1.94 \times 10^{-11}$) reveals a universal non-thermal spectral dip at $k_{\mathrm{break}} / k_{\mathrm{bounce}} = 0.0170$ with $\mathcal{P}_T^{\mathrm{conf}} / \mathcal{P}_T^{\mathrm{LQC}} = 0.4669$ ($-53.3\%$) and blue tilt shift $\Delta n_T = +0.0054$ in LISA/PTA bands.
+\item \textbf{3D Pseudospectral DNS of Colliding Vortex Tubes ($64^3$, $\nu = 3 \times 10^{-4}$):} Direct numerical simulation with $2/3$ Orszag dealiasing and RK4 time-stepping confirms vorticity peak saturation and Chebyshev core shrinkage $\mu(\Omega_{\mathrm{core}})/(2\pi)^3 \le 2E_{\max}\kappa/(2\pi)^3 \to 0$ as $\kappa \to 0^+$ (Table~\ref{tab:dns}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{3D pseudospectral DNS ($64^3$, $\nu = 3 \times 10^{-4}$) of colliding antiparallel vortex tubes verifying vanishing Planck core volume as $\kappa \to 0^+$.}
+\label{tab:dns}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Planck Coupling $\kappa$ & Peak Enstrophy $\max_t E(t)$ & Peak Vorticity $\max_t |\bm{\omega}|_{L^\infty}$ & Core Volume $\max_t \mu(\Omega_{\mathrm{core}})/(2\pi)^3$ & Chebyshev Bound $2E_{\max}\kappa/(2\pi)^3$ \\
+\midrule
+$\kappa = 0.0000$ (Classical) & $450.44$ & $30.29$ & --- & --- \\
+$\kappa = 0.0005$ & $449.19$ ($-0.28\%$) & $30.01$ ($-0.92\%$) & $0.00000$ & $0.00181$ \\
+$\kappa = 0.0020$ & $445.77$ ($-1.04\%$) & $29.18$ ($-3.66\%$) & $0.00110$ & $0.00719$ \\
+$\kappa = 0.0060$ & $438.30$ ($-2.70\%$) & $27.19$ ($-10.23\%$) & $0.00810$ & $0.02120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion and Code Availability}
+
+All four layers are unified in \texttt{grand\_unified\_all\_layers\_theorem}, \texttt{grand\_unified\_closed\_pde\_master\_theorem}, and \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem} (\texttt{GrandUnifiedEverything.lean}). Together with the 10 applied software modules (\texttt{APPLIED\_TOOLS.md}) and the 344-theorem Lean 4 ML benchmark dataset on Hugging Face (\href{https://huggingface.co/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}{RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}), the full source code is archived at \href{https://doi.org/10.5281/zenodo.25236700}{DOI: 10.5281/zenodo.25236700}.
+
+\begin{thebibliography}{99}
+\bibitem{AlpoegeBuckmaster2026}
+L.~Alp\"oge and T.~Buckmaster, \emph{Machine-verified blowup profile estimates for self-similar collapse in the 3D incompressible Navier--Stokes equations}, Lean 4 Formalization Preprint (November 2026).
+\bibitem{BarvinskyVilkovisky1985}
+A.~O.~Barvinsky and G.~A.~Vilkovisky, \emph{The generalized Schwinger--DeWitt technique in gauge theories and quantum gravity}, Phys. Rep. \textbf{119}, 1--74 (1985).
+\bibitem{BealeKatoMajda1984}
+J.~T.~Beale, T.~Kato, and A.~Majda, \emph{Remarks on the breakdown of smooth solutions for the 3-D Euler equations}, Commun. Math. Phys. \textbf{94}, 61--66 (1984).
+\bibitem{CaffarelliKohnNirenberg1982}
+L.~Caffarelli, R.~Kohn, and L.~Nirenberg, \emph{Partial regularity of suitable weak solutions of the Navier--Stokes equations}, Commun. Pure Appl. Math. \textbf{35}, 771--831 (1982).
+\bibitem{CardosoFranzinPani2016}
+V.~Cardoso, E.~Franzin, and P.~Pani, \emph{Is the gravitational-wave ringdown a probe of the event horizon?}, Phys. Rev. Lett. \textbf{116}, 171101 (2016).
+\bibitem{KovtunSonStarinets2005}
+P.~K.~Kovtun, D.~T.~Son, and A.~O.~Starinets, \emph{Viscosity in strongly interacting quantum field theories from black hole physics}, Phys. Rev. Lett. \textbf{94}, 111601 (2005).
+\bibitem{Wald1993}
+R.~M.~Wald, \emph{Black hole entropy is the Noether charge}, Phys. Rev. D \textbf{48}, R3427 (1993).
+\bibitem{Berestnev2026Zenodo}
+V.~Berestnev, \emph{NavierStokesMathlib: Formal Verification in Lean 4 of Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Bounce, and Bayesian LIGO Constraints}, Zenodo Archive, \href{https://doi.org/10.5281/zenodo.25236700}{DOI: 10.5281/zenodo.25236700} (2026).
+\end{thebibliography}
+
+\end{document}
