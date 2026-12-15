@@ -31,9 +31,11 @@ else:
         mod = ".".join(p.with_suffix("").parts)
         nodes.add(mod)
         txt = p.read_text(encoding="utf-8")
-        for imp in re.findall(r'(?m)^import\s+(NavierStokesMathlib\.[A-Za-z0-9_\.]+)', txt):
-            nodes.add(imp)
-            edges.add((imp, mod))
+        header = re.split(r'(?m)^(?:namespace|section|def|theorem|lemma|structure|noncomputable|/-!)', txt, maxsplit=1)[0]
+        for imp in re.findall(r'NavierStokesMathlib\.[A-Za-z0-9_\.]+', header):
+            if imp != mod and not imp.endswith("AuditAll"):
+                nodes.add(imp)
+                edges.add((imp, mod))
 
 def classify_layer(mod: str) -> int:
     if "Layer1_Foundations" in mod:
