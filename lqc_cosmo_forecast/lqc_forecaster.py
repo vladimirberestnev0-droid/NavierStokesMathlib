@@ -1,4 +1,4 @@
-﻿"""
+"""
 LQCBounceForecastTool: Parameter-Free Primordial GW & LQC Bounce Forecaster
 Derived from NavierStokesMathlib (LQCHolonomyBounce.lean, BogoliubovParticleCreation.lean &
 ParameterFreePredictions.lean, DOI: 10.5281/zenodo.25236700).

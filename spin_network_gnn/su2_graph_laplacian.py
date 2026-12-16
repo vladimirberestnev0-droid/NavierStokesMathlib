@@ -1,4 +1,4 @@
-﻿"""
+"""
 SpinNetworkGraphLaplacian: Spectrally Bounded Graph Laplacian for GNNs & Unstructured Meshes
 Derived from NavierStokesMathlib (SpinNetworkSU2Laplacian.lean & DiscreteQuantumLaplacian.lean,
 DOI: 10.5281/zenodo.25236700).

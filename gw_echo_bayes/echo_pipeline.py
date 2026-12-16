@@ -1,4 +1,4 @@
-﻿"""
+"""
 gw_echo_bayes: Phase-Invariant Rice-Likelihood Bayesian Framework for Gravitational Wave Echoes.
 Based on NavierStokesMathlib (Lean 4 / Mathlib, DOI: 10.5281/zenodo.25236700).
 """

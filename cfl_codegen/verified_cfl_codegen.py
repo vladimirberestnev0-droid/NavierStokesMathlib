@@ -1,4 +1,4 @@
-﻿"""
+"""
 VerifiedCFLCodegen: Certified C99 Kernel & Safe Time-Step Generator
 Derived from NavierStokesMathlib (Lean 4 / Mathlib, DOI: 10.5281/zenodo.25236700).
 """

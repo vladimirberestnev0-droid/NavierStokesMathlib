@@ -1,4 +1,4 @@
-﻿"""
+"""
 UVClosureAuditor: Formal Stability & Physics Auditor for ML-LES Turbulence Closures.
 Derived from NavierStokesMathlib (UVUniversalityTheorem.lean & NonlinearH2CrossGradientClosure.lean,
 DOI: 10.5281/zenodo.25236700).

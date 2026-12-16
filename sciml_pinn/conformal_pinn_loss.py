@@ -1,4 +1,4 @@
-﻿"""
+"""
 ConformalNavierStokesPINNLoss: Formally Verified Physics-Informed Loss for 3D Turbulence.
 Derived from NavierStokesMathlib (Lean 4 / Mathlib, DOI: 10.5281/zenodo.25236700).
 """

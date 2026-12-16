@@ -1,4 +1,4 @@
-﻿"""
+"""
 WassersteinFlowRegularizer: W^{1,4}-Coercive Trajectory Regularizer for Flow Matching & CNFs.
 Supports both PyTorch (with autograd) and NumPy backends in arbitrary dimension d >= 2.
 Derived from NavierStokesMathlib (SubcriticalW14Coercivity.lean, DOI: 10.5281/zenodo.25236700).

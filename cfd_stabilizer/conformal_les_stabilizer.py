@@ -1,4 +1,4 @@
-﻿"""
+"""
 ConformalLESStabilizer: Formally Verified Subgrid Viscosity Stabilizer
 Based on NavierStokesMathlib (Lean 4 / Mathlib, DOI: 10.5281/zenodo.25236700).
 

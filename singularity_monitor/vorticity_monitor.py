@@ -1,4 +1,4 @@
-﻿"""
+"""
 VorticitySingularityMonitor: Real-Time Vortex Collapse & Shear-Layer Precursor Detector
 Derived from NavierStokesMathlib (VanishingPlanckLimit.lean & BrezisGallouetLogBound.lean).
 """
