@@ -1,7 +1,7 @@
 -- Root module for NavierStokesMathlib (79 top-level modules / 84 total files across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
-import NavierStokesMathlib.Layer3_ConformalRegularity.ExplicitGalerkinPicard
+import NavierStokesMathlib.Layer2_SpectralGalerkin.ExplicitGalerkinPicard
 import NavierStokesMathlib.Layer1_Foundations.Core
 import NavierStokesMathlib.Layer1_Foundations.Cube3PoincareClosed
 import NavierStokesMathlib.Layer1_Foundations.div_curl_eq_zero
