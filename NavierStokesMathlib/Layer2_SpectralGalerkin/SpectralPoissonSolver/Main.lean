@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
-import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Deriv
+import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver.Deriv
 
 open Real Finset ContinuousLinearMap
 

@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.Layer2_SpectralGalerkin.FourierSobolevCube
+import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSobolevCube
 
 open Real BigOperators
 open NavierStokesFourierSobolev

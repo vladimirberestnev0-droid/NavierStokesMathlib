@@ -1,0 +1,52 @@
+
+Итоговая архитектура прикладной экосистемы (10 инструментов)
+
+1. cfd_stabilizer/ — подсеточный стабилизатор вязкости для CFD (ConformalLESStabilizer)
+2. sciml_pinn/ — функция потерь для PINN и FNO (ConformalNavierStokesPINNLoss)
+3. gw_echo_bayes/ — байесовский анализатор эхо гравитационных волн LIGO/ET (RiceEchoBayesianAnalyzer)
+4. cfl_codegen/ — генератор C99-ядра с сертифицированным шагом Δ t (verified_cfl_codegen.py)
+5. singularity_monitor/ — детектор предвестников вихревого коллапса (VorticitySingularityMonitor)
+6. benchmark/ — датасет из 330 теорем Lean 4 на Hugging Face (RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
+7. gnn_spin_laplacian/ — спектральный регуляризатор для графовых нейросетей на спиновых сетях SU(2) (SpinNetworkGraphLaplacian)
+8. lqc_cosmology_sim/ — симулятор отскока LQC и спектров ПГВ для LISA/NANOGrav (LQCBounceForecastTool)
+9. uv_closure_auditor/ — автоматический аудитор ML-LES моделей турбулентности (UVClosureAuditor)
+10. wasserstein_flow_reg/ — \(W^{1,4}\)-регуляризатор для Flow Matching и диффузионных моделей (WassersteinFlowRegularizer)
+
+
+
+1. Слой 1 (Layer1_Foundations, 11 модулей) — Геометрия куба и базовые неравенства
+
+• Core.lean, Cube3PoincareClosed.lean, Poincare1D.lean, Poincare3DFubini.lean, Poincare3DCubeBridge.lean: строят куб \([0, L]^3\) и выводят 3D-неравенство Пуанкаре по теореме Фубини с точной константой \(c_P = 1/L^2\).
+• div_curl_eq_zero.lean, Module4_EnstrophyBalance.lean: доказывают \(\nabla \cdot (\nabla \times \mathbf{u}) \equiv 0\) и базовое тождество эволюции энстрофии.
+• EpsteinZeta3D.lean: доказывает сходимость 3D-дзета-ряда Эпштейна \(Z_3(2) = \sum_{k \neq 0} \vert{}k\vert{}^{-4} < \infty\) (ключевая константа вложения \(H^2 \hookrightarrow L^\infty\)).
+• GagliardoNirenbergH2.lean, Agmon1DFromFTC.lean, SobolevL6FromAgmon3D.lean: выводят 1D-лемму Агмона из формулы Ньютона — Лейбница и точную 3D-константу вложения Соболева \(H^1([0,L]^3) \hookrightarrow L^6([0,L]^3)\).
+
+2. Слой 2 (Layer2_SpectralGalerkin, 17 модулей) — Проектор Лере, Фурье и галёркинские ОДУ
+
+• LerayProjectorConstructive.lean, LerayOrthogonalityL2.lean, LerayFourierBridge.lean: строят ортогональный проектор Лере — Гельмгольца \(\mathbb{P}\), доказывают \(\mathbb{P}^2 = \mathbb{P}\) и самосопряжённость в \(L^2(\mathbb{T}^3)\).
+• SpectralPoissonSolver.lean, FullPeriodicFourierSolver.lean, FourierSobolevCube.lean, FourierSpatialSynthesis.lean, FourierKatoPonce.lean: решают уравнение Пуассона \(-\Delta \psi = f\) на торе \(\mathbb{T}^{3}\) в полных рядах (cos + sin) с равномерной сходимостью.
+• SpectralCurlPlancherel.lean, TriadicSkewSymmetry.lean: доказывают эквивалентность Планшереля для ротора и обнуление нелинейного переноса \(\langle \boldsymbol{\omega}, (\mathbf{u}\cdot\nabla)\boldsymbol{\omega} \rangle = 0\) на резонансных триадах \(\mathbf{k}+\mathbf{p}+\mathbf{q}=\mathbf{0}\).
+• GalerkinExistence.lean, ExplicitGalerkinPicard.lean, GalerkinIntegralLimit.lean, GalerkinLimitN.lean, GlobalContinuation.lean, H2Coercivity.lean: строят конечномерные галёркинские аппроксимации по теореме Пикара — Линделёфа и выводят из них баланс энергии.
+
+3. Слой 3 (Layer3_ConformalRegularity, 32 модуля) — Субкритичность \(W^{1,4}\), предел Кантора и запрет взрыва
+
+• SymmetricStrainDissipation.lean, UVUniversalityTheorem.lean: доказывают коэрцитивность тензора напряжений \(2\nu\varphi^2\Vert\mathbf{S}\Vert_F^2\) и минимальность логарифмического УФ-пополнения.
+• CubeEnergyBalanceFromPDE.lean, ClosedPDEConformalRegularity.lean, H1ToH2BudgetBridge.lean, MasterTheoremV3_GeometricZeta.lean: замыкают априорный баланс энстрофии и \(H^{2}\)-палинстрофии из проекционного УЧП.
+• SubcriticalW14Coercivity.lean, NonlinearH2CrossGradientClosure.lean, ProdiSerrinBKMClosure.lean: доказывают субкритичность режима Лионса \(p=4\) при любом \(\kappa > 0\), поглощают кросс-градиент \(\nabla(\varphi^2)\) и выводят конечность интеграла Била — Като — Майды \(\int_0^T \Vert\boldsymbol{\omega}\Vert_{L^\infty}\,dt < \infty\).
+• ConstructiveGalerkinODE.lean, GalerkinConformalClosure2.lean, CantorDiagonalGalerkin.lean, ContinuousTimeGalerkinLimit.lean: строят диагональный предел Кантора — Тихонова на \(\mathbb{Z}^3 \times \mathbb{Q}\) и продолжают его на весь интервал \([0, T]\).
+• VanishingPlanckLimit.lean, ClayScalingBarrier.lean, CKNSelectionPrinciple.lean: доказывают стягивание ядра коллапса \(\mu(\Omega_{\mathrm{core}}) \le 2E_0\kappa \to 0\), отбор слабых решений CKN при \(\kappa \to 0^+\) и строгий барьер масштабирования \(\kappa^{-3} \to +\infty\) на границе с проблемой Клея.
+• BuckmasterAlpegeBlowupSuppression.lean, OptimalLogarithmicExponent.lean, PostBlowupUniquenessSelection.lean: запрещают самоподобный профиль взрыва Бакмастера — Алпёге при \(\kappa > 0\), доказывают минимальность показателя \(\beta = 2\) (против \(\beta = 0\) и Смагоринского \(\beta = 4\)) и единственность отбираемого решения за моментом \(T^{*}\).
+• ConformalHelicityDissipation.lean, GlobalAttractorDimension.lean: доказывают запрет аномалии спиральности Онзагера и конечномерность глобального аттрактора \(\dim_F(\mathcal{A}) \le C_{\mathrm{LT}} G^{12/5}\).
+
+4. Слой 4 (Layer4_RicciEinsteinPlanck, 29 модулей) — Геометрия Вейля, отскок LQC и LIGO/ET
+
+• HeatKernelFirstPrinciples.lean, WaldEntropyViscosity.lean, OneLoopEffectiveAction.lean, PlanckPhysicalBridge.lean: выводят логарифмический форм-фактор из интеграла теплового ядра Швингера — ДеВитта через предел Фруллани и эффективную вязкость \(\nu_{\mathrm{eff}} = \nu\varphi^2\) из энтропии горизонта Вальда и предела Ковтуна — Сона — Старинца.
+• EhlersRaychaudhuriShearVorticity.lean, PlanckScaleRenormalization.lean, EinsteinConformalBounce.lean, EinsteinNavierStokesBridge.lean, RicciFlowBarrier.lean, HydroRicciPerelmanDerivation.lean: связывают скалярную кривизну \(R = 2\Vert\boldsymbol{\omega}\Vert^2/c^2\) с 4-тензором завихрённости и сдвига, доказывают \(SO(3)\)-инвариантность и ренормгрупповую фиксацию \(\omega_0 = c/\ell_P\).
+• WeylConformalGeometry.lean, Weyl5DWarpedLift.lean: доказывают конформную инвариантность смешанного 4D тензора Вейля \(C^\mu{}_{\nu\rho\sigma}\), подавление энергии Беля — Робинсона в \(\varphi ^{4}\) раз и 5D лоренцев подъём при столкновении вихрей.
+• LQCHolonomyBounce.lean, LQCNavierStokesUnification.lean, CylindricalVortexBounce.lean, SpinNetworkSU2Laplacian.lean, BogoliubovParticleCreation.lean, SubPlanckianThermodynamics.lean, DiscreteQuantumLaplacian.lean, GrandSubPlanckianBridge.lean: выводят отскок LQC на критической плотности \(\rho _{\mathrm{crit}}^{\mathrm{LQC}}\), цилиндрический отскок вихревой трубки Кантовского — Сакса и УФ-обрезку спиновых сетей \(SU(2)\).
+• StandardModelFirstPrinciples.lean, LqcHorizonMicrostateAlpha.lean: вычисляют \(\alpha_{\mathrm{SM}} = 292 / (11520\pi^2)\) из спинов Стандартной модели и доказывают непертурбативное насыщение \(\alpha_{\mathrm{eff}}(M_f) \to 1\) для астрофизических чёрных дыр.
+• GravitationalWaveEchoUnitarity.lean, HorizonBarrierReflection.lean, LigoTwoRegimeConsistency.lean, ParameterFreePredictions.lean, EinsteinTelescopeMultiEcho.lean: доказывают унитарность рассеяния Муханова — Сасаки, генерацию барьера \(R_0 > 0\) на растянутом горизонте, двухрежимную согласованность с LIGO GWTC-1/2/3 и геометрическую прогрессию мультиэхового шаблона для Einstein Telescope.
+
+5. Верхний синтез и аудит (GrandUnifiedEverything.lean, AuditAll.lean)
+
+• Сводят ключевые результаты всех слоёв в единые сквозные теоремы и проверяют через #print axioms, что ни одна из теорем не использует sorryAx или посторонних аксиом.

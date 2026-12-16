@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
-import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Basic
+import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver.Basic
 
 open Real ContinuousLinearMap
 

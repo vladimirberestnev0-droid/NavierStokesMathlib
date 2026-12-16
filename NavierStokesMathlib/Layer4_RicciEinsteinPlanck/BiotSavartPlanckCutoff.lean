@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
-import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinConformalBounce
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
 
 open Real MeasureTheory intervalIntegral Set
 open NavierStokesEinsteinBounce

@@ -4,7 +4,7 @@ import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Bounds
+import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver.Bounds
 
 open Real Finset Filter Topology
 
