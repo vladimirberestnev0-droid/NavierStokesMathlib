@@ -346,13 +346,6 @@
 * `derived_agmon_linfty_bound`
 * `local_conformal_dissipation_coercivity`
 
-### 📄 `Layer3_ConformalRegularity/LqcHorizonMicrostateAlpha.lean` (5)
-* `spin_cell_saturation_ratio_eq`
-* `standard_model_alpha_in_unit_interval`
-* `effective_alpha_strict_bounds`
-* `astrophysical_black_hole_alpha_saturation`
-* `witness_lqc_horizon_microstate_alpha`
-
 ### 📄 `Layer3_ConformalRegularity/LqcInflationScaleWindow.lean` (3)
 * `present_break_frequency_strictly_decreasing`
 * `detector_band_efolds_window_iff`
@@ -535,6 +528,13 @@
 * `standard_model_alpha_consistent_with_ligo_bound`
 * `canonical_alpha_ge_one_consistent_with_ligo_bound`
 * `witness_ligo_two_regime_consistency`
+
+### 📄 `Layer4_RicciEinsteinPlanck/LqcHorizonMicrostateAlpha.lean` (5)
+* `spin_cell_saturation_ratio_eq`
+* `standard_model_alpha_in_unit_interval`
+* `effective_alpha_strict_bounds`
+* `astrophysical_black_hole_alpha_saturation`
+* `witness_lqc_horizon_microstate_alpha`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/OneLoopEffectiveAction.lean` (4)
 * `derive_conformal_factor_from_one_loop_action`
