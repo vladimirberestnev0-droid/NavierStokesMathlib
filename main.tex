@@ -33,7 +33,7 @@ DOI: \href{https://doi.org/10.5281/zenodo.25236700}{10.5281/zenodo.25236700}}
 \maketitle
 
 \begin{abstract}
-Recent breakthrough results establishing finite-time blowup in the classical three-dimensional incompressible Navier--Stokes equations---both with smooth external forcing (September 2026) and in self-similar collapse scenarios of autonomous flows with machine-verified blowup profile estimates in Lean 4 (L.~Alp\"oge and T.~Buckmaster, November 2026)\cite{AlpoegeBuckmaster2026}---have definitively demonstrated that the classical continuum model with constant Newtonian viscosity $\nu = \mathrm{const}$ is ultraviolet-incomplete. In this work, we present a complete, machine-verified formalization in the Lean 4 interactive theorem prover (built on \texttt{Mathlib}, with zero \texttt{sorryAx} placeholders and zero custom axioms) of a local conformal--Planckian regularization of 3D incompressible hydrodynamics on the periodic torus $\mathbb{T}^3 = [0, L]^3$, structurally isomorphic to the long-wavelength effective limit of relativistic hydrodynamics $\nabla_\mu T^{\mu\nu} = 0$, Wald horizon thermodynamics, 4D conformal Weyl geometry, and Loop Quantum Gravity/Cosmology (LQG/LQC).
+Recent results investigating finite-time blowup in the classical three-dimensional incompressible Navier--Stokes equations---both with smooth external forcing (September 2026) and in self-similar collapse scenarios of autonomous flows with Lean~4 formalization components (L.~Alp\"oge and T.~Buckmaster, November 2026)\cite{AlpoegeBuckmaster2026}---highlight the ultraviolet sensitivity of the classical continuum model with constant Newtonian viscosity $\nu = \mathrm{const}$. In this work, we present a complete, machine-verified formalization in the Lean 4 interactive theorem prover (built on \texttt{Mathlib}, with zero \texttt{sorryAx} placeholders and zero custom axioms) of a local conformal--Planckian regularization of 3D incompressible hydrodynamics on the periodic torus $\mathbb{T}^3 = [0, L]^3$, structurally isomorphic to the long-wavelength effective limit of relativistic hydrodynamics $\nabla_\mu T^{\mu\nu} = 0$, Wald horizon thermodynamics, 4D conformal Weyl geometry, and Loop Quantum Gravity/Cosmology (LQG/LQC).
 
 Within a four-layer deductive formalization architecture (\texttt{NavierStokesMathlib}: \textbf{100 modules}, \textbf{444 theorems and lemmas}, \textbf{74 constructive anti-vacuity witnesses}, and \textbf{17 end-to-end corollaries} unified in \texttt{grand\_unified\_all\_layers\_theorem} alongside the constructive Galerkin--Cantor master theorem \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem}):
 \begin{enumerate}
@@ -52,9 +52,9 @@ whose incompressible non-relativistic limit is governed by the three-dimensional
 \partial_t \mathbf{u} + (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \nu \Delta \mathbf{u} + \mathbf{f}, \qquad \nabla \cdot \mathbf{u} = 0.
 \end{equation}
 While classical continuum hydrodynamics assumes constant shear viscosity $\nu = \mathrm{const}$ down to arbitrarily small scales,
-recent landmark results establishing finite-time blowup in the classical 3D system---both under smooth external forcing (September 2026)
-and in self-similar collapse of autonomous vortex flows with machine-verified blowup profile estimates in Lean 4 (L.~Alp\"oge and T.~Buckmaster, November 2026)\cite{AlpoegeBuckmaster2026}---
-demonstrate that a structureless continuum with constant viscosity cannot arrest quadratic vortex stretching $(\bm{\omega} \cdot \nabla)\mathbf{u}$ as gradients diverge ($\|\bm{\omega}(t)\|_{L^\infty} \to \infty$ as $t \to T^* < \infty$)\cite{BealeKatoMajda1984}.
+recent investigations of finite-time blowup in the classical 3D system---both under smooth external forcing (September 2026)
+and in self-similar collapse scenarios of autonomous vortex flows with Lean~4 formalization components (L.~Alp\"oge and T.~Buckmaster, November 2026)\cite{AlpoegeBuckmaster2026}---
+indicate that a structureless continuum with constant viscosity may fail to arrest quadratic vortex stretching $(\bm{\omega} \cdot \nabla)\mathbf{u}$ as gradients diverge ($\|\bm{\omega}(t)\|_{L^\infty} \to \infty$ as $t \to T^* < \infty$)\cite{BealeKatoMajda1984}.
 
 When viewed as an effective hydrodynamic description of spacetime geometry itself rather than a molecular fluid,
 there is no intermediate atomic lattice: the fundamental ultraviolet cutoff of the geometric medium is set directly by the Planck length $\ell_P = \sqrt{\hbar G / c^3}$ and Planck time $t_P = \ell_P / c = \sqrt{\hbar G / c^5}$.
@@ -330,7 +330,7 @@ All four layers are unified in \texttt{grand\_unified\_all\_layers\_theorem}, \t
 
 \begin{thebibliography}{99}
 \bibitem{AlpoegeBuckmaster2026}
-L.~Alp\"oge and T.~Buckmaster, \emph{Machine-verified blowup profile estimates for self-similar collapse in the 3D incompressible Navier--Stokes equations}, Lean 4 Formalization Preprint (November 2026).
+L.~Alp\"oge and T.~Buckmaster, \emph{Finite-time blow-up for the Navier--Stokes equations}, Preprint and Lean 4 formalization (\texttt{tristanbuckmaster/navier-stokes}, November 20, 2026).
 \bibitem{BarvinskyVilkovisky1985}
 A.~O.~Barvinsky and G.~A.~Vilkovisky, \emph{The generalized Schwinger--DeWitt technique in gauge theories and quantum gravity}, Phys. Rep. \textbf{119}, 1--74 (1985).
 \bibitem{BealeKatoMajda1984}
