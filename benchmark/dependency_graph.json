@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 416,
-  "total_dependency_edges": 465,
-  "witness_count": 66,
+  "total_theorems_and_lemmas": 433,
+  "total_dependency_edges": 482,
+  "witness_count": 70,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -1320,6 +1320,38 @@
       "proof_lines": 62
     },
     {
+      "id": "NavierStokesBuckmasterAlpege.classical_self_similar_ratio_constant",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 8
+    },
+    {
+      "id": "NavierStokesBuckmasterAlpege.conformal_to_stretch_ratio_explicit",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 9
+    },
+    {
+      "id": "NavierStokesBuckmasterAlpege.buckmaster_alpege_blowup_forbidden_before_singularity",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 75
+    },
+    {
+      "id": "NavierStokesBuckmasterAlpege.witness_buckmaster_alpege_suppression",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 17
+    },
+    {
       "id": "NavierStokesCantorGalerkin.cantor_diagonal_simultaneous_subseq",
       "layer": "Layer3_ConformalRegularity",
       "kind": "theorem",
@@ -1880,6 +1912,46 @@
       "proof_lines": 33
     },
     {
+      "id": "NavierStokesLqcMicrostateAlpha.spin_cell_saturation_ratio_eq",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesLqcMicrostateAlpha.standard_model_alpha_in_unit_interval",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 9
+    },
+    {
+      "id": "NavierStokesLqcMicrostateAlpha.effective_alpha_strict_bounds",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 23
+    },
+    {
+      "id": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 3,
+      "proof_lines": 31
+    },
+    {
+      "id": "NavierStokesLqcMicrostateAlpha.witness_lqc_horizon_microstate_alpha",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 5
+    },
+    {
       "id": "NavierStokesMainLinkage.construct_and_verify_geometric_zeta_bridge",
       "layer": "Layer3_ConformalRegularity",
       "kind": "theorem",
@@ -1958,6 +2030,70 @@
       "is_witness": false,
       "in_degree": 0,
       "proof_lines": 26
+    },
+    {
+      "id": "NavierStokesOptimalExponent.lions_subcritical_exponent_characterization",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 4
+    },
+    {
+      "id": "NavierStokesOptimalExponent.pure_logarithmic_beta_zero_is_suboptimal",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 26
+    },
+    {
+      "id": "NavierStokesOptimalExponent.one_loop_log_minimal_distortion_vs_smagorinsky",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 17
+    },
+    {
+      "id": "NavierStokesOptimalExponent.witness_optimal_logarithmic_exponent",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 3
+    },
+    {
+      "id": "NavierStokesPostBlowupSelection.cubic_log_monotone_nonneg",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 17
+    },
+    {
+      "id": "NavierStokesPostBlowupSelection.conformal_dissipation_flux_strictly_monotone",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 55
+    },
+    {
+      "id": "NavierStokesPostBlowupSelection.post_blowup_selected_limit_is_unique",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 20
+    },
+    {
+      "id": "NavierStokesPostBlowupSelection.witness_post_blowup_uniqueness_selection",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 15
     },
     {
       "id": "NavierStokesProdiSerrinBKM.l4_spacetime_violates_prodi_serrin_3d",
@@ -4250,6 +4386,18 @@
       "target": "NavierStokesBrezisGallouet.derive_calderon_zygmund_log_bound"
     },
     {
+      "source": "NavierStokesBuckmasterAlpege.classical_self_similar_ratio_constant",
+      "target": "NavierStokesBuckmasterAlpege.conformal_to_stretch_ratio_explicit"
+    },
+    {
+      "source": "NavierStokesBuckmasterAlpege.conformal_to_stretch_ratio_explicit",
+      "target": "NavierStokesBuckmasterAlpege.buckmaster_alpege_blowup_forbidden_before_singularity"
+    },
+    {
+      "source": "NavierStokesBuckmasterAlpege.buckmaster_alpege_blowup_forbidden_before_singularity",
+      "target": "NavierStokesBuckmasterAlpege.witness_buckmaster_alpege_suppression"
+    },
+    {
       "source": "NavierStokesCantorGalerkin.cantor_diagonal_simultaneous_subseq",
       "target": "NavierStokesCantorGalerkin.cantor_limit_global_hm_and_lipschitz"
     },
@@ -4530,6 +4678,38 @@
       "target": "NavierStokesGeometricZeta.epsteinZeta3D_nonneg"
     },
     {
+      "source": "NavierStokesStandardModel.standard_model_alpha_explicit",
+      "target": "NavierStokesLqcMicrostateAlpha.standard_model_alpha_in_unit_interval"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.spin_cell_saturation_ratio_eq",
+      "target": "NavierStokesLqcMicrostateAlpha.effective_alpha_strict_bounds"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.standard_model_alpha_in_unit_interval",
+      "target": "NavierStokesLqcMicrostateAlpha.effective_alpha_strict_bounds"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.spin_cell_saturation_ratio_eq",
+      "target": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.standard_model_alpha_in_unit_interval",
+      "target": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation"
+    },
+    {
+      "source": "NavierStokesStandardModel.standard_model_alpha_explicit",
+      "target": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation",
+      "target": "NavierStokesLqcMicrostateAlpha.witness_lqc_horizon_microstate_alpha"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.effective_alpha_strict_bounds",
+      "target": "NavierStokesLqcMicrostateAlpha.witness_lqc_horizon_microstate_alpha"
+    },
+    {
       "source": "NavierStokesBKMBridge.derive_bkm_criterion_from_gronwall",
       "target": "NavierStokesMainLinkage.construct_and_verify_geometric_zeta_bridge"
     },
@@ -4564,6 +4744,30 @@
     {
       "source": "NavierStokesMasterV3.time_deriv_preserves_solenoidal",
       "target": "NavierStokesMasterV3.master_geometric_zeta_regularity"
+    },
+    {
+      "source": "NavierStokesOptimalExponent.lions_subcritical_exponent_characterization",
+      "target": "NavierStokesOptimalExponent.pure_logarithmic_beta_zero_is_suboptimal"
+    },
+    {
+      "source": "NavierStokesOptimalExponent.one_loop_log_minimal_distortion_vs_smagorinsky",
+      "target": "NavierStokesOptimalExponent.witness_optimal_logarithmic_exponent"
+    },
+    {
+      "source": "NavierStokesOptimalExponent.pure_logarithmic_beta_zero_is_suboptimal",
+      "target": "NavierStokesOptimalExponent.witness_optimal_logarithmic_exponent"
+    },
+    {
+      "source": "NavierStokesPostBlowupSelection.cubic_log_monotone_nonneg",
+      "target": "NavierStokesPostBlowupSelection.conformal_dissipation_flux_strictly_monotone"
+    },
+    {
+      "source": "NavierStokesPostBlowupSelection.conformal_dissipation_flux_strictly_monotone",
+      "target": "NavierStokesPostBlowupSelection.witness_post_blowup_uniqueness_selection"
+    },
+    {
+      "source": "NavierStokesPostBlowupSelection.post_blowup_selected_limit_is_unique",
+      "target": "NavierStokesPostBlowupSelection.witness_post_blowup_uniqueness_selection"
     },
     {
       "source": "NavierStokesProdiSerrinBKM.palinstrophy_budget_implies_bkm_integral_finite",

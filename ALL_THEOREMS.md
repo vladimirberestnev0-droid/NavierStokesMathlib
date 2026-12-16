@@ -238,6 +238,12 @@
 * `log_cutoff_bound`
 * `derive_calderon_zygmund_log_bound`
 
+### 📄 `Layer3_ConformalRegularity/BuckmasterAlpegeBlowupSuppression.lean` (4)
+* `classical_self_similar_ratio_constant`
+* `conformal_to_stretch_ratio_explicit`
+* `buckmaster_alpege_blowup_forbidden_before_singularity`
+* `witness_buckmaster_alpege_suppression`
+
 ### 📄 `Layer3_ConformalRegularity/CKNSelectionPrinciple.lean` (4)
 * `uniform_kappa_leray_hopf_budget`
 * `uniform_ckn_local_energy_inequality`
@@ -340,6 +346,13 @@
 * `derived_agmon_linfty_bound`
 * `local_conformal_dissipation_coercivity`
 
+### 📄 `Layer3_ConformalRegularity/LqcHorizonMicrostateAlpha.lean` (5)
+* `spin_cell_saturation_ratio_eq`
+* `standard_model_alpha_in_unit_interval`
+* `effective_alpha_strict_bounds`
+* `astrophysical_black_hole_alpha_saturation`
+* `witness_lqc_horizon_microstate_alpha`
+
 ### 📄 `Layer3_ConformalRegularity/MainLinkage.lean` (1)
 * `construct_and_verify_geometric_zeta_bridge`
 
@@ -355,6 +368,18 @@
 * `conformal_factor_derivative_bound`
 * `pointwise_cross_gradient_young_absorption`
 * `nonlinear_h2_palinstrophy_closure`
+
+### 📄 `Layer3_ConformalRegularity/OptimalLogarithmicExponent.lean` (4)
+* `lions_subcritical_exponent_characterization`
+* `pure_logarithmic_beta_zero_is_suboptimal`
+* `one_loop_log_minimal_distortion_vs_smagorinsky`
+* `witness_optimal_logarithmic_exponent`
+
+### 📄 `Layer3_ConformalRegularity/PostBlowupUniquenessSelection.lean` (4)
+* `cubic_log_monotone_nonneg`
+* `conformal_dissipation_flux_strictly_monotone`
+* `post_blowup_selected_limit_is_unique`
+* `witness_post_blowup_uniqueness_selection`
 
 ### 📄 `Layer3_ConformalRegularity/ProdiSerrinBKMClosure.lean` (4)
 * `l4_spacetime_violates_prodi_serrin_3d`
@@ -612,7 +637,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 94
-* **Верифицированных теорем и лемм:** 416
-* **Всего строк:** 17994
-* **Чистых строк кода:** 15785
+* **Рабочих модулей (.lean):** 98
+* **Верифицированных теорем и лемм:** 433
+* **Всего строк:** 18566
+* **Чистых строк кода:** 16274

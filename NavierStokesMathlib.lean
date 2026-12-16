@@ -1,6 +1,11 @@
 -- Root module for NavierStokesMathlib (79 top-level modules / 84 total files across 4 architectural layers)
 
 -- Layer 1: Foundations (Functional Analysis, Poincaré, Gagliardo-Nirenberg, Epstein Zeta Z₃(2))
+import NavierStokesMathlib.Layer3_ConformalRegularity.BuckmasterAlpegeBlowupSuppression
+import NavierStokesMathlib.Layer3_ConformalRegularity.OptimalLogarithmicExponent
+import NavierStokesMathlib.Layer3_ConformalRegularity.PostBlowupUniquenessSelection
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LqcHorizonMicrostateAlpha
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinTelescopeMultiEcho
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClayScalingBarrier
 import NavierStokesMathlib.Layer3_ConformalRegularity.ProdiSerrinBKMClosure
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.PlanckScaleRenormalization
