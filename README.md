@@ -39,6 +39,17 @@ py simulations/parameter_free_predictions.py
 
 ---
 
+### 3. Быстрый старт прикладных инструментов (MWE без установки Lean 4)
+
+Запуск готовых CLI-демо для стабилизации PINN, аудита ML-турбулентности и генерации сертифицированного C99-ядра (полный список из 10 MWE с ожидаемым выводом см. в [APPLIED_TOOLS.md](APPLIED_TOOLS.md)):
+
+```bash
+pip install -r requirements.txt
+python sciml_pinn/conformal_pinn_loss.py
+python uv_closure_benchmark/uv_auditor.py
+python cfl_codegen/verified_cfl_codegen.py
+```
+
 ## Прикладная экосистема (`APPLIED_TOOLS.md`, 10 модулей)
 
 На базе верифицированных теорем Lean 4 реализованы 10 прикладных программных модулей (подробное описание и результаты тестов см. в [`APPLIED_TOOLS.md`](APPLIED_TOOLS.md)):
