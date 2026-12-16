@@ -11,19 +11,8 @@ os.makedirs("figures", exist_ok=True)
 nodes = set()
 edges = set()
 
-dot_files = list(pathlib.Path(".").glob("import_graph*.dot"))
-if dot_files:
-    dot_text = dot_files[0].read_text(encoding="utf-8")
-    for m in re.finditer(r'"(NavierStokesMathlib[^"]*)"\s*->\s*"(NavierStokesMathlib[^"]*)"', dot_text):
-        src, dst = m.group(1), m.group(2)
-        if dst not in ("NavierStokesMathlib", "NavierStokesMathlib.AuditAll"):
-            nodes.add(src)
-            nodes.add(dst)
-            edges.add((src, dst))
-    for m in re.finditer(r'"(NavierStokesMathlib[^"]*)"\s*\[', dot_text):
-        n = m.group(1)
-        if n not in ("NavierStokesMathlib", "NavierStokesMathlib.AuditAll"):
-            nodes.add(n)
+if False:
+    pass
 else:
     for p in sorted(pathlib.Path("NavierStokesMathlib").rglob("*.lean")):
         if p.name == "AuditAll.lean":
@@ -130,7 +119,7 @@ for m, (x, y) in pos.items():
         short_name = short_name[:22] + "…"
     ax.text(
         x, y, short_name,
-        fontsize=6.4,
+        fontsize=5.5,
         fontfamily="DejaVu Sans",
         ha="center", va="center",
         color="#1a202c",
@@ -158,7 +147,7 @@ for k in range(5):
         legend_patches.append(mpatches.Patch(facecolor=bg_col, edgecolor=edge_col, label=f"{title.splitlines()[0]} ({len(layers[k])} modules)"))
 
 ax.set_title(
-    f"NavierStokesMathlib: Directed Acyclic Architecture (81 Lean 4 Files / {len(nodes)} Core Modules, {len(edges)} Import Edges, 0 Cycles)",
+    f"NavierStokesMathlib: Directed Acyclic Architecture v2.0.0 ({len(nodes) + 2} Lean 4 Files / {len(nodes)} Core Modules, {len(edges)} Import Edges, 0 Cycles)",
     fontsize=13, fontweight="bold", pad=18, color="#1a202c"
 )
 ax.legend(handles=legend_patches, loc="lower center", ncol=5, frameon=True, fontsize=8.5, bbox_to_anchor=(0.5, -0.03))

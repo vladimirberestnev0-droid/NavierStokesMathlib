@@ -1,3 +1,4 @@
+import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Poincare1D
 import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus

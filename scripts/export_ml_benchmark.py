@@ -115,7 +115,7 @@ def build_benchmark():
     # 2. Сохраняем граф зависимостей и статистику в JSON
     graph_data = {
         "benchmark_name": "NavierStokesMathlib-Lean4-PDE-Benchmark",
-        "version": "1.0.1",
+        "version": "2.0.0",
         "doi": "10.5281/zenodo.25236700",
         "lean_toolchain": "v4.32.0-rc1",
         "total_theorems_and_lemmas": len(all_records),

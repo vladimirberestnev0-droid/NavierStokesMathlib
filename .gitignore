@@ -6,3 +6,7 @@ __pycache__/
 simulations/cache/
 *.hdf5
 .lake/
+
+# Data caches
+data_cache/
+*.npy

@@ -78,7 +78,7 @@ py simulations/parameter_free_predictions.py
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.0.1},
+  version      = {v2.0.0},
   doi          = {10.5281/zenodo.25236700},
   url          = {[https://doi.org](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)}
 }

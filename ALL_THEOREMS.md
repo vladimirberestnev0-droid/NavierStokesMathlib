@@ -2,7 +2,7 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (10)
+### 📄 `GrandUnifiedEverything.lean` (14)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
 * `grand_unified_closed_pde_master_theorem`
@@ -13,6 +13,10 @@
 * `witness_grand_unified_first_principles`
 * `grand_unified_referee_closure_master_theorem`
 * `witness_grand_unified_referee_closure`
+* `grand_unified_v2_breakthrough_master_theorem`
+* `witness_grand_unified_v2_breakthrough`
+* `grand_unified_layer1_foundations_master_theorem`
+* `witness_grand_unified_layer1_foundations`
 
 ### 📄 `Layer1_Foundations/GeometryAndPoincare/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
@@ -649,6 +653,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 100
-* **Верифицированных теорем и лемм:** 440
-* **Всего строк:** 18708
-* **Чистых строк кода:** 16442
+* **Верифицированных теорем и лемм:** 444
+* **Всего строк:** 18870
+* **Чистых строк кода:** 16577

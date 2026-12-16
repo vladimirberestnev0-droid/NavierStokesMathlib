@@ -24,7 +24,7 @@ configs:
 
 # NavierStokesMathlib-Lean4-PDE-Benchmark
 
-**Machine-verified Lean 4 / Mathlib benchmark for nonlinear PDEs, constructive functional analysis, 4D Weyl conformal geometry, and Loop Quantum Cosmology (416 theorems & lemmas, 66 anti-vacuity witnesses, 386 dependency edges, zero `sorryAx`).**
+**Machine-verified Lean 4 / Mathlib benchmark for nonlinear PDEs, constructive functional analysis, 4D Weyl conformal geometry, and Loop Quantum Cosmology (444 theorems & lemmas, 74 anti-vacuity witnesses, 500 dependency edges, zero `sorryAx`).**
 
 * **Source Repository:** [https://github.com](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)
 * **Archival DOI (Zenodo):** [10.5281/zenodo.25236700](https://doi.org)
@@ -36,10 +36,10 @@ configs:
 
 | Metric | Value |
 | :--- | :---: |
-| Total Theorems & Lemmas | 416 |
-| **Anti-Vacuity Witnesses (`witness_*`)** | **64** |
-| Directed Dependency Edges (DAG) | 465 |
-| Formalized Lean 4 Modules | 96 |
+| Total Theorems & Lemmas | 444 |
+| **Anti-Vacuity Witnesses (`witness_*`)** | **74** |
+| Directed Dependency Edges (DAG) | 500 |
+| Formalized Lean 4 Modules | 100 |
 | **Unproven Placeholders (`sorryAx`)** | **0** |
 
 ---
@@ -83,7 +83,7 @@ print("Sample theorem:", dataset[0]["id"], "| Layer:", dataset[0]["layer"])
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.0.1},
+  version      = {v2.0.0},
   doi          = {10.5281/zenodo.25236700},
   url          = {https://doi.org}
 }

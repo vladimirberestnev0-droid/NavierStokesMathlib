@@ -1,3 +1,4 @@
+import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Core
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric

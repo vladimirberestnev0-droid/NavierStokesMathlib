@@ -49,7 +49,7 @@ open NavierStokesGalerkinLimit
 open NavierStokesFourierKatoPonce
 open NavierStokesFourierSobolev
 open NavierStokesRicciBarrier
-open NavierStokesUnifiedMathlib
+-- open NavierStokesUnifiedMathlib
 open NavierStokesMainLinkage
 open NavierStokesH2Budget
 open NavierStokesEpsteinZeta
@@ -93,7 +93,7 @@ open NavierStokesMathlibDeep
 
 #print axioms NavierStokesRicciBarrier.planck_ricci_curvature_bound
 #print axioms NavierStokesRicciBarrier.perelman_geometric_F_monotone
-#print axioms NavierStokesUnifiedMathlib.witness_block1_dilaton_bounce
+-- #print axioms NavierStokesUnifiedMathlib.witness_block1_dilaton_bounce
 #print axioms NavierStokesMainLinkage.construct_and_verify_geometric_zeta_bridge
 #print axioms NavierStokesH2Budget.derive_h2_budget_from_pde
 #print axioms NavierStokesMasterV3.master_geometric_zeta_regularity

@@ -1,3 +1,4 @@
+import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Core
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

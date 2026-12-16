@@ -1,11 +1,11 @@
 {
   "benchmark_name": "NavierStokesMathlib-Lean4-PDE-Benchmark",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 440,
-  "total_dependency_edges": 484,
-  "witness_count": 72,
+  "total_theorems_and_lemmas": 444,
+  "total_dependency_edges": 500,
+  "witness_count": 74,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -85,7 +85,39 @@
       "kind": "theorem",
       "is_witness": true,
       "in_degree": 2,
-      "proof_lines": 3
+      "proof_lines": 13
+    },
+    {
+      "id": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 7,
+      "proof_lines": 21
+    },
+    {
+      "id": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 5,
+      "proof_lines": 19
+    },
+    {
+      "id": "NavierStokesGrandEverything.grand_unified_layer1_foundations_master_theorem",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 3,
+      "proof_lines": 6
+    },
+    {
+      "id": "NavierStokesGrandEverything.witness_grand_unified_layer1_foundations",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 1
     },
     {
       "id": "NavierStokesCube3PoincareClosed.cauchy_schwarz_subinterval",
@@ -3828,6 +3860,70 @@
     {
       "source": "NavierStokesProdiSerrinBKM.witness_prodi_serrin_bkm_closure",
       "target": "NavierStokesGrandEverything.witness_grand_unified_referee_closure"
+    },
+    {
+      "source": "NavierStokesBuckmasterAlpege.buckmaster_alpege_blowup_forbidden_before_singularity",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.astrophysical_black_hole_alpha_saturation",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.effective_alpha_strict_bounds",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesOptimalExponent.one_loop_log_minimal_distortion_vs_smagorinsky",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesOptimalExponent.pure_logarithmic_beta_zero_is_suboptimal",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesPostBlowupSelection.post_blowup_selected_limit_is_unique",
+      "target": "NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem"
+    },
+    {
+      "source": "NavierStokesBuckmasterAlpege.witness_buckmaster_alpege_suppression",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough"
+    },
+    {
+      "source": "NavierStokesLqcMicrostateAlpha.witness_lqc_horizon_microstate_alpha",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough"
+    },
+    {
+      "source": "NavierStokesMultiEchoTemplate.witness_einstein_telescope_multi_echo",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough"
+    },
+    {
+      "source": "NavierStokesPostBlowupSelection.witness_post_blowup_uniqueness_selection",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough"
+    },
+    {
+      "source": "NavierStokesVectorCalculus.div_curl_eq_zero",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough"
+    },
+    {
+      "source": "NavierStokesCube3PoincareClosed.poincare_3d_Cube3_closed",
+      "target": "NavierStokesGrandEverything.grand_unified_layer1_foundations_master_theorem"
+    },
+    {
+      "source": "NavierStokesSobolev3D.vorticity_in_L6_of_finite_dissipation",
+      "target": "NavierStokesGrandEverything.grand_unified_layer1_foundations_master_theorem"
+    },
+    {
+      "source": "NavierStokesVectorCalculus.div_curl_eq_zero",
+      "target": "NavierStokesGrandEverything.grand_unified_layer1_foundations_master_theorem"
+    },
+    {
+      "source": "NavierStokesVectorCalculus.div_curl_eq_zero",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_layer1_foundations"
     },
     {
       "source": "NavierStokesCube3PoincareClosed.cauchy_schwarz_subinterval",
