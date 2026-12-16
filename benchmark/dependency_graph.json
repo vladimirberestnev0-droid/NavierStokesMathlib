@@ -2725,7 +2725,7 @@
       "kind": "theorem",
       "is_witness": false,
       "in_degree": 0,
-      "proof_lines": 11
+      "proof_lines": 16
     },
     {
       "id": "NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound",

@@ -1,11 +1,11 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.GeomSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.GravitationalWaveEchoes.GravitationalWaveEchoUnitarity
+
 namespace NavierStokesMultiEchoTemplate
 
 open NavierStokesGWEchoUnitarity
@@ -26,12 +26,17 @@ theorem multi_echo_train_closed_form
       (1 - (viscousEchoReflectivity R0 gamma_base alpha omega_dimless) ^ N) := by
   unfold multiEchoTrainEnvelope nthEchoAmplitude
   let R : ℝ := viscousEchoReflectivity R0 gamma_base alpha omega_dimless
+  have h_geom : (1 - R) * ∑ n ∈ Finset.range N, R ^ n = 1 - R ^ N := by
+    induction N with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, mul_add, ih]
+      ring
   have h_factor : ∑ n ∈ Finset.range N, R ^ (n + 1) = R * ∑ n ∈ Finset.range N, R ^ n := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun n _ => ?_)
     ring
   rw [h_factor]
-  have h_geom := mul_neg_geom_sum R N
   calc (1 - R) * (R * ∑ n ∈ Finset.range N, R ^ n)
       = R * ((1 - R) * ∑ n ∈ Finset.range N, R ^ n) := by ring
     _ = R * (1 - R ^ N) := by rw [h_geom]
