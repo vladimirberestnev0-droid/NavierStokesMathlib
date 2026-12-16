@@ -10,3 +10,7 @@ simulations/cache/
 # Data caches
 data_cache/
 *.npy
+
+simulations/cache_o4/
+simulations/cache_jhtdb/
+
