@@ -2,7 +2,7 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (8)
+### 📄 `GrandUnifiedEverything.lean` (10)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
 * `grand_unified_closed_pde_master_theorem`
@@ -11,6 +11,8 @@
 * `witness_grand_unified_extensions`
 * `grand_unified_first_principles_master_theorem`
 * `witness_grand_unified_first_principles`
+* `grand_unified_referee_closure_master_theorem`
+* `witness_grand_unified_referee_closure`
 
 ### 📄 `Layer1_Foundations/Agmon1DFromFTC.lean` (5)
 * `sq_eq_two_integral_from_zero`
@@ -245,6 +247,12 @@
 ### 📄 `Layer3_ConformalRegularity/CantorDiagonalGalerkin.lean` (2)
 * `cantor_diagonal_simultaneous_subseq`
 * `cantor_limit_global_hm_and_lipschitz`
+
+### 📄 `Layer3_ConformalRegularity/ClayScalingBarrier.lean` (4)
+* `w14_singular_scaling_barrier_at_zero`
+* `w14_residual_density_strict_anti`
+* `w14_residual_below_threshold`
+* `witness_w14_scaling_barrier`
 
 ### 📄 `Layer3_ConformalRegularity/ClosedPDEConformalRegularity.lean` (1)
 * `closed_pde_geometric_zeta_regularity`
@@ -604,7 +612,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 93
-* **Верифицированных теорем и лемм:** 410
-* **Всего строк:** 17827
-* **Чистых строк кода:** 15647
+* **Рабочих модулей (.lean):** 94
+* **Верифицированных теорем и лемм:** 416
+* **Всего строк:** 17994
+* **Чистых строк кода:** 15785

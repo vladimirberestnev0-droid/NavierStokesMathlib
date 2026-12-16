@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 410,
-  "total_dependency_edges": 455,
-  "witness_count": 64,
+  "total_theorems_and_lemmas": 416,
+  "total_dependency_edges": 465,
+  "witness_count": 66,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -69,7 +69,23 @@
       "kind": "theorem",
       "is_witness": true,
       "in_degree": 4,
-      "proof_lines": 8
+      "proof_lines": 13
+    },
+    {
+      "id": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 8,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesGrandEverything.witness_grand_unified_referee_closure",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 3
     },
     {
       "id": "NavierStokesAgmon1D.sq_eq_two_integral_from_zero",
@@ -1350,6 +1366,38 @@
       "is_witness": true,
       "in_degree": 0,
       "proof_lines": 33
+    },
+    {
+      "id": "NavierStokesClayBarrier.w14_singular_scaling_barrier_at_zero",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 23
+    },
+    {
+      "id": "NavierStokesClayBarrier.w14_residual_density_strict_anti",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 13
+    },
+    {
+      "id": "NavierStokesClayBarrier.w14_residual_below_threshold",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 13
+    },
+    {
+      "id": "NavierStokesClayBarrier.witness_w14_scaling_barrier",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 0,
+      "proof_lines": 3
     },
     {
       "id": "NavierStokesClosedPDE.closed_pde_geometric_zeta_regularity",
@@ -3548,6 +3596,46 @@
     {
       "source": "NavierStokesStandardModel.standard_model_alpha_explicit",
       "target": "NavierStokesGrandEverything.witness_grand_unified_first_principles"
+    },
+    {
+      "source": "NavierStokesClayBarrier.w14_singular_scaling_barrier_at_zero",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesHorizonBarrier.lqc_bounce_anomaly_generates_nonzero_reflection",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesLigoConsistency.standard_model_alpha_consistent_with_ligo_bound",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesPlanckRenorm.vortex_ricci_scalar_frame_invariant",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesProdiSerrinBKM.clay_limit_scaling_barrier_blowup",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesProdiSerrinBKM.l4_spacetime_violates_prodi_serrin_3d",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesProdiSerrinBKM.palinstrophy_budget_implies_bkm_integral_finite",
+      "target": "NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem"
+    },
+    {
+      "source": "NavierStokesHorizonBarrier.witness_horizon_barrier_reflection",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_referee_closure"
+    },
+    {
+      "source": "NavierStokesProdiSerrinBKM.witness_prodi_serrin_bkm_closure",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_referee_closure"
     },
     {
       "source": "NavierStokesAgmon1D.abs_subinterval_integral_le_full",

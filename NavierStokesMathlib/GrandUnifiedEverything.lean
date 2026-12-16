@@ -1,3 +1,8 @@
+import NavierStokesMathlib.Layer3_ConformalRegularity.ClayScalingBarrier
+import NavierStokesMathlib.Layer3_ConformalRegularity.ProdiSerrinBKMClosure
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.PlanckScaleRenormalization
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HorizonBarrierReflection
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LigoTwoRegimeConsistency
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -865,6 +870,66 @@ theorem witness_grand_unified_first_principles :
     G_er, c_er, rho_er, w0_er, w1_er, w2_er, s11, s22, s12, s13, s23, R_er,
     h_st_e, h_sys_er, NavierStokesStandardModel.standard_model_alpha_explicit.2⟩
 
+
+-- ============================================================================
+-- 10. СКВОЗНАЯ МАСТЕР-ТЕОРЕМА ЗАКРЫТИЯ МАТЕМАТИЧЕСКИХ И ФИЗИЧЕСКИХ КРИТЕРИЕВ (v1.5.0)
+-- ============================================================================
+
+theorem grand_unified_referee_closure_master_theorem
+    (C_conv ν ln2 M_clay : ℝ)
+    (hC : 0 < C_conv) (hν : 0 < ν) (hln : 0 < ln2) (hM : 0 < M_clay)
+    {T_bkm C_ag B_h2 : ℝ} (bud : NavierStokesProdiSerrinBKM.SecondOrderPalinstrophyBudget T_bkm C_ag B_h2)
+    (p_rg : EinsteinPlanckConstants)
+    (Q_rot : Matrix (Fin 3) (Fin 3) ℝ) (hQ_rot : Q_rot.transpose * Q_rot = 1) (w_rot : Fin 3 → ℝ)
+    (k_hor : ℝ) (hk_hor : k_hor ≠ 0) (pot_hor : NavierStokesHorizonBarrier.StretchedHorizonPotential)
+    (h_break : 0 < NavierStokesHorizonBarrier.totalBarrierPotential pot_hor)
+    (R0_sm R_max gamma_b omega_dl : ℝ)
+    (hR0_nn : 0 ≤ R0_sm) (hRmax_pos : 0 < R_max)
+    (h_R0_sm : R0_sm ≤ R_max * Real.exp
+      (NavierStokesStandardModel.barvinskyVilkoviskyAlpha NavierStokesStandardModel.standardModelFieldContent *
+        gamma_b * omega_dl ^ 2)) :
+    -- (1) Сингулярный барьер масштабирования κ⁻³ → +∞ при κ → 0⁺ (разграничение с проблемой Клея)
+    (Tendsto (NavierStokesClayBarrier.w14ResidualDensity C_conv ν ln2) (nhdsWithin 0 (Ioi 0)) atTop ∧
+     ∃ delta : ℝ, 0 < delta ∧ ∀ kappa : ℝ, 0 < kappa → kappa < delta → M_clay < C_conv / kappa ^ 3) ∧
+    -- (2) Нарушение индекса Проди — Серрина для L⁴_{t,x} и замыкание БКМ через палинстрофию H²
+    (1 < NavierStokesProdiSerrinBKM.prodiSerrinExponent3D 4 4 ∧
+     (∫ t in (0 : ℝ)..T_bkm, bud.vortLinf t) ≤ C_ag * Real.sqrt (T_bkm * B_h2)) ∧
+    -- (3) Ренормгрупповая фиксация ω₀ = c / ℓ_P и O(3)-инвариантность кривизны R
+    (∀ om : ℝ, NavierStokesPlanckRenorm.vortexRicciScalar p_rg om /
+      NavierStokesPlanckRenorm.planckCurvatureScale p_rg =
+        (om / NavierStokesStandardModel.canonicalPlanckFrequency p_rg) ^ 2) ∧
+    (NavierStokesPlanckRenorm.vortexRicciScalar p_rg
+      (Real.sqrt (∑ i : Fin 3, (NavierStokesPlanckRenorm.rotateVorticity3D Q_rot w_rot i) ^ 2)) =
+     NavierStokesPlanckRenorm.vortexRicciScalar p_rg
+      (Real.sqrt (∑ i : Fin 3, (w_rot i) ^ 2))) ∧
+    -- (4) Генерация ненулевого базового отражения R₀ ∈ (0, 1) барьером отскока / аномалии
+    (0 < NavierStokesHorizonBarrier.horizonBarrierBaseReflectivity k_hor pot_hor ∧
+     NavierStokesHorizonBarrier.horizonBarrierBaseReflectivity k_hor pot_hor < 1) ∧
+    -- (5) Согласованность минимальной Стандартной модели α_SM с верхним пределом LIGO
+    (NavierStokesGWEchoUnitarity.viscousEchoReflectivity R0_sm gamma_b
+      (NavierStokesStandardModel.barvinskyVilkoviskyAlpha NavierStokesStandardModel.standardModelFieldContent)
+      omega_dl ≤ R_max) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · exact NavierStokesClayBarrier.w14_singular_scaling_barrier_at_zero hC hν hln
+  · exact NavierStokesProdiSerrinBKM.clay_limit_scaling_barrier_blowup C_conv M_clay hC hM
+  · exact NavierStokesProdiSerrinBKM.l4_spacetime_violates_prodi_serrin_3d.2
+  · exact NavierStokesProdiSerrinBKM.palinstrophy_budget_implies_bkm_integral_finite bud
+  · intro om; exact NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency p_rg om
+  · exact NavierStokesPlanckRenorm.vortex_ricci_scalar_frame_invariant p_rg Q_rot hQ_rot w_rot
+  · exact NavierStokesHorizonBarrier.lqc_bounce_anomaly_generates_nonzero_reflection k_hor hk_hor pot_hor h_break
+  · exact NavierStokesLigoConsistency.standard_model_alpha_consistent_with_ligo_bound
+      R0_sm R_max gamma_b omega_dl hR0_nn hRmax_pos h_R0_sm
+
+theorem witness_grand_unified_referee_closure :
+    ∃ (bud : NavierStokesProdiSerrinBKM.SecondOrderPalinstrophyBudget 1 1 1)
+      (pot : NavierStokesHorizonBarrier.StretchedHorizonPotential),
+      (∫ t in (0 : ℝ)..1, bud.vortLinf t) ≤ 1 ∧
+      0 < NavierStokesHorizonBarrier.horizonBarrierBaseReflectivity 1 pot ∧
+      NavierStokesHorizonBarrier.horizonBarrierBaseReflectivity 1 pot < 1 := by
+  obtain ⟨bud, hb⟩ := NavierStokesProdiSerrinBKM.witness_prodi_serrin_bkm_closure
+  obtain ⟨pot, _, hp1, hp2⟩ := NavierStokesHorizonBarrier.witness_horizon_barrier_reflection
+  exact ⟨bud, pot, hb, hp1, hp2⟩
+
 end NavierStokesGrandEverything
 
 #print axioms NavierStokesGrandEverything.grand_unified_all_layers_theorem
@@ -877,3 +942,5 @@ end NavierStokesGrandEverything
 #print axioms NavierStokesGrandEverything.witness_grand_unified_first_principles
 
 #eval IO.println "🏆 ВСЕ 8 МАСТЕР-ТЕОРЕМ И 9 МОСТОВ ПЕРВЫХ ПРИНЦИПОВ ВЕРИФИЦИРОВАНЫ БЕЗ SORRY!"
+#print axioms NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem
+#print axioms NavierStokesGrandEverything.witness_grand_unified_referee_closure

@@ -1,3 +1,4 @@
+import NavierStokesMathlib.Layer3_ConformalRegularity.ClayScalingBarrier
 import NavierStokesMathlib.Layer3_ConformalRegularity.ProdiSerrinBKMClosure
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.PlanckScaleRenormalization
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HorizonBarrierReflection
@@ -243,3 +244,11 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesLigoConsistency.standard_model_alpha_consistent_with_ligo_bound
 #print axioms NavierStokesLigoConsistency.canonical_alpha_ge_one_consistent_with_ligo_bound
 #print axioms NavierStokesLigoConsistency.witness_ligo_two_regime_consistency
+
+-- Релиз v1.5.0: барьер Клея, Проди-Серрин/БКМ, РГ-фиксация ω₀, барьер R₀, двухрежимность LIGO
+#print axioms NavierStokesClayBarrier.w14_singular_scaling_barrier_at_zero
+#print axioms NavierStokesClayBarrier.w14_residual_density_strict_anti
+#print axioms NavierStokesClayBarrier.w14_residual_below_threshold
+#print axioms NavierStokesClayBarrier.witness_w14_scaling_barrier
+#print axioms NavierStokesGrandEverything.grand_unified_referee_closure_master_theorem
+#print axioms NavierStokesGrandEverything.witness_grand_unified_referee_closure
