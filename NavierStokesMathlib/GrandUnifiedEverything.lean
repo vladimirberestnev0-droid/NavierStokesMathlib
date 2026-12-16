@@ -42,6 +42,14 @@ import NavierStokesMathlib.Layer3_ConformalRegularity.GlobalAttractorDimension
 import NavierStokesMathlib.Layer3_ConformalRegularity.CKNSelectionPrinciple
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.Weyl5DWarpedLift
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.ParameterFreePredictions
+import NavierStokesMathlib.Layer1_Foundations.Agmon1DFromFTC
+import NavierStokesMathlib.Layer1_Foundations.SobolevL6FromAgmon3D
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralCurlPlancherel
+import NavierStokesMathlib.Layer2_SpectralGalerkin.TriadicSkewSymmetry
+import NavierStokesMathlib.Layer2_SpectralGalerkin.ExplicitGalerkinPicard
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelFirstPrinciples
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EhlersRaychaudhuriShearVorticity
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.StandardModelFirstPrinciples
 
 open Real MeasureTheory intervalIntegral Set Filter
 open NavierStokesMasterV3 NavierStokesEpsteinZeta
@@ -737,7 +745,125 @@ theorem witness_grand_unified_extensions :
     zero_lt_one, hm1_gt, by norm_num, ?_⟩
   exact NavierStokesParameterFree.mass_selective_echo_suppression
     p 1 2 3 zero_lt_one hm1_gt (by norm_num)
+-- ============================================================================
+-- 8. СКВОЗНАЯ МАСТЕР-ТЕОРЕМА ВЫВОДА ИЗ ПЕРВЫХ ПРИНЦИПОВ (9 МОСТОВ v1.2–v1.4)
+-- ============================================================================
 
+/-- Единая сквозная мастер-теорема первых принципов, замыкающая в `GrandUnifiedEverything`
+    все 9 фундаментальных выводов без феноменологических постулатов:
+    1) Одномерная лемма Агмона из формулы Ньютона — Лейбница (`Agmon1DFromFTC`);
+    2) Явная константа 3D-вложения Соболева `H¹([0,L]³) ↪ L⁶([0,L]³)` (`SobolevL6FromAgmon3D`);
+    3) Спектральная эквивалентность Планшереля для ротора на `𝕋³` (`SpectralCurlPlancherel`);
+    4) Глобальное зануление нелинейного переноса `⟨ω, (u·∇)ω⟩ = 0` на триадах (`TriadicSkewSymmetry`);
+    5) Вывод энергетического баланса из траектории Пикара Галёркина (`ExplicitGalerkinPicard`);
+    6) Логарифмический форм-фактор `ln(1 + R/R₀)` из теплового ядра Швингера — ДеВитта (`HeatKernelFirstPrinciples`);
+    7) Связь кривизны `R = 2‖ω‖²/c²` из 4-тензора в `Fin 4` и следа Эйнштейна (`HeatKernelFirstPrinciples`);
+    8) Положительность кривизны Риччи `R > 0` при сдвиге `σ_{μν} ≠ 0` (`EhlersRaychaudhuriShearVorticity`);
+    9) Беспараметрическая активация барьера из спинов Стандартной модели `α_SM > 0` (`StandardModelFirstPrinciples`). -/
+theorem grand_unified_first_principles_master_theorem
+    -- (1) Данные 1D-леммы Агмона из FTC
+    {L_ag x0 x_ev : ℝ} (hL_ag : 0 < L_ag)
+    (hx0 : x0 ∈ Icc (0 : ℝ) L_ag) (hx_ev : x_ev ∈ Icc (0 : ℝ) L_ag)
+    (f_ag df_ag : ℝ → ℝ)
+    (hf_deriv : ∀ t ∈ Icc (0 : ℝ) L_ag, HasDerivAt f_ag (df_ag t) t)
+    (hf_cont : ContinuousOn f_ag (Icc (0 : ℝ) L_ag))
+    (hdf_cont : ContinuousOn df_ag (Icc (0 : ℝ) L_ag))
+    (hf_zero : f_ag x0 = 0)
+    (h_l2_pos : 0 < ∫ t in (0 : ℝ)..L_ag, (f_ag t) ^ 2)
+    -- (2) Данные 3D-вложения Соболева L⁶
+    {L_sob : ℝ} (sys_sob : NavierStokesSobolevL6.Sobolev3DCubeGagliardoNirenberg L_sob)
+    -- (3) Данные спектрального ротора на 𝕋³
+    (S_modes : Finset NavierStokesSpectralCurl.WaveVec)
+    (u_modes : NavierStokesSpectralCurl.WaveVec → NavierStokesSpectralCurl.ModeVec)
+    (h_div_modes : ∀ k ∈ S_modes, NavierStokesSpectralCurl.IsDivergenceFreeMode k (u_modes k))
+    -- (4) Данные триадной антисимметрии переноса
+    (Γ_triads : Finset (NavierStokesSpectralCurl.WaveVec ×
+      NavierStokesSpectralCurl.WaveVec × NavierStokesSpectralCurl.WaveVec))
+    (u_tr ω_tr : NavierStokesSpectralCurl.WaveVec → NavierStokesSpectralCurl.ModeVec)
+    (h_res : ∀ t ∈ Γ_triads, NavierStokesTriadicSkew.IsResonantTriad t.1 t.2.1 t.2.2)
+    (h_div_tr : ∀ t ∈ Γ_triads, NavierStokesSpectralCurl.IsDivergenceFreeMode t.2.2 (u_tr t.2.2))
+    (h_symm_tr : ∀ t ∈ Γ_triads, (t.2.1, t.1, t.2.2) ∈ Γ_triads)
+    -- (5) Данные явного галёркинского ОДУ Пикара
+    (N_gal : ℕ) (nu_gal kap_gal : ℝ) (eig_gal : Fin N_gal → ℝ)
+    (B_gal : NavierStokesGalerkinExistence.GalerkinSpace N_gal →
+      NavierStokesGalerkinExistence.GalerkinSpace N_gal)
+    (h_skew_gal : ∀ ω : NavierStokesGalerkinExistence.GalerkinSpace N_gal,
+      (∑ i : Fin N_gal, ω i * B_gal ω i) = 0)
+    (ω_traj : ℝ → NavierStokesGalerkinExistence.GalerkinSpace N_gal) (t_gal : ℝ)
+    (h_ode_gal : HasDerivAt ω_traj
+      (NavierStokesExplicitGalerkin.explicitGalerkinRHS N_gal nu_gal kap_gal eig_gal B_gal (ω_traj t_gal)) t_gal)
+    -- (6) Данные теплового ядра Швингера — ДеВитта
+    (R0_hk R_hk : ℝ) (hR0_hk : 0 < R0_hk) (hR_hk : 0 ≤ R_hk)
+    -- (7) Данные 4-тензора завихрённости и следа уравнений Эйнштейна
+    (G_e c_e rho_e w0_e w1_e w2_e R_e : ℝ)
+    (h_st_e : NavierStokesHeatKernel.EinsteinRaychaudhuriVortexSpacetime G_e c_e rho_e w0_e w1_e w2_e R_e)
+    -- (8) Данные полного разложения Элерса — Райчаудхури с сдвигом σ ≠ 0
+    (G_er c_er rho_er w0_er w1_er w2_er s11 s22 s12 s13 s23 R_er : ℝ)
+    (sys_er : NavierStokesEhlersRaychaudhuri.FullEhlersRaychaudhuriSystem
+      G_er c_er rho_er w0_er w1_er w2_er s11 s22 s12 s13 s23 R_er)
+    (h_vort_dom :
+      s11 ^ 2 + s22 ^ 2 + (s11 + s22) ^ 2 + 2 * (s12 ^ 2 + s13 ^ 2 + s23 ^ 2) <
+      (1 / 2 : ℝ) * (w0_er ^ 2 + w1_er ^ 2 + w2_er ^ 2))
+    -- (9) Данные беспараметрической Стандартной модели
+    (p_sm : EinsteinPlanckConstants) (fc_sm : NavierStokesStandardModel.QuantumFieldContent)
+    (h_nonempty_sm : 1 ≤ fc_sm.N_s + fc_sm.N_f + fc_sm.N_v) :
+    -- Заключения всех 9 мостов первых принципов:
+    ((f_ag x_ev) ^ 2 ≤ 2 * Real.sqrt (∫ t in (0 : ℝ)..L_ag, (f_ag t) ^ 2) *
+      Real.sqrt (∫ t in (0 : ℝ)..L_ag, (df_ag t) ^ 2)) ∧
+    (sys_sob.normL6 ≤ NavierStokesSobolevL6.explicitSobolevL6Const L_sob * sys_sob.gradNormL2 ^ 2) ∧
+    (2 * NavierStokesSpectralCurl.spectralEnstrophyFromVelocity S_modes u_modes =
+      NavierStokesSpectralCurl.spectralVelocityGradNormSq S_modes u_modes) ∧
+    (∑ t ∈ Γ_triads, NavierStokesTriadicSkew.triadicAdvectionKernel t.2.1 (u_tr t.2.2) (ω_tr t.1) (ω_tr t.2.1) = 0) ∧
+    HasDerivAt (fun s => NavierStokesExplicitGalerkin.galerkinEnergy N_gal (ω_traj s))
+      (-NavierStokesExplicitGalerkin.galerkinConfDissipation N_gal nu_gal kap_gal eig_gal (ω_traj t_gal)) t_gal ∧
+    Tendsto (fun p : ℝ × ℝ => NavierStokesHeatKernel.frullaniTruncatedIntegral R0_hk (R0_hk + R_hk) p.1 p.2)
+      (nhdsWithin 0 (Ioi 0) ×ˢ atTop) (nhds (Real.log (1 + R_hk / R0_hk))) ∧
+    (R_e = 2 * vorticityInducedCurvature c_e (Real.sqrt (w0_e ^ 2 + w1_e ^ 2 + w2_e ^ 2))) ∧
+    (0 < sys_er.ricci_timelike ∧ 0 < R_er ∧ 0 < rho_er) ∧
+    (1 < NavierStokesStandardModel.parameterFreeConformalFactorSq
+      (NavierStokesStandardModel.barvinskyVilkoviskyAlpha fc_sm) p_sm
+      (NavierStokesStandardModel.canonicalPlanckFrequency p_sm)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus
+      hL_ag hx0 hx_ev f_ag df_ag hf_deriv hf_cont hdf_cont hf_zero h_l2_pos
+  · exact NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg sys_sob
+  · exact (NavierStokesSpectralCurl.parseval_enstrophy_and_palinstrophy_from_velocity
+      S_modes u_modes h_div_modes).1
+  · exact NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing
+      Γ_triads u_tr ω_tr h_res h_div_tr h_symm_tr
+  · exact NavierStokesExplicitGalerkin.derive_galerkin_energy_balance_from_picard_trajectory
+      N_gal nu_gal kap_gal eig_gal B_gal h_skew_gal ω_traj t_gal h_ode_gal
+  · exact NavierStokesHeatKernel.heat_kernel_schwinger_dewitt_gives_log_form_factor
+      R0_hk R_hk hR0_hk hR_hk
+  · exact NavierStokesHeatKernel.derive_vorticity_curvature_from_einstein_trace
+      G_e c_e rho_e w0_e w1_e w2_e R_e h_st_e
+  · exact NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear
+      G_er c_er rho_er w0_er w1_er w2_er s11 s22 s12 s13 s23 R_er sys_er h_vort_dom
+  · exact (NavierStokesStandardModel.parameter_free_barrier_activation
+      p_sm fc_sm h_nonempty_sm).2
+
+-- ============================================================================
+-- 9. АНТИВАКУУМНЫЙ СВИДЕТЕЛЬ ВСЕХ 9 МОСТОВ ПЕРВЫХ ПРИНЦИПОВ
+-- ============================================================================
+
+theorem witness_grand_unified_first_principles :
+    ∃ (_ : NavierStokesSobolevL6.Sobolev3DCubeGagliardoNirenberg Real.pi)
+      (G_e c_e rho_e w0_e w1_e w2_e R_e : ℝ)
+      (G_er c_er rho_er w0_er w1_er w2_er s11 s22 s12 s13 s23 R_er : ℝ),
+      Nonempty (NavierStokesHeatKernel.EinsteinRaychaudhuriVortexSpacetime G_e c_e rho_e w0_e w1_e w2_e R_e) ∧
+      Nonempty (NavierStokesEhlersRaychaudhuri.FullEhlersRaychaudhuriSystem
+        G_er c_er rho_er w0_er w1_er w2_er s11 s22 s12 s13 s23 R_er) ∧
+      0 < NavierStokesStandardModel.barvinskyVilkoviskyAlpha
+        NavierStokesStandardModel.standardModelFieldContent := by
+
+  obtain ⟨sys_sob, _, _⟩ := NavierStokesSobolevL6.witness_sobolev_l6_from_agmon_3d
+  obtain ⟨G_e, c_e, rho_e, w0_e, w1_e, w2_e, R_e, _, h_st_e, _⟩ :=
+    NavierStokesHeatKernel.witness_heat_kernel_and_4tensor
+  obtain ⟨G_er, c_er, rho_er, w0_er, w1_er, w2_er, s11, s22, s12, s13, s23, R_er, _, _, h_sys_er, _⟩ :=
+    NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear
+  exact ⟨sys_sob, G_e, c_e, rho_e, w0_e, w1_e, w2_e, R_e,
+    G_er, c_er, rho_er, w0_er, w1_er, w2_er, s11, s22, s12, s13, s23, R_er,
+    h_st_e, h_sys_er, NavierStokesStandardModel.standard_model_alpha_explicit.2⟩
 
 end NavierStokesGrandEverything
 
@@ -747,5 +873,7 @@ end NavierStokesGrandEverything
 #print axioms NavierStokesGrandEverything.grand_unified_subcritical_galerkin_master_theorem
 #print axioms NavierStokesGrandEverything.grand_unified_observational_and_topological_extensions
 #print axioms NavierStokesGrandEverything.witness_grand_unified_extensions
+#print axioms NavierStokesGrandEverything.grand_unified_first_principles_master_theorem
+#print axioms NavierStokesGrandEverything.witness_grand_unified_first_principles
 
-#eval IO.println "🏆 ГЛАВНЫЕ СКВОЗНЫЕ ТЕОРЕМЫ (75 МОДУЛЕЙ, СУБКРИТИЧЕСКИЙ ПРЕДЕЛ ГАЛЁРКИНА) ВЕРИФИЦИРОВАНЫ БЕЗ SORRY!"
+#eval IO.println "🏆 ВСЕ 8 МАСТЕР-ТЕОРЕМ И 9 МОСТОВ ПЕРВЫХ ПРИНЦИПОВ ВЕРИФИЦИРОВАНЫ БЕЗ SORRY!"

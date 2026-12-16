@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 394,
-  "total_dependency_edges": 432,
-  "witness_count": 59,
+  "total_theorems_and_lemmas": 396,
+  "total_dependency_edges": 445,
+  "witness_count": 60,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -53,7 +53,23 @@
       "kind": "theorem",
       "is_witness": true,
       "in_degree": 5,
-      "proof_lines": 25
+      "proof_lines": 40
+    },
+    {
+      "id": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 9,
+      "proof_lines": 22
+    },
+    {
+      "id": "NavierStokesGrandEverything.witness_grand_unified_first_principles",
+      "layer": "Master_GrandUnified",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 4,
+      "proof_lines": 8
     },
     {
       "id": "NavierStokesAgmon1D.sq_eq_two_integral_from_zero",
@@ -3368,6 +3384,58 @@
     {
       "source": "NavierStokesWeyl5DLift.witness_lorentz_5d_warped_lift",
       "target": "NavierStokesGrandEverything.witness_grand_unified_extensions"
+    },
+    {
+      "source": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesExplicitGalerkin.derive_galerkin_energy_balance_from_picard_trajectory",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesHeatKernel.derive_vorticity_curvature_from_einstein_trace",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesHeatKernel.heat_kernel_schwinger_dewitt_gives_log_form_factor",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesSpectralCurl.parseval_enstrophy_and_palinstrophy_from_velocity",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesStandardModel.parameter_free_barrier_activation",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing",
+      "target": "NavierStokesGrandEverything.grand_unified_first_principles_master_theorem"
+    },
+    {
+      "source": "NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_first_principles"
+    },
+    {
+      "source": "NavierStokesHeatKernel.witness_heat_kernel_and_4tensor",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_first_principles"
+    },
+    {
+      "source": "NavierStokesSobolevL6.witness_sobolev_l6_from_agmon_3d",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_first_principles"
+    },
+    {
+      "source": "NavierStokesStandardModel.standard_model_alpha_explicit",
+      "target": "NavierStokesGrandEverything.witness_grand_unified_first_principles"
     },
     {
       "source": "NavierStokesAgmon1D.abs_subinterval_integral_le_full",

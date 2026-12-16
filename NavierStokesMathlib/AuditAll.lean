@@ -1,3 +1,5 @@
+import NavierStokesMathlib.Layer1_Foundations.Agmon1DFromFTC
+import NavierStokesMathlib.Layer2_SpectralGalerkin.TriadicSkewSymmetry
 import NavierStokesMathlib.Layer1_Foundations.SobolevL6FromAgmon3D
 import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralCurlPlancherel
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EhlersRaychaudhuriShearVorticity
@@ -212,3 +214,12 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesEhlersRaychaudhuri.shear_4tensor_norm_sq_explicit
 #print axioms NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear
 #print axioms NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear
+
+-- Вывод из первых принципов (v1.4.0: 1D-лемма Агмона из FTC, триадная антисимметрия переноса)
+#print axioms NavierStokesAgmon1D.sq_eq_two_integral_from_zero
+#print axioms NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus
+#print axioms NavierStokesAgmon1D.witness_agmon_1d_from_ftc
+#print axioms NavierStokesTriadicSkew.triad_wave_dot_antisymm
+#print axioms NavierStokesTriadicSkew.triadic_advection_pairwise_cancellation
+#print axioms NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing
+#print axioms NavierStokesTriadicSkew.witness_triadic_skew_symmetry

@@ -2,13 +2,15 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (6)
+### 📄 `GrandUnifiedEverything.lean` (8)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
 * `grand_unified_closed_pde_master_theorem`
 * `grand_unified_subcritical_galerkin_master_theorem`
 * `grand_unified_observational_and_topological_extensions`
 * `witness_grand_unified_extensions`
+* `grand_unified_first_principles_master_theorem`
+* `witness_grand_unified_first_principles`
 
 ### 📄 `Layer1_Foundations/Agmon1DFromFTC.lean` (5)
 * `sq_eq_two_integral_from_zero`
@@ -581,6 +583,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 89
-* **Верифицированных теорем и лемм:** 394
-* **Всего строк:** 17150
-* **Чистых строк кода:** 15069
+* **Верифицированных теорем и лемм:** 396
+* **Всего строк:** 17278
+* **Чистых строк кода:** 15178
