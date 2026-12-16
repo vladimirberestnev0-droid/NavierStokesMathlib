@@ -2,7 +2,7 @@
 
 [![Lean 4 CI](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml)
 [![DOI](https://doi.org/badge/DOI/10.5281/zenodo.25236699.svg)](https://doi.org/10.5281/zenodo.25236699)
-[![Preprint](https://shields.io)](main.tex)
+[![Preprint]([https://shields.io](https://zenodo.org/records/25302991))](main.tex)
 [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset%20(444%20Theorems)-yellow?logo=huggingface)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
 
 
