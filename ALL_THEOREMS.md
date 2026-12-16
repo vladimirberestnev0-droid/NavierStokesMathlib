@@ -2,11 +2,13 @@
 
 Все утверждения проверены компилятором **Lean 4** без использования `sorry` или пользовательских аксиом (`[propext, Classical.choice, Quot.sound]`).
 
-### 📄 `GrandUnifiedEverything.lean` (4)
+### 📄 `GrandUnifiedEverything.lean` (6)
 * `grand_unified_all_layers_theorem`
 * `witness_grand_unified_all_layers`
 * `grand_unified_closed_pde_master_theorem`
 * `grand_unified_subcritical_galerkin_master_theorem`
+* `grand_unified_observational_and_topological_extensions`
+* `witness_grand_unified_extensions`
 
 ### 📄 `Layer1_Foundations/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
@@ -63,6 +65,11 @@
 * `partialDeriv_sub`
 * `partialVec_differentiable`
 * `div_curl_eq_zero`
+
+### 📄 `Layer2_SpectralGalerkin/ExplicitGalerkinPicard.lean` (3)
+* `galerkinConformalFactor_lipschitz_on_ball`
+* `derive_galerkin_energy_balance_from_picard_trajectory`
+* `witness_explicit_galerkin_picard`
 
 ### 📄 `Layer2_SpectralGalerkin/FourierKatoPonce.lean` (4)
 * `biot_savart_symbol_bound`
@@ -406,6 +413,16 @@
 * `viscous_echo_alpha_ge_one_suppression`
 * `witness_viscous_echo_suppression`
 
+### 📄 `Layer4_RicciEinsteinPlanck/HeatKernelFirstPrinciples.lean` (8)
+* `integral_exp_div_scale`
+* `frullani_truncated_identity`
+* `frullani_near_zero_sandwich`
+* `frullani_infinity_tail_bound`
+* `heat_kernel_schwinger_dewitt_gives_log_form_factor`
+* `vorticity_4tensor_contraction_eq_half_norm_sq`
+* `derive_vorticity_curvature_from_einstein_trace`
+* `witness_heat_kernel_and_4tensor`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/HydroRicciPerelmanDerivation.lean` (7)
 * `axial_stretch_induces_radial_neck_collapse`
 * `perelman_dilaton_implies_enstrophy_decay`
@@ -471,6 +488,13 @@
 * `su2_tetrahedral_laplacian_uv_cutoff`
 * `witness_su2_tetrahedral_laplacian`
 
+### 📄 `Layer4_RicciEinsteinPlanck/StandardModelFirstPrinciples.lean` (5)
+* `canonicalPlanckFrequency_pos`
+* `barvinsky_vilkovisky_alpha_pos_of_nonempty`
+* `standard_model_alpha_explicit`
+* `parameter_free_barrier_activation`
+* `witness_standard_model_parameter_free`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/SubPlanckianThermodynamics.lean` (4)
 * `hydro_entropy_decreases_in_antiviscosity`
 * `generalized_second_law_subplanckian`
@@ -522,7 +546,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 81
-* **Верифицированных теорем и лемм:** 352
-* **Всего строк:** 15395
-* **Чистых строк кода:** 13540
+* **Рабочих модулей (.lean):** 84
+* **Верифицированных теорем и лемм:** 370
+* **Всего строк:** 16262
+* **Чистых строк кода:** 14305
