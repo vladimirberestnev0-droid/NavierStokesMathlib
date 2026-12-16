@@ -13,4 +13,5 @@ data_cache/
 
 simulations/cache_o4/
 simulations/cache_jhtdb/
-
+simulations/cache_*/
+simulations/archive/
