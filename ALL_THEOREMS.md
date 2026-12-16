@@ -113,6 +113,12 @@
 * `summable_H2_weighted_potential`
 * `spectralPoissonSolver_H2_bound`
 
+### 📄 `Layer2_SpectralGalerkin/GalerkinODEs/SpectralGalerkinODEIdentity.lean` (4)
+* `pressure_orthogonal_to_divergence_free`
+* `derive_galerkin_energy_deriv_from_modes`
+* `galerkin_energy_ode_identity_from_modes`
+* `witness_spectral_galerkin_ode`
+
 ### 📄 `Layer2_SpectralGalerkin/LerayAndPoisson/FourierKatoPonce.lean` (4)
 * `biot_savart_symbol_bound`
 * `kNormSq_add_le`
@@ -167,12 +173,6 @@
 * `explicitLeray_fixes_solenoidal`
 * `spectralLeray_projects_to_solenoidal`
 * `spectralLeray_fixes_solenoidal`
-
-### 📄 `Layer2_SpectralGalerkin/SpectralGalerkinODEIdentity.lean` (4)
-* `pressure_orthogonal_to_divergence_free`
-* `derive_galerkin_energy_deriv_from_modes`
-* `galerkin_energy_ode_identity_from_modes`
-* `witness_spectral_galerkin_ode`
 
 ### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Basic.lean` (1)
 * `measurableSet_Cube3`
@@ -237,17 +237,6 @@
 * `global_attractor_finite_fractal_dimension`
 * `witness_forced_conformal_attractor`
 
-### 📄 `Layer3_ConformalRegularity/BKMRegularityBridge.lean` (2)
-* `gronwall_integral_bound`
-* `derive_bkm_criterion_from_gronwall`
-
-### 📄 `Layer3_ConformalRegularity/BiotSavartLogBridge.lean` (1)
-* `derive_biot_savart_log_bound`
-
-### 📄 `Layer3_ConformalRegularity/BiotSavartSobolevBound.lean` (2)
-* `pointwise_h2_dissipation_bound`
-* `derive_h2_budget_from_pde`
-
 ### 📄 `Layer3_ConformalRegularity/BlowupAndUniqueness/BuckmasterAlpegeBlowupSuppression.lean` (4)
 * `classical_self_similar_ratio_constant`
 * `conformal_to_stretch_ratio_explicit`
@@ -266,6 +255,11 @@
 * `w14_residual_below_threshold`
 * `witness_w14_scaling_barrier`
 
+### 📄 `Layer3_ConformalRegularity/BlowupAndUniqueness/LqcInflationScaleWindow.lean` (3)
+* `present_break_frequency_strictly_decreasing`
+* `detector_band_efolds_window_iff`
+* `witness_lisa_efolds_window`
+
 ### 📄 `Layer3_ConformalRegularity/BlowupAndUniqueness/OptimalLogarithmicExponent.lean` (4)
 * `lions_subcritical_exponent_characterization`
 * `pure_logarithmic_beta_zero_is_suboptimal`
@@ -283,10 +277,6 @@
 * `planck_core_measure_shrinks_with_kappa`
 * `tendsto_planck_core_bound_zero`
 
-### 📄 `Layer3_ConformalRegularity/BrezisGallouetLogBound.lean` (2)
-* `log_cutoff_bound`
-* `derive_calderon_zygmund_log_bound`
-
 ### 📄 `Layer3_ConformalRegularity/CantorLimit/CantorDiagonalGalerkin.lean` (2)
 * `cantor_diagonal_simultaneous_subseq`
 * `cantor_limit_global_hm_and_lipschitz`
@@ -300,6 +290,10 @@
 * `exists_rat_in_Icc_near`
 * `tendsto_on_Icc_from_dense_rat`
 * `continuous_time_global_hm_limit`
+
+### 📄 `Layer3_ConformalRegularity/CantorLimit/GalerkinConformalClosure.lean` (2)
+* `galerkin_conformal_limit_closure_theorem`
+* `witness_galerkin_conformal_limit`
 
 ### 📄 `Layer3_ConformalRegularity/CantorLimit/GalerkinConformalClosure2.lean` (3)
 * `galerkin_conformal_limit_closure_theorem`
@@ -331,6 +325,21 @@
 * `grand_unified_constructive_spectral_regularity`
 * `witnessSolenoidal_spectralH2Divergence`
 * `exists_nontrivial_constructive_spectral_witness`
+
+### 📄 `Layer3_ConformalRegularity/ClosedPDE/BKMRegularityBridge.lean` (2)
+* `gronwall_integral_bound`
+* `derive_bkm_criterion_from_gronwall`
+
+### 📄 `Layer3_ConformalRegularity/ClosedPDE/BiotSavartLogBridge.lean` (1)
+* `derive_biot_savart_log_bound`
+
+### 📄 `Layer3_ConformalRegularity/ClosedPDE/BiotSavartSobolevBound.lean` (2)
+* `pointwise_h2_dissipation_bound`
+* `derive_h2_budget_from_pde`
+
+### 📄 `Layer3_ConformalRegularity/ClosedPDE/BrezisGallouetLogBound.lean` (2)
+* `log_cutoff_bound`
+* `derive_calderon_zygmund_log_bound`
 
 ### 📄 `Layer3_ConformalRegularity/ClosedPDE/ClosedPDEConformalRegularity.lean` (1)
 * `closed_pde_geometric_zeta_regularity`
@@ -386,15 +395,6 @@
 ### 📄 `Layer3_ConformalRegularity/ClosedPDE/suppressionH1.lean` (1)
 * `derive_conformal_suppression_H1`
 
-### 📄 `Layer3_ConformalRegularity/GalerkinConformalClosure.lean` (2)
-* `galerkin_conformal_limit_closure_theorem`
-* `witness_galerkin_conformal_limit`
-
-### 📄 `Layer3_ConformalRegularity/LqcInflationScaleWindow.lean` (3)
-* `present_break_frequency_strictly_decreasing`
-* `detector_band_efolds_window_iff`
-* `witness_lisa_efolds_window`
-
 ### 📄 `Layer3_ConformalRegularity/SubcriticalW14/NonlinearH2CrossGradientClosure.lean` (3)
 * `conformal_factor_derivative_bound`
 * `pointwise_cross_gradient_young_absorption`
@@ -410,13 +410,6 @@
 * `pointwise_quartic_logarithmic_coercivity`
 * `cubic_nonlinearity_absorbed_by_quartic_dissipation`
 * `w14_korn_subcritical_energy_bound`
-
-### 📄 `Layer4_RicciEinsteinPlanck/BiotSavartPlanckCutoff.lean` (5)
-* `biotSavartShellIntegrand_eq_four_pi`
-* `biotSavartRadialCutoffIntegral_eq`
-* `biotSavartCutoff_le_planck_bound`
-* `biotSavartCutoff_satisfies_regularity_threshold`
-* `witness_biot_savart_planck_cutoff`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/EinsteinAndWeyl/Basic.lean` (12)
 * `no_caps_when_nonzero_flux`
@@ -567,6 +560,13 @@
 * `hasDerivAt_waldOneLoopLagrangian`
 * `derive_conformal_viscosity_from_wald_entropy`
 * `witness_wald_entropy_viscosity`
+
+### 📄 `Layer4_RicciEinsteinPlanck/LQCAndSpinNetworks/BiotSavartPlanckCutoff.lean` (5)
+* `biotSavartShellIntegrand_eq_four_pi`
+* `biotSavartRadialCutoffIntegral_eq`
+* `biotSavartCutoff_le_planck_bound`
+* `biotSavartCutoff_satisfies_regularity_threshold`
+* `witness_biot_savart_planck_cutoff`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/LQCAndSpinNetworks/BogoliubovParticleCreation.lean` (8)
 * `sinh_pos_of_pos`
