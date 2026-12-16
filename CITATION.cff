@@ -1,9 +1,9 @@
-﻿cff-version: 1.1.0
+﻿cff-version: 2.0.0
 message: "If you use this Lean 4 library, numerical simulation suite, or article in your research, please cite it as below."
 title: "NavierStokesMathlib: Formal Verification in Lean 4 of Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Bounce, and Bayesian LIGO Constraints"
-version: 1.1.0
+version: 2.0.0
 doi: "10.5281/zenodo.25236700"
-date-released: 2026-12-15
+date-released: 2026-12-16
 url: "https://github.com/vladimirberestnev0-droid/NavierStokesMathlib"
 repository-code: "https://github.com/vladimirberestnev0-droid/NavierStokesMathlib"
 license: MIT
@@ -21,7 +21,7 @@ keywords:
   - "LIGO"
   - "Gravitational Wave Echoes"
 abstract: >-
-  Machine-verified formalization in Lean 4 / Mathlib (0 modules, 444 theorems and lemmas, zero sorryAx)
+  Machine-verified formalization in Lean 4 / Mathlib (100 modules, 444 theorems and lemmas, 74 anti-vacuity witnesses, zero sorryAx)
   of local conformal-Planckian regularization for the 3D incompressible Navier-Stokes equations on the periodic torus,
   proving unconditional subcriticality in W^{1,4} for any arbitrarily small Planck coupling kappa > 0,
   constructive Cantor-Galerkin global limits, vanishing Planck core measure as kappa -> 0+,
