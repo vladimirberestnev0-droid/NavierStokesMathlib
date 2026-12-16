@@ -60,6 +60,14 @@
 ### 📄 `Layer1_Foundations/Poincare3DFubini.lean` (1)
 * `poincare_3d_cube_from_fubini`
 
+### 📄 `Layer1_Foundations/SobolevL6FromAgmon3D.lean` (6)
+* `agmon_1d_pure_h1_bound`
+* `axis_l6_slice_bound`
+* `explicitSobolevL6Const_pow_six`
+* `sobolev_l6_pow6_explicit_bound`
+* `sobolev_l6_explicit_gagliardo_nirenberg`
+* `witness_sobolev_l6_from_agmon_3d`
+
 ### 📄 `Layer1_Foundations/div_curl_eq_zero.lean` (4)
 * `schwarz_partial_comm`
 * `partialDeriv_sub`
@@ -148,6 +156,13 @@
 * `explicitLeray_fixes_solenoidal`
 * `spectralLeray_projects_to_solenoidal`
 * `spectralLeray_fixes_solenoidal`
+
+### 📄 `Layer2_SpectralGalerkin/SpectralCurlPlancherel.lean` (5)
+* `spectral_curl_is_divergence_free`
+* `spectral_lagrange_identity`
+* `divergence_free_curl_norm_sq`
+* `parseval_enstrophy_and_palinstrophy_from_velocity`
+* `witness_spectral_curl_plancherel`
 
 ### 📄 `Layer2_SpectralGalerkin/SpectralGalerkinODEIdentity.lean` (4)
 * `pressure_orthogonal_to_divergence_free`
@@ -385,6 +400,11 @@
 * `discrete_leray_projects_and_idempotent`
 * `witness_discrete_planck_laplacian`
 
+### 📄 `Layer4_RicciEinsteinPlanck/EhlersRaychaudhuriShearVorticity.lean` (3)
+* `shear_4tensor_norm_sq_explicit`
+* `ricci_scalar_pos_of_vorticity_dominates_shear`
+* `witness_ehlers_raychaudhuri_vorticity_shear`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/EinsteinConformalBounce.lean` (8)
 * `planckLengthSq_pos`
 * `planckLength_pos`
@@ -546,7 +566,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 84
-* **Верифицированных теорем и лемм:** 370
-* **Всего строк:** 16262
-* **Чистых строк кода:** 14305
+* **Рабочих модулей (.lean):** 87
+* **Верифицированных теорем и лемм:** 384
+* **Всего строк:** 16785
+* **Чистых строк кода:** 14744

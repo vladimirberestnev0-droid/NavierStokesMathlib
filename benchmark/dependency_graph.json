@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 370,
-  "total_dependency_edges": 412,
-  "witness_count": 54,
+  "total_theorems_and_lemmas": 384,
+  "total_dependency_edges": 424,
+  "witness_count": 57,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -374,6 +374,54 @@
       "is_witness": false,
       "in_degree": 0,
       "proof_lines": 35
+    },
+    {
+      "id": "NavierStokesSobolevL6.agmon_1d_pure_h1_bound",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 53
+    },
+    {
+      "id": "NavierStokesSobolevL6.axis_l6_slice_bound",
+      "layer": "Layer1_Foundations",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 19
+    },
+    {
+      "id": "NavierStokesSobolevL6.explicitSobolevL6Const_pow_six",
+      "layer": "Layer1_Foundations",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 15
+    },
+    {
+      "id": "NavierStokesSobolevL6.sobolev_l6_pow6_explicit_bound",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 30
+    },
+    {
+      "id": "NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 17
+    },
+    {
+      "id": "NavierStokesSobolevL6.witness_sobolev_l6_from_agmon_3d",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 37
     },
     {
       "id": "NavierStokesExplicitGalerkin.galerkinConformalFactor_lipschitz_on_ball",
@@ -830,6 +878,46 @@
       "is_witness": false,
       "in_degree": 1,
       "proof_lines": 5
+    },
+    {
+      "id": "NavierStokesSpectralCurl.spectral_curl_is_divergence_free",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 7
+    },
+    {
+      "id": "NavierStokesSpectralCurl.spectral_lagrange_identity",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 7
+    },
+    {
+      "id": "NavierStokesSpectralCurl.divergence_free_curl_norm_sq",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 30
+    },
+    {
+      "id": "NavierStokesSpectralCurl.parseval_enstrophy_and_palinstrophy_from_velocity",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 15
+    },
+    {
+      "id": "NavierStokesSpectralCurl.witness_spectral_curl_plancherel",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 20
     },
     {
       "id": "NavierStokesSpectralODEIdentity.pressure_orthogonal_to_divergence_free",
@@ -2112,6 +2200,30 @@
       "proof_lines": 22
     },
     {
+      "id": "NavierStokesEhlersRaychaudhuri.shear_4tensor_norm_sq_explicit",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 40
+    },
+    {
+      "id": "NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 29
+    },
+    {
+      "id": "NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 23
+    },
+    {
       "id": "NavierStokesEinsteinBounce.planckLengthSq_pos",
       "layer": "Layer4_RicciEinsteinPlanck",
       "kind": "lemma",
@@ -3322,6 +3434,26 @@
       "target": "NavierStokesPoincare3DBridge.poincare_3d_cube_from_dirichlet_face"
     },
     {
+      "source": "NavierStokesSobolevL6.agmon_1d_pure_h1_bound",
+      "target": "NavierStokesSobolevL6.axis_l6_slice_bound"
+    },
+    {
+      "source": "NavierStokesSobolevL6.axis_l6_slice_bound",
+      "target": "NavierStokesSobolevL6.sobolev_l6_pow6_explicit_bound"
+    },
+    {
+      "source": "NavierStokesSobolevL6.explicitSobolevL6Const_pow_six",
+      "target": "NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg"
+    },
+    {
+      "source": "NavierStokesSobolevL6.sobolev_l6_pow6_explicit_bound",
+      "target": "NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg"
+    },
+    {
+      "source": "NavierStokesSobolevL6.sobolev_l6_explicit_gagliardo_nirenberg",
+      "target": "NavierStokesSobolevL6.witness_sobolev_l6_from_agmon_3d"
+    },
+    {
       "source": "NavierStokesExplicitGalerkin.galerkinConformalFactor_lipschitz_on_ball",
       "target": "NavierStokesExplicitGalerkin.witness_explicit_galerkin_picard"
     },
@@ -3520,6 +3652,18 @@
     {
       "source": "NavierStokesSpectralPoissonWitness.spectralCubePoissonSolver",
       "target": "NavierStokesLerayConstructive.spectralLeray_fixes_solenoidal"
+    },
+    {
+      "source": "NavierStokesSpectralCurl.spectral_lagrange_identity",
+      "target": "NavierStokesSpectralCurl.divergence_free_curl_norm_sq"
+    },
+    {
+      "source": "NavierStokesSpectralCurl.divergence_free_curl_norm_sq",
+      "target": "NavierStokesSpectralCurl.parseval_enstrophy_and_palinstrophy_from_velocity"
+    },
+    {
+      "source": "NavierStokesSpectralCurl.parseval_enstrophy_and_palinstrophy_from_velocity",
+      "target": "NavierStokesSpectralCurl.witness_spectral_curl_plancherel"
     },
     {
       "source": "NavierStokesSpectralODEIdentity.derive_galerkin_energy_deriv_from_modes",
@@ -4176,6 +4320,22 @@
     {
       "source": "NavierStokesDiscreteQuantum.discrete_planck_laplacian_uv_cutoff",
       "target": "NavierStokesDiscreteQuantum.witness_discrete_planck_laplacian"
+    },
+    {
+      "source": "NavierStokesEhlersRaychaudhuri.shear_4tensor_norm_sq_explicit",
+      "target": "NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear"
+    },
+    {
+      "source": "NavierStokesHeatKernel.vorticity_4tensor_contraction_eq_half_norm_sq",
+      "target": "NavierStokesEhlersRaychaudhuri.ricci_scalar_pos_of_vorticity_dominates_shear"
+    },
+    {
+      "source": "NavierStokesEhlersRaychaudhuri.shear_4tensor_norm_sq_explicit",
+      "target": "NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear"
+    },
+    {
+      "source": "NavierStokesHeatKernel.vorticity_4tensor_contraction_eq_half_norm_sq",
+      "target": "NavierStokesEhlersRaychaudhuri.witness_ehlers_raychaudhuri_vorticity_shear"
     },
     {
       "source": "NavierStokesEinsteinBounce.planckLengthSq_pos",
