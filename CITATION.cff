@@ -27,3 +27,15 @@ abstract: >-
   constructive Cantor-Galerkin global limits, vanishing Planck core measure as kappa -> 0+,
   structural isomorphism with 4D Weyl conformal geometry and LQC holonomy bounce,
   3D pseudospectral DNS verification, and Rice-likelihood Bayesian model selection on LIGO GWTC-1/2/3 data.
+preferred-citation:
+  type: article
+  title: "Formal Verification in Lean 4 of Local Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Holonomy Bounce, and Observational LIGO Constraints"
+  authors:
+    - family-names: "Berestnev"
+      given-names: "Vladimir"
+  doi: "10.5281/zenodo.25302991"
+  url: "https://doi.org"
+  year: 2026
+  month: 12
+  publisher:
+    name: "Zenodo"
