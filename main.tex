@@ -24,7 +24,7 @@
 \author{Vladimir Berestnev\\
 \small Independent Researcher\\
 \small Repository: \href{https://github.com/vladimirberestnev0-droid/NavierStokesMathlib}{https://github.com/vladimirberestnev0-droid/NavierStokesMathlib} $\cdot$
-DOI: \href{https://doi.org/10.5281/zenodo.25236700}{10.5281/zenodo.25236700}}
+DOI: \href{https://doi.org/10.5281/zenodo.25236699}{10.5281/zenodo.25236699}}
 
 \date{December 2026}
 
@@ -326,7 +326,7 @@ Initializing time-evolution runs from an empirical $16^3$ velocity cutout of the
 To delineate the scope of the present results, four methodological boundaries should be noted: (i)~this work does not resolve the classical Clay Millennium Problem at $\nu = \mathrm{const}$ ($\kappa = 0$), as the $W^{1,4}$ residual density diverges as $\kappa^{-3} \to +\infty$ when $\kappa \to 0^+$; (ii)~in the Lean~4 corpus, trajectory existence is proved constructively for finite-dimensional Galerkin ODEs and their Tychonoff--Cantor diagonal limit, whereas passing unconditionally to classical $C^\infty$ continuum PDE solutions without the input structure \texttt{ClosedPDEConformalSystem} requires formalizing the Aubin--Lions compactness lemma and De~Giorgi--Nash--Moser regularity; (iii)~in molecular fluids, continuum hydrodynamics breaks down at the mean free path ($\sim 10^{-9}\text{ m}$) long before the Planck scale $\ell_P \sim 10^{-35}\text{ m}$ associated with the geometric vacuum, and the parabolic 3D system represents a non-relativistic projection of causal relativistic dissipative hydrodynamics; and (iv)~current LIGO O1--O3b data show no excess echo signal and remain statistically indistinguishable from General Relativity ($\ln \mathcal{B} = -0.51$), leaving decisive experimental falsification of the $\alpha_{\mathrm{eff}} \to 1$ regime to third-generation observatories such as the Einstein Telescope and Cosmic Explorer.
 
 \section{Conclusion and Code Availability}
-All four layers are unified in \texttt{grand\_unified\_all\_layers\_theorem}, \texttt{grand\_unified\_closed\_pde\_master\_theorem}, \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem}, \texttt{grand\_unified\_first\_principles\_master\_theorem}, \texttt{grand\_unified\_referee\_closure\_master\_theorem}, and \texttt{grand\_unified\_v2\_breakthrough\_master\_theorem} (\texttt{GrandUnifiedEverything.lean}). Together with the 10 applied software modules (\texttt{APPLIED\_TOOLS.md}) and the 444-theorem Lean 4 ML benchmark dataset on Hugging Face (\href{https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}{RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}), the full source code is archived at \href{https://doi.org/10.5281/zenodo.25236700}{DOI: 10.5281/zenodo.25236700}\cite{Berestnev2026Zenodo}.
+All four layers are unified in \texttt{grand\_unified\_all\_layers\_theorem}, \texttt{grand\_unified\_closed\_pde\_master\_theorem}, \texttt{grand\_unified\_subcritical\_galerkin\_master\_theorem}, \texttt{grand\_unified\_first\_principles\_master\_theorem}, \texttt{grand\_unified\_referee\_closure\_master\_theorem}, and \texttt{grand\_unified\_v2\_breakthrough\_master\_theorem} (\texttt{GrandUnifiedEverything.lean}). Together with the 10 applied software modules (\texttt{APPLIED\_TOOLS.md}) and the 444-theorem Lean 4 ML benchmark dataset on Hugging Face (\href{https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}{RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark}), the full source code is archived at \href{https://doi.org/10.5281/zenodo.25236699}{DOI: 10.5281/zenodo.25236699}\cite{Berestnev2026Zenodo}.
 
 \begin{thebibliography}{99}
 \bibitem{AlpoegeBuckmaster2026}
@@ -344,6 +344,6 @@ P.~K.~Kovtun, D.~T.~Son, and A.~O.~Starinets, \emph{Viscosity in strongly intera
 \bibitem{Wald1993}
 R.~M.~Wald, \emph{Black hole entropy is the Noether charge}, Phys. Rev. D \textbf{48}, R3427 (1993).
 \bibitem{Berestnev2026Zenodo}
-V.~Berestnev, \emph{NavierStokesMathlib: Formal Verification in Lean 4 of Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Bounce, and Bayesian LIGO Constraints}, Zenodo Archive, \href{https://doi.org/10.5281/zenodo.25236700}{DOI: 10.5281/zenodo.25236700} (2026).
+V.~Berestnev, \emph{NavierStokesMathlib: Formal Verification in Lean 4 of Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Bounce, and Bayesian LIGO Constraints}, Zenodo Archive, \href{https://doi.org/10.5281/zenodo.25236699}{DOI: 10.5281/zenodo.25236699} (2026).
 \end{thebibliography}
 \end{document}

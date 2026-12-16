@@ -1,6 +1,6 @@
 # NavierStokesMathlib
 
-[![Lean 4 CI](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25236700.svg)](https://doi.org/10.5281/zenodo.25236700) [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset%20(444%20Theorems)-yellow?logo=huggingface)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
+[![Lean 4 CI](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml) [![DOI](https://doi.org/badge/DOI/10.5281/zenodo.25236699.svg)](https://doi.org/10.5281/zenodo.25236699) [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset%20(444%20Theorems)-yellow?logo=huggingface)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
 
 **Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации 3D-уравнений Навье — Стокса, 4D геометрии Вейля, голономного отскока LQC и наблюдательных ограничений LIGO.**
 
@@ -87,7 +87,7 @@ python cfl_codegen/verified_cfl_codegen.py
   year         = 2026,
   publisher    = {Zenodo},
   version      = {v2.0.0},
-  doi          = {10.5281/zenodo.25236700},
-  url          = {https://doi.org/10.5281/zenodo.25236700}
+  doi          = {10.5281/zenodo.25236699},
+  url          = {https://doi.org/10.5281/zenodo.25236699}
 }
 ```
