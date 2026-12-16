@@ -52,7 +52,7 @@ py simulations/parameter_free_predictions.py
 7. **`lqc_cosmo_forecast/` (`LQCBounceForecastTool`)** — беспараметрический симулятор квантового отскока LQC, энтропии Паркера и спектра первичных гравитационных волн для миссий LISA и NANOGrav.
 8. **`uv_closure_benchmark/` (`UVClosureAuditor`)** — автоматический формальный «техосмотр» нейросетевых моделей турбулентности (ML-LES) на соответствие классу `AdmissibleUVCompletion`.
 9. **`wasserstein_flow_reg/` (`WassersteinFlowRegularizer`)** — неинвазивный $W^{1,4}$-регуляризатор якобиана для генеративных моделей Flow Matching и Continuous Normalizing Flows.
-10. **`benchmark/`** — ML-датасет из 444 теорем Lean 4, 74 антивакуумных свидетеля и 500 рёбер зависимостей на [Hugging Face Datasets](https://huggingface.co).
+10. **`benchmark/`** — ML-датасет из 444 теорем Lean 4, 74 антивакуумных свидетеля и 500 рёбер зависимостей на [Hugging Face Datasets](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark).
 
 ---
 
