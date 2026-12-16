@@ -10,6 +10,13 @@
 * `grand_unified_observational_and_topological_extensions`
 * `witness_grand_unified_extensions`
 
+### 📄 `Layer1_Foundations/Agmon1DFromFTC.lean` (5)
+* `sq_eq_two_integral_from_zero`
+* `abs_subinterval_integral_le_full`
+* `young_integral_bound`
+* `agmon_1d_from_fundamental_theorem_of_calculus`
+* `witness_agmon_1d_from_ftc`
+
 ### 📄 `Layer1_Foundations/Cube3PoincareClosed.lean` (11)
 * `cauchy_schwarz_subinterval`
 * `poincare_1d_interior_zero`
@@ -204,6 +211,13 @@
 ### 📄 `Layer2_SpectralGalerkin/SpectralPoissonSolver/Solver.lean` (2)
 * `fourierDivCoeff_zero_of_solenoidal`
 * `spectralPoissonSolver_zero_of_solenoidal`
+
+### 📄 `Layer2_SpectralGalerkin/TriadicSkewSymmetry.lean` (5)
+* `modeInner_symm`
+* `triad_wave_dot_antisymm`
+* `triadic_advection_pairwise_cancellation`
+* `global_advection_skew_symmetry_vanishing`
+* `witness_triadic_skew_symmetry`
 
 ### 📄 `Layer3_ConformalRegularity/BKMRegularityBridge.lean` (2)
 * `gronwall_integral_bound`
@@ -566,7 +580,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 87
-* **Верифицированных теорем и лемм:** 384
-* **Всего строк:** 16785
-* **Чистых строк кода:** 14744
+* **Рабочих модулей (.lean):** 89
+* **Верифицированных теорем и лемм:** 394
+* **Всего строк:** 17150
+* **Чистых строк кода:** 15069

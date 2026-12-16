@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 384,
-  "total_dependency_edges": 424,
-  "witness_count": 57,
+  "total_theorems_and_lemmas": 394,
+  "total_dependency_edges": 432,
+  "witness_count": 59,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -54,6 +54,46 @@
       "is_witness": true,
       "in_degree": 5,
       "proof_lines": 25
+    },
+    {
+      "id": "NavierStokesAgmon1D.sq_eq_two_integral_from_zero",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 15
+    },
+    {
+      "id": "NavierStokesAgmon1D.abs_subinterval_integral_le_full",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 34
+    },
+    {
+      "id": "NavierStokesAgmon1D.young_integral_bound",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 43
+    },
+    {
+      "id": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 3,
+      "proof_lines": 60
+    },
+    {
+      "id": "NavierStokesAgmon1D.witness_agmon_1d_from_ftc",
+      "layer": "Layer1_Foundations",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 29
     },
     {
       "id": "NavierStokesCube3PoincareClosed.cauchy_schwarz_subinterval",
@@ -1150,6 +1190,46 @@
       "is_witness": false,
       "in_degree": 1,
       "proof_lines": 6
+    },
+    {
+      "id": "NavierStokesTriadicSkew.modeInner_symm",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "lemma",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 8
+    },
+    {
+      "id": "NavierStokesTriadicSkew.triad_wave_dot_antisymm",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 12
+    },
+    {
+      "id": "NavierStokesTriadicSkew.triadic_advection_pairwise_cancellation",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 3
+    },
+    {
+      "id": "NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 29
+    },
+    {
+      "id": "NavierStokesTriadicSkew.witness_triadic_skew_symmetry",
+      "layer": "Layer2_SpectralGalerkin",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 13
     },
     {
       "id": "NavierStokesBiotSavartBridge.derive_biot_savart_log_bound",
@@ -3290,6 +3370,22 @@
       "target": "NavierStokesGrandEverything.witness_grand_unified_extensions"
     },
     {
+      "source": "NavierStokesAgmon1D.abs_subinterval_integral_le_full",
+      "target": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus"
+    },
+    {
+      "source": "NavierStokesAgmon1D.sq_eq_two_integral_from_zero",
+      "target": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus"
+    },
+    {
+      "source": "NavierStokesAgmon1D.young_integral_bound",
+      "target": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus"
+    },
+    {
+      "source": "NavierStokesAgmon1D.agmon_1d_from_fundamental_theorem_of_calculus",
+      "target": "NavierStokesAgmon1D.witness_agmon_1d_from_ftc"
+    },
+    {
       "source": "NavierStokesCube3PoincareClosed.cauchy_schwarz_subinterval",
       "target": "NavierStokesCube3PoincareClosed.poincare_1d_interior_zero"
     },
@@ -3856,6 +3952,22 @@
     {
       "source": "NavierStokesSpectralPoissonWitness.fourierDivCoeff_zero_of_solenoidal",
       "target": "NavierStokesSpectralPoissonWitness.spectralPoissonSolver_zero_of_solenoidal"
+    },
+    {
+      "source": "NavierStokesTriadicSkew.modeInner_symm",
+      "target": "NavierStokesTriadicSkew.triadic_advection_pairwise_cancellation"
+    },
+    {
+      "source": "NavierStokesTriadicSkew.triad_wave_dot_antisymm",
+      "target": "NavierStokesTriadicSkew.triadic_advection_pairwise_cancellation"
+    },
+    {
+      "source": "NavierStokesTriadicSkew.triadic_advection_pairwise_cancellation",
+      "target": "NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing"
+    },
+    {
+      "source": "NavierStokesTriadicSkew.global_advection_skew_symmetry_vanishing",
+      "target": "NavierStokesTriadicSkew.witness_triadic_skew_symmetry"
     },
     {
       "source": "NavierStokesH2Budget.pointwise_h2_dissipation_bound",
