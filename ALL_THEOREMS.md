@@ -353,6 +353,11 @@
 * `astrophysical_black_hole_alpha_saturation`
 * `witness_lqc_horizon_microstate_alpha`
 
+### 📄 `Layer3_ConformalRegularity/LqcInflationScaleWindow.lean` (3)
+* `present_break_frequency_strictly_decreasing`
+* `detector_band_efolds_window_iff`
+* `witness_lisa_efolds_window`
+
 ### 📄 `Layer3_ConformalRegularity/MainLinkage.lean` (1)
 * `construct_and_verify_geometric_zeta_bridge`
 
@@ -638,6 +643,6 @@
 ---
 ## 📊 Сводная статистика библиотеки
 * **Рабочих модулей (.lean):** 99
-* **Верифицированных теорем и лемм:** 433
-* **Всего строк:** 18566
-* **Чистых строк кода:** 16274
+* **Верифицированных теорем и лемм:** 436
+* **Всего строк:** 18646
+* **Чистых строк кода:** 16340

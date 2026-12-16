@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 433,
+  "total_theorems_and_lemmas": 436,
   "total_dependency_edges": 482,
-  "witness_count": 70,
+  "witness_count": 71,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -1950,6 +1950,30 @@
       "is_witness": true,
       "in_degree": 2,
       "proof_lines": 5
+    },
+    {
+      "id": "NavierStokesLqcInflationWindow.present_break_frequency_strictly_decreasing",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 11
+    },
+    {
+      "id": "NavierStokesLqcInflationWindow.detector_band_efolds_window_iff",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 26
+    },
+    {
+      "id": "NavierStokesLqcInflationWindow.witness_lisa_efolds_window",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 0,
+      "proof_lines": 2
     },
     {
       "id": "NavierStokesMainLinkage.construct_and_verify_geometric_zeta_bridge",
