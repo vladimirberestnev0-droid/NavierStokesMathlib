@@ -254,41 +254,41 @@ def main():
     print("=" * 96)
     print(f"{'Модель УФ-замыкания':<38} | {'A priori r':<10} | {'max |ω|_∞':<9} | {'Искаж. E(k)':<11} | {'Kurtosis ω_x':<12}")
     print("-" * 96)
-    print(f"{'Эталон DNS (κ = 0)':<38} | {'1.0000':<10} | {res_dns['wmax_peak']:<9.2f} | {'0.00%':<11} | {res_dns['kurtosis']:<12.2f}")
-    print(f"{'Слабый логарифм (β = 0)':<38} | {apriori['r_b0']:<10.4f} | {res_b0['wmax_peak']:<9.2f} | {err_b0:<10.2f}% | {res_b0['kurtosis']:<12.2f}")
+    print(f"{'Reference DNS (κ = 0)':<38} | {'1.0000':<10} | {res_dns['wmax_peak']:<9.2f} | {'0.00%':<11} | {res_dns['kurtosis']:<12.2f}")
+    print(f"{'Weak Logарифм (β = 0)':<38} | {apriori['r_b0']:<10.4f} | {res_b0['wmax_peak']:<9.2f} | {err_b0:<10.2f}% | {res_b0['kurtosis']:<12.2f}")
     print(f"{'Конформно-планковская (β = 2, δ = 1)':<38} | {apriori['r_b2']:<10.4f} | {res_b2['wmax_peak']:<9.2f} | {err_b2:<10.2f}% | {res_b2['kurtosis']:<12.2f}")
-    print(f"{'Смагоринский / гипервязкость (β = 4)':<38} | {apriori['r_sm']:<10.4f} | {res_sm['wmax_peak']:<9.2f} | {err_sm:<10.2f}% | {res_sm['kurtosis']:<12.2f}")
+    print(f"{'Smagorinsky / гипервязкость (β = 4)':<38} | {apriori['r_sm']:<10.4f} | {res_sm['wmax_peak']:<9.2f} | {err_sm:<10.2f}% | {res_sm['kurtosis']:<12.2f}")
     print("=" * 96)
-    print(f"Время расчёта: {time.time() - t0:.1f} с")
+    print(f"Time расчёта: {time.time() - t0:.1f} с")
 
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6))
     bins = np.linspace(0.0, 28.0, 56)
 
     for r, lbl, col, ls in [
-        (res_dns, rf"Эталон DNS ($\kappa=0$, $\mathrm{{Kurt}}={res_dns['kurtosis']:.1f}$)", "black", "-"),
-        (res_b2, rf"Наша модель ($\beta=2, \delta=1$, $\mathrm{{Kurt}}={res_b2['kurtosis']:.1f}$)", "crimson", "-"),
-        (res_sm, rf"Смагоринский ($\beta=4$, $\mathrm{{Kurt}}={res_sm['kurtosis']:.1f}$)", "royalblue", "--"),
-        (res_b0, rf"Слабый лог ($\beta=0$, $\mathrm{{Kurt}}={res_b0['kurtosis']:.1f}$)", "darkorange", ":"),
+        (res_dns, rf"Reference DNS ($\kappa=0$, $\mathrm{{Kurt}}={res_dns['kurtosis']:.1f}$)", "black", "-"),
+        (res_b2, rf"Our Model ($\beta=2, \delta=1$, $\mathrm{{Kurt}}={res_b2['kurtosis']:.1f}$)", "crimson", "-"),
+        (res_sm, rf"Smagorinsky ($\beta=4$, $\mathrm{{Kurt}}={res_sm['kurtosis']:.1f}$)", "royalblue", "--"),
+        (res_b0, rf"Weak Log ($\beta=0$, $\mathrm{{Kurt}}={res_b0['kurtosis']:.1f}$)", "darkorange", ":"),
     ]:
         hist, edges = np.histogram(r["om_mag"].ravel(), bins=bins, density=True)
         centers = 0.5 * (edges[:-1] + edges[1:])
         axes[0].semilogy(centers, hist + 1e-6, color=col, ls=ls, lw=2.1, label=lbl)
 
-    axes[0].set_title(r"1. Сохранение тяжёлых хвостов перемежаемости $P(|\omega|)$")
-    axes[0].set_xlabel(r"Амплитуда завихрённости $|\omega|$")
-    axes[0].set_ylabel("Плотность вероятности (PDF)")
+    axes[0].set_title(r"1. Preservation of Heavy-Tailed Intermittency $P(|\omega|)$")
+    axes[0].set_xlabel(r"Vorticity Magnitude $|\omega|$")
+    axes[0].set_ylabel("Probability Density (PDF)")
     axes[0].grid(True, which="both", alpha=0.25)
     axes[0].legend(fontsize=8.0)
 
-    names = ["Слабый лог\n(β = 0)", "Наша модель\n(β = 2, δ = 1)", "Смагоринский\n(β = 4)"]
+    names = ["Weak Log\n(β = 0)", "Our Model\n(β = 2, δ = 1)", "Smagorinsky\n(β = 4)"]
     errs = [err_b0, err_b2, err_sm]
     colors = ["darkorange", "crimson", "royalblue"]
     bars = axes[1].bar(names, errs, color=colors, width=0.5, edgecolor="black")
     for b, e in zip(bars, errs):
         axes[1].text(b.get_x() + b.get_width() / 2, e + 0.5, f"{e:.1f}%", ha="center", fontweight="bold")
     axes[1].set_ylim(0, max(errs) * 1.22)
-    axes[1].set_title(r"2. Искажение спектра энергии $E(k)$ в инерционном интервале")
-    axes[1].set_ylabel(r"Средняя относительная ошибка $\Delta E_{\mathrm{rel}}$ [%]")
+    axes[1].set_title(r"2. Energy Spectrum Distortion $E(k)$ in the Inertial Range")
+    axes[1].set_ylabel(r"Mean Relative Error $\Delta E_{\mathrm{rel}}$ [%]")
     axes[1].grid(True, axis="y", alpha=0.25)
 
     plt.tight_layout()

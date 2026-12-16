@@ -172,10 +172,10 @@ def run_3d_collapse_dns(N=64, nu=3e-4, t_max=0.85):
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), dpi=150)
     colors = {0.0: "crimson", 0.0005: "darkorange", 0.002: "teal", 0.006: "navy"}
     labels = {
-        0.0: "Классика ($\\kappa = 0$)",
-        0.0005: "Планк ($\\kappa = 0.0005$)",
-        0.002: "Планк ($\\kappa = 0.002$)",
-        0.006: "Планк ($\\kappa = 0.006$)",
+        0.0: "Classical ($\\kappa = 0$)",
+        0.0005: "Planck ($\\kappa = 0.0005$)",
+        0.002: "Planck ($\\kappa = 0.002$)",
+        0.006: "Planck ($\\kappa = 0.006$)",
     }
 
     for kap in kappas:
@@ -184,15 +184,15 @@ def run_3d_collapse_dns(N=64, nu=3e-4, t_max=0.85):
         axes[0].plot(r["t"], r["enst"], color=colors[kap], ls=ls, lw=2.0, label=labels[kap])
         axes[1].plot(r["t"], r["wmax"], color=colors[kap], ls=ls, lw=2.0, label=labels[kap])
 
-    axes[0].set_title("(a) Подавление роста энстрофии $E(t)$")
-    axes[0].set_xlabel("Время $t$")
-    axes[0].set_ylabel("Энстрофия $E(t)$")
+    axes[0].set_title("(a) Enstrophy Growth Suppression $E(t)$")
+    axes[0].set_xlabel("Time $t$")
+    axes[0].set_ylabel("Enstrophy $E(t)$")
     axes[0].legend(fontsize=8)
     axes[0].grid(True, alpha=0.25)
 
-    axes[1].set_title("(b) Насыщение пика завихрённости $\\|\\omega\\|_{L^\\infty}$")
-    axes[1].set_xlabel("Время $t$")
-    axes[1].set_ylabel("Максимум завихрённости $\\|\\omega(t)\\|_{L^\\infty}$")
+    axes[1].set_title("(b) Peak Vorticity Saturation $\\|\\omega\\|_{L^\\infty}$")
+    axes[1].set_xlabel("Time $t$")
+    axes[1].set_ylabel("Peak Vorticity $\\|\\omega(t)\\|_{L^\\infty}$")
     axes[1].legend(fontsize=8)
     axes[1].grid(True, alpha=0.25)
 
@@ -205,10 +205,10 @@ def run_3d_collapse_dns(N=64, nu=3e-4, t_max=0.85):
     axes[2].plot(kap_pos, mu_peaks, "o-", color="darkgreen", lw=2.2, markersize=7,
                  label="3D DNS: $\\max_t \\mu(\\Omega_{\\mathrm{core}}) / (2\\pi)^3$")
     axes[2].plot(kap_grid, chebyshev_bound, "--", color="dimgray", lw=1.6,
-                 label="Граница Чебышёва: $2 E_{\\max} \\kappa / (2\\pi)^3$")
-    axes[2].set_title("(c) Стягивание ядра коллапса при $\\kappa \\to 0^+$")
-    axes[2].set_xlabel("Планковский параметр $\\kappa = \\alpha t_P^2$")
-    axes[2].set_ylabel("Доля объёма ядра $\\mu(\\Omega_{\\mathrm{core}}) / (2\\pi)^3$")
+                 label="Chebyshev Bound: $2 E_{\\max} \\kappa / (2\\pi)^3$")
+    axes[2].set_title("(c) Collapse Core Shrinkage as $\\kappa \\to 0^+$")
+    axes[2].set_xlabel("Planck Parameter $\\kappa = \\alpha t_P^2$")
+    axes[2].set_ylabel("Core Volume Fraction $\\mu(\\Omega_{\\mathrm{core}}) / (2\\pi)^3$")
     axes[2].legend(fontsize=8)
     axes[2].grid(True, alpha=0.25)
 

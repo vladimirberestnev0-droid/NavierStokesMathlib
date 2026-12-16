@@ -106,7 +106,7 @@ def expected_band_reflectivity(
     n_freq: int = 64,
 ) -> np.ndarray:
     """
-    Среднеквадратичная отражательная способность в полосе [f_min, f_max] Гц
+    Среднеквадратичная отражательная способность в полосе [f_min, f_max] Hz
     с весовой функцией чувствительности отбеленного канала aLIGO.
     """
     M_kg = M_f_solar * M_SUN
@@ -122,7 +122,7 @@ def expected_band_reflectivity(
 
     R_f = R0_exp * np.exp(-alpha_exp * g_base * omega_sq)
 
-    # Кривая чувствительности отбеленного канала aLIGO (подавление сейсмики < 40 Гц)
+    # Кривая чувствительности отбеленного канала aLIGO (подавление сейсмики < 40 Hz)
     f0 = 75.0
     psd_shape = (f0 / freqs) ** 4 + 2.0 * (freqs / f0) ** 2 + 1.0
     weights = 1.0 / psd_shape
@@ -254,31 +254,31 @@ def run_bayesian_analysis():
     fmt = {
         levels[0]: "68% CL",
         levels[1]: "90% CL",
-        levels[2]: "95% CL (исключено)",
+        levels[2]: "95% CL (excluded)",
     }
     ax.clabel(cs, inline=True, fontsize=9, fmt=fmt)
 
     # Выделение ключевых физических моделей на карте
     ax.axvline(1.0, color="#2ca02c", linestyle=":", linewidth=2.0,
-               label=r"Каноническая 1-петлевая модель ($\alpha = 1$)")
+               label=r"Canonical 1-Loop Model ($\alpha = 1$)")
     ax.scatter([0.0], [1.0], color="#8b0000", s=95, marker="X", zorder=6,
-               label=r"Жёсткий зеркальный горизонт ($\alpha=0, R_0=1$)")
+               label=r"Rigid Mirror Horizon ($\alpha=0, R_0=1$)")
     ax.scatter([1.0], [1.0], color="#2ca02c", s=110, marker="*", zorder=6,
-               label=r"Вальд–КСС ($\alpha=1, R_0=1$): разрешено")
+               label=r"Wald–KSS ($\alpha=1, R_0=1$): allowed")
 
     textstr = (
-        f"GWTC-1/2/3 ({len(events)} слияний Керра, Rice likelihood)\n"
-        f"$\\ln \\mathcal{{B}}^{{\\mathrm{{visc}}}}_{{\\mathrm{{mirror}}}} = +{ln_B_visc_vs_mirror:.1f}$ (решающее свидетельство)\n"
-        f"$\\ln \\mathcal{{B}}^{{\\mathrm{{visc}}}}_{{\\mathrm{{GR}}}} = {ln_B_visc_vs_GR:+.2f}$ (согласуется с ОТО)\n"
-        f"Предел при $R_0=1$: $\\alpha \\geq {alpha_min_95:.2f}$ (95% CL)"
+        f"GWTC-1/2/3 ({len(events)} Kerr mergers, Rice likelihood)\n"
+        f"$\\ln \\mathcal{{B}}^{{\\mathrm{{visc}}}}_{{\\mathrm{{mirror}}}} = +{ln_B_visc_vs_mirror:.1f}$ (decisive evidence)\n"
+        f"$\\ln \\mathcal{{B}}^{{\\mathrm{{visc}}}}_{{\\mathrm{{GR}}}} = {ln_B_visc_vs_GR:+.2f}$ (consistent with GR)\n"
+        f"Bound at $R_0=1$: $\\alpha \\geq {alpha_min_95:.2f}$ (95% CL)"
     )
     props = dict(boxstyle="round,pad=0.5", facecolor="white", alpha=0.92, edgecolor="#cccccc")
     ax.text(0.97, 0.05, textstr, transform=ax.transAxes, fontsize=9.5,
             verticalalignment="bottom", horizontalalignment="right", bbox=props)
 
-    ax.set_title("Байесовские ограничения LIGO (GWTC-1/2/3) в плоскости $(\\alpha, R_0)$", fontsize=12, pad=10)
-    ax.set_xlabel(r"Безразмерный коэффициент 1-петлевой квантовой вязкости $\alpha$", fontsize=11)
-    ax.set_ylabel(r"Базовая амплитуда отражения на горизонте $R_0$", fontsize=11)
+    ax.set_title("LIGO Bayesian Constraints (GWTC-1/2/3) in the $(\\alpha, R_0)$", fontsize=12, pad=10)
+    ax.set_xlabel(r"Dimensionless 1-Loop Quantum Viscosity Coupling $\alpha$", fontsize=11)
+    ax.set_ylabel(r"Baseline Horizon Reflectivity Amplitude $R_0$", fontsize=11)
     ax.set_xlim(0.0, 2.2)
     ax.set_ylim(0.0, 1.05)
     ax.grid(True, linestyle="--", alpha=0.35)
