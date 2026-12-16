@@ -496,6 +496,12 @@
 * `weyl_tidal_stretching_absorbed_by_conformal_strain`
 * `witness_weyl_conformal_geometry`
 
+### 📄 `Layer4_RicciEinsteinPlanck/GravitationalWaveEchoes/EinsteinTelescopeMultiEcho.lean` (4)
+* `multi_echo_train_closed_form`
+* `multi_echo_train_uniform_bound`
+* `multi_echo_train_monotone_in_alpha`
+* `witness_einstein_telescope_multi_echo`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/GravitationalWaveEchoes/GravitationalWaveEchoUnitarity.lean` (6)
 * `wronskian_scattering_unitarity`
 * `gw_echo_power_spectrum_envelope`
@@ -642,7 +648,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 99
-* **Верифицированных теорем и лемм:** 436
-* **Всего строк:** 18646
-* **Чистых строк кода:** 16340
+* **Рабочих модулей (.lean):** 100
+* **Верифицированных теорем и лемм:** 440
+* **Всего строк:** 18703
+* **Чистых строк кода:** 16438

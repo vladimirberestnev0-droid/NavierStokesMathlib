@@ -5,7 +5,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import NavierStokesMathlib.Layer2_SpectralGalerkin.TriadicAndPlancherel.SpectralCurlPlancherel
-
 namespace NavierStokesTriadicSkew
 
 open NavierStokesSpectralCurl

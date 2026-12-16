@@ -7,7 +7,6 @@ import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.MasterTheoremV3_GeometricZeta
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.CubeEnergyBalanceFromPDE
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.H1ToH2BudgetBridge
-
 open Real MeasureTheory intervalIntegral Set Filter Topology
 open NavierStokesMasterV3 NavierStokesCubeEnergyPDE NavierStokesH1ToH2Bridge
 

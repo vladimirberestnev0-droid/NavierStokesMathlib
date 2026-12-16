@@ -6,7 +6,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.SubPlanckianThermodynamics
-
 open Real
 open NavierStokesSubPlanckianThermo
 

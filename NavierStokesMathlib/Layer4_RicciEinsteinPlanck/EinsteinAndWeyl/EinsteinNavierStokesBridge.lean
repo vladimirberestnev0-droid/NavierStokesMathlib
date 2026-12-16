@@ -1,7 +1,6 @@
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.PlanckPhysicalBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.RicciFlowBarrier
-
 open Real
 open NavierStokesPlanckPhysics NavierStokesEinsteinBounce NavierStokesRicciBarrier
 

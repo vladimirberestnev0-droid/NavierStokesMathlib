@@ -4,7 +4,6 @@ import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayProjecto
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver
 import NavierStokesMathlib.Layer3_ConformalRegularity.BKMRegularityBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.MasterTheoremV3_GeometricZeta
-
 open Real MeasureTheory intervalIntegral Set
 open NavierStokesMasterV3
 

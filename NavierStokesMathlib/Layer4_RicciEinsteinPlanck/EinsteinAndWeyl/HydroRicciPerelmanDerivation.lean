@@ -8,7 +8,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.RicciFlowBarrier
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinNavierStokesBridge
-
 open Real MeasureTheory intervalIntegral Set
 open NavierStokesRicciBarrier NavierStokesEinsteinBounce NavierStokesEinsteinHydroBridge
 

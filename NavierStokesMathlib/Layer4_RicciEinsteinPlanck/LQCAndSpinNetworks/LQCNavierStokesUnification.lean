@@ -6,7 +6,6 @@ import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.LQCHolonomyBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinNavierStokesBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.RicciFlowBarrier
-
 open Real
 open NavierStokesEinsteinBounce NavierStokesLQCBounce
 open NavierStokesEinsteinHydroBridge NavierStokesRicciBarrier

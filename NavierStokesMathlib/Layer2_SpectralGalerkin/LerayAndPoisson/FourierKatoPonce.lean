@@ -5,7 +5,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSobolevCube
-
 open Real NavierStokesFourierSobolev
 
 namespace NavierStokesFourierKatoPonce

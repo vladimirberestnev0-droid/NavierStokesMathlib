@@ -3,8 +3,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
-import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver.Solver
-
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Solver
 open Real Finset
 
 namespace NavierStokesSpectralPoissonWitness

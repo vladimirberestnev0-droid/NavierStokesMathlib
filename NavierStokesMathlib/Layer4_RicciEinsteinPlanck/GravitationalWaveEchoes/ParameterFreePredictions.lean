@@ -6,7 +6,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.LQCHolonomyBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.GravitationalWaveEchoes.GravitationalWaveEchoUnitarity
-
 open Real NavierStokesEinsteinBounce NavierStokesLQCBounce NavierStokesGWEchoUnitarity
 
 namespace NavierStokesParameterFree

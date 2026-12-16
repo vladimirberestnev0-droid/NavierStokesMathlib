@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Constructions.Pi
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayFourierBridge
-
 open Real MeasureTheory intervalIntegral Set BigOperators
 
 namespace NavierStokesLerayOrthogonality

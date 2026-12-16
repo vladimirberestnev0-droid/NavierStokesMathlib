@@ -5,7 +5,7 @@ import NavierStokesMathlib.Layer3_ConformalRegularity.BlowupAndUniqueness.Buckma
 import NavierStokesMathlib.Layer3_ConformalRegularity.BlowupAndUniqueness.OptimalLogarithmicExponent
 import NavierStokesMathlib.Layer3_ConformalRegularity.BlowupAndUniqueness.PostBlowupUniquenessSelection
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.LqcHorizonMicrostateAlpha
-import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinTelescopeMultiEcho
+import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.GravitationalWaveEchoes.EinsteinTelescopeMultiEcho
 import NavierStokesMathlib.Layer3_ConformalRegularity.BlowupAndUniqueness.ClayScalingBarrier
 import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14.ProdiSerrinBKMClosure
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.PlanckScaleRenormalization
@@ -26,7 +26,6 @@ import NavierStokesMathlib.Layer1_Foundations.SobolevAndZeta.Module4_EnstrophyBa
 import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Poincare1D
 import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Poincare3DCubeBridge
 import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Poincare3DFubini
-
 -- Layer 2: Spectral Galerkin & Constructive Orthogonal Leray-Poisson Solver
 import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinODEs.ExplicitGalerkinPicard
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierKatoPonce
@@ -42,7 +41,6 @@ import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayFourierB
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayOrthogonalityL2
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayProjectorConstructive
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver
-
 -- Layer 3: Conformal Regularity, Closed PDE, Subcritical W^{1,4}, H² Closure & Cantor-Galerkin Limit
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartLogBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.BiotSavartSobolevBound
@@ -70,9 +68,8 @@ import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.suppressionH1
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.UVUniversalityTheorem
 import NavierStokesMathlib.Layer3_ConformalRegularity.BlowupAndUniqueness.VanishingPlanckLimit
-
 -- Layer 4: Ricci-Einstein-Planck Conformal Bridge, Weyl Geometry, LQC Bounce & Predictions
-import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.Basic
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Basic
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.BiotSavartPlanckCutoff
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.BogoliubovParticleCreation
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.CylindricalVortexBounce
@@ -97,10 +94,8 @@ import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.SubPlan
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.WaldEntropyViscosity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.Weyl5DWarpedLift
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.WeylConformalGeometry
-
 -- Top-Level Grand Unified Theorem (Cross-Layer Consequences, Closed PDE & Extensions)
 import NavierStokesMathlib.GrandUnifiedEverything
-
 -- Verification of axiom cleanliness across all 4 layers
 #print axioms NavierStokesEpsteinZeta.summable_epsteinTerm
 #print axioms NavierStokesSpectralPoissonWitness.spectralCubePoissonSolver

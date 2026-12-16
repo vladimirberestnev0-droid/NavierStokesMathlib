@@ -10,7 +10,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FinCases
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.DiscreteQuantumLaplacian
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.LQCHolonomyBounce
-
 open Real BigOperators Finset
 open NavierStokesDiscreteQuantum NavierStokesLQCBounce NavierStokesEinsteinBounce
 

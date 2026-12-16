@@ -7,7 +7,6 @@ import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinODEs.GalerkinLimitN
 import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14.SubcriticalW14Coercivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14.NonlinearH2CrossGradientClosure
-
 open Real MeasureTheory intervalIntegral Set Filter Topology
 open NavierStokesFourierSobolev NavierStokesGalerkinLimit
 open NavierStokesSubcriticalW14 NavierStokesNonlinearH2Closure

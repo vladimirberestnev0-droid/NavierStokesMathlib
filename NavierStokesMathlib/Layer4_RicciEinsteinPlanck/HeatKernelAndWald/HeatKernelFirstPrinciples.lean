@@ -11,7 +11,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.OneLoopEffectiveAction
-
 namespace NavierStokesHeatKernel
 
 open MeasureTheory Set Filter Topology

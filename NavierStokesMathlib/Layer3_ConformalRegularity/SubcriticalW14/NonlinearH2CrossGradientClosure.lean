@@ -6,7 +6,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.SubcriticalW14.SubcriticalW14Coercivity
-
 open Real MeasureTheory intervalIntegral Set Filter
 open NavierStokesSubcriticalW14
 

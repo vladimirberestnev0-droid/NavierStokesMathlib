@@ -8,7 +8,6 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Core
 import NavierStokesMathlib.Layer1_Foundations.SobolevAndZeta.EpsteinZeta3D
-
 open Real
 
 namespace NavierStokesFourierSobolev

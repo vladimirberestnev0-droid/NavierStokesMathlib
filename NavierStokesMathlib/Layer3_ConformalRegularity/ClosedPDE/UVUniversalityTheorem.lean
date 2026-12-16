@@ -7,7 +7,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.PlanckPhysicalBridge
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.SymmetricStrainDissipation
-
 open Real
 open NavierStokesPlanckPhysics NavierStokesSymmetricStrain
 

@@ -1,6 +1,5 @@
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.LerayProjectorConstructive
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver
-
 open Real Finset BigOperators
 
 namespace NavierStokesLerayFourierBridge

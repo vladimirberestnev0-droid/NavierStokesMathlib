@@ -3,8 +3,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import NavierStokesMathlib.Layer1_Foundations.SobolevAndZeta.EpsteinZeta3D
-import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.SpectralPoissonSolver.Eigen
-
+import NavierStokesMathlib.Layer2_SpectralGalerkin.SpectralPoissonSolver.Eigen
 open MeasureTheory
 
 namespace NavierStokesSpectralPoissonWitness

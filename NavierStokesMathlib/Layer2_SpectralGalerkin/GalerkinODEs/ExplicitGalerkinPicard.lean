@@ -8,7 +8,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinODEs.GalerkinExistence
-
 namespace NavierStokesExplicitGalerkin
 
 open Set MeasureTheory NNReal NavierStokesGalerkinExistence

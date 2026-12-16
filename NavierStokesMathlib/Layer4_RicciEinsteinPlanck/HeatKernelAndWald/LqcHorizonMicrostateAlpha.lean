@@ -5,7 +5,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.StandardModelFirstPrinciples
-
 namespace NavierStokesLqcMicrostateAlpha
 
 open NavierStokesStandardModel

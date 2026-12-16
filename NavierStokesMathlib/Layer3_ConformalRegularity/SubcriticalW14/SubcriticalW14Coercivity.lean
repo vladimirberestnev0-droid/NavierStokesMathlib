@@ -6,7 +6,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.MasterTheoremV3_GeometricZeta
-
 open Real MeasureTheory BigOperators
 open NavierStokesSymmetricStrain NavierStokesMasterV3
 

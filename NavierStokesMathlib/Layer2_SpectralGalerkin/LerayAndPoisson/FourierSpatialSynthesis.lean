@@ -9,7 +9,6 @@ import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer1_Foundations.GeometryAndPoincare.Core
 import NavierStokesMathlib.Layer1_Foundations.SobolevAndZeta.EpsteinZeta3D
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSobolevCube
-
 open Real Set Filter Topology NavierStokesFourierSobolev
 
 namespace NavierStokesFourierSynthesis

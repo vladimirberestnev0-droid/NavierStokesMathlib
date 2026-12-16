@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 436,
-  "total_dependency_edges": 482,
-  "witness_count": 71,
+  "total_theorems_and_lemmas": 440,
+  "total_dependency_edges": 484,
+  "witness_count": 72,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -2760,6 +2760,38 @@
       "proof_lines": 22
     },
     {
+      "id": "NavierStokesMultiEchoTemplate.multi_echo_train_closed_form",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 11
+    },
+    {
+      "id": "NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesMultiEchoTemplate.multi_echo_train_monotone_in_alpha",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 21
+    },
+    {
+      "id": "NavierStokesMultiEchoTemplate.witness_einstein_telescope_multi_echo",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 15
+    },
+    {
       "id": "NavierStokesGWEchoUnitarity.wronskian_scattering_unitarity",
       "layer": "Layer4_RicciEinsteinPlanck",
       "kind": "theorem",
@@ -5052,6 +5084,14 @@
     {
       "source": "NavierStokesWeylGeometry.weylConformalFactorSq_ge_one",
       "target": "NavierStokesWeylGeometry.weyl_tidal_stretching_absorbed_by_conformal_strain"
+    },
+    {
+      "source": "NavierStokesMultiEchoTemplate.multi_echo_train_closed_form",
+      "target": "NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound"
+    },
+    {
+      "source": "NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound",
+      "target": "NavierStokesMultiEchoTemplate.witness_einstein_telescope_multi_echo"
     },
     {
       "source": "NavierStokesGWEchoUnitarity.gw_echo_power_spectrum_envelope",

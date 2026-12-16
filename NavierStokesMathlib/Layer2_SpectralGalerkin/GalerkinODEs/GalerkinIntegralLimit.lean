@@ -5,7 +5,6 @@ import Mathlib.Tactic.Linarith
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSobolevCube
 import NavierStokesMathlib.Layer2_SpectralGalerkin.GalerkinODEs.GalerkinLimitN
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSpatialSynthesis
-
 open Real Set Filter Topology MeasureTheory intervalIntegral NavierStokesFourierSobolev
 
 namespace NavierStokesGalerkinIntegral

@@ -7,7 +7,6 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierSobolevCube
 import NavierStokesMathlib.Layer2_SpectralGalerkin.LerayAndPoisson.FourierKatoPonce
-
 open Real Set Filter Topology NavierStokesFourierSobolev NavierStokesFourierKatoPonce
 
 namespace NavierStokesGalerkinLimit

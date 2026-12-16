@@ -6,7 +6,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.HeatKernelFirstPrinciples
-
 namespace NavierStokesEhlersRaychaudhuri
 
 open NavierStokesHeatKernel

@@ -8,7 +8,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.LQCAndSpinNetworks.sub_planckian_witness
-
 open Real SubPlanckianPhysicsComplete
 
 namespace NavierStokesSubPlanckianThermo

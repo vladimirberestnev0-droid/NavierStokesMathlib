@@ -8,7 +8,6 @@ import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.OneLoopEffectiveAction
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.PlanckPhysicalBridge
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
-
 open Real
 open NavierStokesOneLoopAction NavierStokesPlanckPhysics NavierStokesEinsteinBounce
 

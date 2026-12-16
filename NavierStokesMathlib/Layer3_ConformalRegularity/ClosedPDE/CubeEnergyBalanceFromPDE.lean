@@ -5,7 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.MasterTheoremV3_GeometricZeta
-
 open Real MeasureTheory Set Filter Topology BigOperators
 open NavierStokesMasterV3
 

@@ -4,7 +4,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import NavierStokesMathlib.Layer3_ConformalRegularity.ClosedPDE.SymmetricStrainDissipation
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.OneLoopEffectiveAction
-
 open Real BigOperators
 open NavierStokesSymmetricStrain NavierStokesOneLoopAction
 

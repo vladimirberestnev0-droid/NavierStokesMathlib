@@ -7,7 +7,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.HeatKernelAndWald.StandardModelFirstPrinciples
-
 namespace NavierStokesPlanckRenorm
 
 open Matrix NavierStokesEinsteinBounce NavierStokesStandardModel

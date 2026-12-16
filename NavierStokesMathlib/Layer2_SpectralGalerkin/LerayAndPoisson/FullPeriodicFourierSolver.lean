@@ -8,7 +8,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer1_Foundations.SobolevAndZeta.EpsteinZeta3D
-
 open Real Set Finset BigOperators Filter
 open NavierStokesEpsteinZeta
 
