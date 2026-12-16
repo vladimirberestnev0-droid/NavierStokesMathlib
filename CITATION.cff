@@ -21,7 +21,7 @@ keywords:
   - "LIGO"
   - "Gravitational Wave Echoes"
 abstract: >-
-  Machine-verified formalization in Lean 4 / Mathlib (0 modules, 396 theorems and lemmas, zero sorryAx)
+  Machine-verified formalization in Lean 4 / Mathlib (0 modules, 410 theorems and lemmas, zero sorryAx)
   of local conformal-Planckian regularization for the 3D incompressible Navier-Stokes equations on the periodic torus,
   proving unconditional subcriticality in W^{1,4} for any arbitrarily small Planck coupling kappa > 0,
   constructive Cantor-Galerkin global limits, vanishing Planck core measure as kappa -> 0+,

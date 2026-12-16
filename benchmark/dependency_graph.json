@@ -3,9 +3,9 @@
   "version": "1.0.1",
   "doi": "10.5281/zenodo.25236700",
   "lean_toolchain": "v4.32.0-rc1",
-  "total_theorems_and_lemmas": 396,
-  "total_dependency_edges": 445,
-  "witness_count": 60,
+  "total_theorems_and_lemmas": 410,
+  "total_dependency_edges": 455,
+  "witness_count": 64,
   "nodes": [
     {
       "id": "NavierStokesGrandEverything.grand_unified_all_layers_theorem",
@@ -1912,6 +1912,38 @@
       "proof_lines": 26
     },
     {
+      "id": "NavierStokesProdiSerrinBKM.l4_spacetime_violates_prodi_serrin_3d",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 32
+    },
+    {
+      "id": "NavierStokesProdiSerrinBKM.palinstrophy_budget_implies_bkm_integral_finite",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 137
+    },
+    {
+      "id": "NavierStokesProdiSerrinBKM.clay_limit_scaling_barrier_blowup",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 22
+    },
+    {
+      "id": "NavierStokesProdiSerrinBKM.witness_prodi_serrin_bkm_closure",
+      "layer": "Layer3_ConformalRegularity",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 18
+    },
+    {
       "id": "NavierStokesSubcriticalW14.pointwise_quartic_logarithmic_coercivity",
       "layer": "Layer3_ConformalRegularity",
       "kind": "theorem",
@@ -2544,6 +2576,30 @@
       "proof_lines": 21
     },
     {
+      "id": "NavierStokesHorizonBarrier.pure_weyl_conformal_zero_reflection",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 8
+    },
+    {
+      "id": "NavierStokesHorizonBarrier.lqc_bounce_anomaly_generates_nonzero_reflection",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesHorizonBarrier.witness_horizon_barrier_reflection",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 1,
+      "proof_lines": 13
+    },
+    {
       "id": "NavierStokesHydroRicciDerivation.axial_stretch_induces_radial_neck_collapse",
       "layer": "Layer4_RicciEinsteinPlanck",
       "kind": "theorem",
@@ -2598,6 +2654,30 @@
       "is_witness": true,
       "in_degree": 4,
       "proof_lines": 214
+    },
+    {
+      "id": "NavierStokesLigoConsistency.standard_model_alpha_consistent_with_ligo_bound",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 14
+    },
+    {
+      "id": "NavierStokesLigoConsistency.canonical_alpha_ge_one_consistent_with_ligo_bound",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 19
+    },
+    {
+      "id": "NavierStokesLigoConsistency.witness_ligo_two_regime_consistency",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 3,
+      "proof_lines": 28
     },
     {
       "id": "NavierStokesLQCBounce.lqcAreaGap_pos",
@@ -2774,6 +2854,38 @@
       "is_witness": false,
       "in_degree": 0,
       "proof_lines": 11
+    },
+    {
+      "id": "NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 2,
+      "proof_lines": 12
+    },
+    {
+      "id": "NavierStokesPlanckRenorm.subplanckian_frequency_suppression",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 1,
+      "proof_lines": 24
+    },
+    {
+      "id": "NavierStokesPlanckRenorm.vortex_ricci_scalar_frame_invariant",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": false,
+      "in_degree": 0,
+      "proof_lines": 10
+    },
+    {
+      "id": "NavierStokesPlanckRenorm.witness_planck_scale_renormalization",
+      "layer": "Layer4_RicciEinsteinPlanck",
+      "kind": "theorem",
+      "is_witness": true,
+      "in_degree": 2,
+      "proof_lines": 15
     },
     {
       "id": "NavierStokesFluidGravityLimit.derive_vorticity_curvature_from_raychaudhuri",
@@ -4366,6 +4478,10 @@
       "target": "NavierStokesMasterV3.master_geometric_zeta_regularity"
     },
     {
+      "source": "NavierStokesProdiSerrinBKM.palinstrophy_budget_implies_bkm_integral_finite",
+      "target": "NavierStokesProdiSerrinBKM.witness_prodi_serrin_bkm_closure"
+    },
+    {
       "source": "NavierStokesSymmetricStrain.strain_double_dot_grad_eq_norm_sq",
       "target": "NavierStokesSubcriticalW14.pointwise_quartic_logarithmic_coercivity"
     },
@@ -4642,6 +4758,10 @@
       "target": "NavierStokesHeatKernel.witness_heat_kernel_and_4tensor"
     },
     {
+      "source": "NavierStokesHorizonBarrier.lqc_bounce_anomaly_generates_nonzero_reflection",
+      "target": "NavierStokesHorizonBarrier.witness_horizon_barrier_reflection"
+    },
+    {
       "source": "NavierStokesMathlibDeep.enstrophy_nonneg",
       "target": "NavierStokesHydroRicciDerivation.axial_stretch_induces_radial_neck_collapse"
     },
@@ -4680,6 +4800,18 @@
     {
       "source": "NavierStokesRicciBarrier.witness_exact_nonlinear_planck_ode",
       "target": "NavierStokesHydroRicciDerivation.witness_self_consistent_hydro_ricci"
+    },
+    {
+      "source": "NavierStokesLigoConsistency.canonical_alpha_ge_one_consistent_with_ligo_bound",
+      "target": "NavierStokesLigoConsistency.witness_ligo_two_regime_consistency"
+    },
+    {
+      "source": "NavierStokesLigoConsistency.standard_model_alpha_consistent_with_ligo_bound",
+      "target": "NavierStokesLigoConsistency.witness_ligo_two_regime_consistency"
+    },
+    {
+      "source": "NavierStokesStandardModel.standard_model_alpha_explicit",
+      "target": "NavierStokesLigoConsistency.witness_ligo_two_regime_consistency"
     },
     {
       "source": "NavierStokesEinsteinBounce.planckLengthSq_pos",
@@ -4792,6 +4924,26 @@
     {
       "source": "NavierStokesUnifiedMathlib.dilaton_bounce_continuum",
       "target": "NavierStokesPlanckPhysics.planck_vorticity_activates_barrier"
+    },
+    {
+      "source": "NavierStokesEinsteinBounce.planckLengthSq_pos",
+      "target": "NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency"
+    },
+    {
+      "source": "NavierStokesEinsteinBounce.planckLength_pos",
+      "target": "NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency"
+    },
+    {
+      "source": "NavierStokesEinsteinBounce.planckLength_pos",
+      "target": "NavierStokesPlanckRenorm.subplanckian_frequency_suppression"
+    },
+    {
+      "source": "NavierStokesPlanckRenorm.curvature_ratio_fixes_planck_frequency",
+      "target": "NavierStokesPlanckRenorm.witness_planck_scale_renormalization"
+    },
+    {
+      "source": "NavierStokesPlanckRenorm.vortex_ricci_scalar_frame_invariant",
+      "target": "NavierStokesPlanckRenorm.witness_planck_scale_renormalization"
     },
     {
       "source": "NavierStokesOneLoopAction.derive_conformal_factor_from_one_loop_action",

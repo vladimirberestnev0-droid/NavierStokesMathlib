@@ -348,6 +348,12 @@
 * `pointwise_cross_gradient_young_absorption`
 * `nonlinear_h2_palinstrophy_closure`
 
+### 📄 `Layer3_ConformalRegularity/ProdiSerrinBKMClosure.lean` (4)
+* `l4_spacetime_violates_prodi_serrin_3d`
+* `palinstrophy_budget_implies_bkm_integral_finite`
+* `clay_limit_scaling_barrier_blowup`
+* `witness_prodi_serrin_bkm_closure`
+
 ### 📄 `Layer3_ConformalRegularity/SubcriticalW14Coercivity.lean` (3)
 * `pointwise_quartic_logarithmic_coercivity`
 * `cubic_nonlinearity_absorbed_by_quartic_dissipation`
@@ -459,6 +465,11 @@
 * `derive_vorticity_curvature_from_einstein_trace`
 * `witness_heat_kernel_and_4tensor`
 
+### 📄 `Layer4_RicciEinsteinPlanck/HorizonBarrierReflection.lean` (3)
+* `pure_weyl_conformal_zero_reflection`
+* `lqc_bounce_anomaly_generates_nonzero_reflection`
+* `witness_horizon_barrier_reflection`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/HydroRicciPerelmanDerivation.lean` (7)
 * `axial_stretch_induces_radial_neck_collapse`
 * `perelman_dilaton_implies_enstrophy_decay`
@@ -482,6 +493,11 @@
 * `unified_lqc_ricci_navier_stokes_regularity`
 * `witness_lqc_navier_stokes_unification`
 
+### 📄 `Layer4_RicciEinsteinPlanck/LigoTwoRegimeConsistency.lean` (3)
+* `standard_model_alpha_consistent_with_ligo_bound`
+* `canonical_alpha_ge_one_consistent_with_ligo_bound`
+* `witness_ligo_two_regime_consistency`
+
 ### 📄 `Layer4_RicciEinsteinPlanck/OneLoopEffectiveAction.lean` (4)
 * `derive_conformal_factor_from_one_loop_action`
 * `one_loop_matches_planck_bridge_and_activates`
@@ -499,6 +515,12 @@
 * `planck_coupling_satisfies_stabilization`
 * `planck_vorticity_activates_barrier`
 * `planck_bounce_bounds_enstrophy_density`
+
+### 📄 `Layer4_RicciEinsteinPlanck/PlanckScaleRenormalization.lean` (4)
+* `curvature_ratio_fixes_planck_frequency`
+* `subplanckian_frequency_suppression`
+* `vortex_ricci_scalar_frame_invariant`
+* `witness_planck_scale_renormalization`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/RelativisticFluidGravityLimit.lean` (5)
 * `derive_vorticity_curvature_from_raychaudhuri`
@@ -582,7 +604,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 89
-* **Верифицированных теорем и лемм:** 396
-* **Всего строк:** 17278
-* **Чистых строк кода:** 15178
+* **Рабочих модулей (.lean):** 93
+* **Верифицированных теорем и лемм:** 410
+* **Всего строк:** 17827
+* **Чистых строк кода:** 15647
