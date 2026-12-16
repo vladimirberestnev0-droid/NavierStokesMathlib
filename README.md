@@ -11,17 +11,14 @@
 
 ## Четырёхслойная архитектура формализации (`NavierStokesMathlib/`)
 
-1. **Слой 1 — Фундаментальный функциональный анализ (`Layer1_Foundations/`, 9 модулей):**
-   * Сходимость трёхмерного дзета-ряда Эпштейна $Z_3(2) = \sum_{k \in \mathbb{Z}^3 \setminus \{0\}} |k|^{-4}  11/5$) и поглощение кросс-градиента $\nabla(\varphi^2)$ в $H^2$ при **любом сколь угодно малом** $\kappa > 0$ (`SubcriticalW14Coercivity.lean`, `NonlinearH2CrossGradientClosure.lean`).
-   * Конструктивный вывод бюджетов из галёркинских ОДУ (`GalerkinConformalClosure2.lean`), диагональная подпоследовательность Кантора по теореме Тихонова на $\mathbb{Z}^3 \times \mathbb{Q}$ (`CantorDiagonalGalerkin.lean`), непрерывное продолжение на $[0, T]$ (`ContinuousTimeGalerkinLimit.lean`) и стягивание меры планковского ядра $\mu(\Omega_{\mathrm{core}}) \le 2E_0 \kappa \to 0$ при $\kappa \to 0^+$ (`VanishingPlanckLimit.lean`).
-   * Интегральный $L^1$-баланс гидродинамической спиральности и запрет аномальной диссипации Онзагера (`ConformalHelicityDissipation.lean`), принцип отбора подходящих слабых решений Каффарелли — Кона — Ниренберга при $\kappa \to 0^+$ (`CKNSelectionPrinciple.lean`) и конечномерный глобальный аттрактор под действием внешней силы (`GlobalAttractorDimension.lean`).
-
-4. **Слой 4 — 4D геометрия Вейля, отскок LQC и физика высоких энергий (`Layer4_RicciEinsteinPlanck/`, 22 модуля) + верхний уровень (`GrandUnifiedEverything.lean`, `AuditAll.lean`):**
-   * Вывод конформной вязкости $\nu_{\mathrm{eff}} = \nu\varphi^2(|\boldsymbol{\omega}|)$ из 1-петлевого лагранжиана Барвинского — Вилковыского, энтропии горизонта Вальда и предела Ковтуна — Сона — Старинца $\eta/s = \hbar/(4\pi k_B)$ (`WaldEntropyViscosity.lean`).
-   * Строгая конформная инвариантность смешанного 4D тензора Вейля $C^\mu{}_{\nu\rho\sigma}(\varphi^2 g) = C^\mu{}_{\nu\rho\sigma}(g)$ и $\varphi^{-4}$-подавление приливной энергии Беля — Робинсона (`WeylConformalGeometry.lean`).
-   * Голономный отскок LQC (`LQCHolonomyBounce.lean`), цилиндрический отскок растягивающейся вихревой трубки в метрике Кантовского — Сакса (`CylindricalVortexBounce.lean`), унитарность рассеяния Муханова — Сасаки (`GravitationalWaveEchoUnitarity.lean`) и беспараметрические предсказания для Einstein Telescope и LISA (`ParameterFreePredictions.lean`).
-
----
+1. **Слой 1 — Фундаментальный функциональный анализ (`Layer1_Foundations/`, 11 модулей):**
+   * Сходимость 3D дзета-ряда Эпштейна $Z_3(2) < \infty$ (`EpsteinZeta3D.lean`), 1D-лемма Агмона из FTC (`Agmon1DFromFTC.lean`), 3D-неравенство Пуанкаре на кубе $[0,L]^3$ без граничного условия Дирихле (`Cube3PoincareClosed.lean`), соленоидальность $\nabla\cdot(\nabla\times\mathbf{u})=0$ (`div_curl_eq_zero.lean`) и вложение Соболева $H^1 \hookrightarrow L^6$ (`SobolevL6FromAgmon3D.lean`).
+2. **Слой 2 — Спектральный проектор Лере и решатель Пуассона (`Layer2_SpectralGalerkin/`, 23 модуля):**
+   * Полный периодический решатель Пуассона на $\mathbb{T}^3$ (`FullPeriodicFourierSolver.lean`), самосопряжённый проектор Лере $\mathbb{P}$ (`LerayOrthogonalityL2.lean`), антисимметрия резонансных триад (`TriadicSkewSymmetry.lean`) и существование галёркинских траекторий по Пикару (`ExplicitGalerkinPicard.lean`).
+3. **Слой 3 — Конформно-планковская регулярность УЧП (`Layer3_ConformalRegularity/`, 33 модуля):**
+   * Барьер масштабирования $\kappa^{-3} \to +\infty$ (`ClayScalingBarrier.lean`), безусловная субкритичность в $W^{1,4}$ ($p = 4 > 11/5$) при **любом** $\kappa > 0$ (`SubcriticalW14Coercivity.lean`), замыкание кросс-градиента $\nabla(\varphi^2)$ (`NonlinearH2CrossGradientClosure.lean`), предел Галёркина — Кантора (`CantorDiagonalGalerkin.lean`), запрет взрыва Бакмастера — Алпёге (`BuckmasterAlpegeBlowupSuppression.lean`), оптимальность $(\beta=2,\delta=1)$ (`OptimalLogarithmicExponent.lean`) и единственность отбора за $T^*$ (`PostBlowupUniquenessSelection.lean`).
+4. **Слой 4 — 4D/5D геометрия Вейля, отскок LQC и астрофизика (`Layer4_RicciEinsteinPlanck/`, 32 модуля) + верхний уровень (`GrandUnifiedEverything.lean`, `AuditAll.lean`):**
+   * Вывод $\nu_{\mathrm{eff}} = \nu\varphi^2$ из 1-петлевого действия Барвинского — Вилковыского, энтропии Вальда и предела КСС (`HeatKernelFirstPrinciples.lean`, `WaldEntropyViscosity.lean`), конформная инвариантность 4D тензора Вейля и 5D-подъём (`WeylConformalGeometry.lean`, `Weyl5DWarpedLift.lean`), голономный отскок LQC (`LQCHolonomyBounce.lean`), насыщение $\alpha_{\mathrm{eff}} \to 1$ (`LqcHorizonMicrostateAlpha.lean`) и мультиэхо для Einstein Telescope (`EinsteinTelescopeMultiEcho.lean`).
 
 ## Быстрый старт и воспроизводимость
 
@@ -80,6 +77,6 @@ py simulations/parameter_free_predictions.py
   publisher    = {Zenodo},
   version      = {v2.0.0},
   doi          = {10.5281/zenodo.25236700},
-  url          = {[https://doi.org](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)}
+  url          = {https://doi.org/10.5281/zenodo.25236700}
 }
 ```
