@@ -147,7 +147,7 @@ theorem witness_subplanckian_thermodynamics :
     unfold subPlanckConformalFactorSq
     dsimp [a_sub]
     rw [div_one, one_div, ← Real.exp_neg, neg_neg, Real.log_exp, ← Real.exp_nat_mul]
-    ring
+    ring_nf
   have h_exp1_gt2 : (2 : ℝ) < Real.exp 1 := by
     linarith [Real.add_one_lt_exp (one_ne_zero)]
   have h_phi_neg : subPlanckConformalFactorSq 1 a_sub < 0 := by

@@ -78,7 +78,7 @@ class ConformalLESStabilizer:
         omega_np = np.asarray(omega_sq)
         phi_sq = np.asarray(self.compute_conformal_factor(omega_np))
         enstrophy = 0.5 * float(np.sum(omega_np)) * (dx ** 3)
-        volume = (omega_np.shape[0] * dx) ** 3
+        volume = float(omega_np.size) * (dx ** 3)
 
         if self.kappa > 0.0:
             core_mask = omega_np >= (1.0 / self.kappa)

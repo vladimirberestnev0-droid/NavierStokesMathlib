@@ -11,6 +11,8 @@ def compute_certified_bounds(L: float, N: int, nu: float, kappa: float, E0: floa
     Вычисляет строго гарантированные априорные границы и безопасный шаг времени dt
     на основе теорем Lean 4 (Cube3PoincareClosed, EpsteinZeta3D, VanishingPlanckLimit).
     """
+    if L <= 0.0 or N <= 0 or nu <= 0.0 or kappa < 0.0 or E0 < 0.0 or omega_0 <= 0.0:
+        raise ValueError("Требуется L > 0, N > 0, nu > 0, kappa >= 0, E0 >= 0, omega_0 > 0.")
     dx = L / N
     Z3_2_upper = 16.54  # Строгая верхняя оценка дзета-ряда Эпштейна Z_3(2)
     c_poincare = 1.0 / (L ** 2)
