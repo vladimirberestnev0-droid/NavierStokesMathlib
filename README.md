@@ -7,7 +7,7 @@
 [![Preprint DOI](https://zenodo.org)](https://doi.org)
 [![Hugging Face Dataset](https://shields.io🤗%20Hugging%20Face-NavierStokesMathlib--Benchmark-yellow)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
 [![LaTeX Source](https://shields.io)](main.tex)
-[![License: MIT](https://shields.io)](LICENSE)
+
 
 
 **Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации 3D-уравнений Навье — Стокса, 4D геометрии Вейля, голономного отскока LQC и наблюдательных ограничений LIGO.**
