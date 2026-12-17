@@ -8,6 +8,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 
 open Real
@@ -250,13 +252,16 @@ theorem witness_lqc_holonomy_bounce :
   unfold planckLength planckLengthSq
   dsimp [lqc, p, a_eq]
   norm_num
-/-- Конструктивный динамический свидетель отскока LQC:
-    масштабный фактор `a(t) = (1 + t^2)^(1/3)` (записанный через `Real.rpow` или
-    гладкий профиль `a(t) = 1 + t^2` с эффективной фазой голономии
-    `theta(t) = Real.pi / 2 - t` на окне `(-1, 1)`), демонстрирующий строгую смену знака:
-    `a_dot(t) < 0` при `t < 0` (сжатие), `a_dot(0) = 0` (отскок), `a_dot(t) > 0` при `t > 0` (расширение). -/
+
+/-- Конструктивный динамический свидетель отскока LQC с точной производной `HasDerivAt a (a_dot t) t`:
+    `a(t) = exp(sin(t)^2 / (2 * √Δ))` достигает глобального планковского минимума `a(0) = 1`,
+    сжимается при `t ∈ (-1, 0)` (`a_dot t < 0`), отскакивает при `t = 0` (`a_dot 0 = 0`)
+    и расширяется при `t ∈ (0, 1)` (`0 < a_dot t`). -/
 theorem witness_dynamic_lqc_bounce :
     ∃ (lqc : LQCParameters) (a a_dot rho theta : ℝ → ℝ),
+      (∀ t : ℝ, HasDerivAt a (a_dot t) t) ∧
+      (∀ t : ℝ, 1 ≤ a t) ∧
+      a 0 = 1 ∧
       (∀ t ∈ Set.Ioo (-1 : ℝ) 0, a_dot t < 0) ∧
       a_dot 0 = 0 ∧
       (∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < a_dot t) ∧
@@ -277,53 +282,89 @@ theorem witness_dynamic_lqc_bounce :
   let Δ := lqcAreaGap lqc
   have hΔ_pos : 0 < Δ := lqcAreaGap_pos lqc
   have hΔ_ne : Δ ≠ 0 := ne_of_gt hΔ_pos
+  have hsqrt_pos : 0 < Real.sqrt Δ := Real.sqrt_pos.mpr hΔ_pos
+  have hsqrt_ne : Real.sqrt Δ ≠ 0 := ne_of_gt hsqrt_pos
   have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
-  -- Гладкий динамический анзац через фазу голономии θ(t) = π/2 - t
   let theta : ℝ → ℝ := fun t => Real.pi / 2 - t
   let rho : ℝ → ℝ := fun t => lqcCriticalDensity lqc * (Real.sin (theta t)) ^ 2
-  let a : ℝ → ℝ := fun _ => 1
-  let a_dot : ℝ → ℝ := fun t => (1 / (1 * Real.sqrt Δ)) * Real.sin (theta t) * Real.cos (theta t)
-  refine ⟨lqc, a, a_dot, rho, theta, ?_, ?_, ?_, ?_⟩
-  · -- 1. При t ∈ (-1, 0): sin(π/2 - t) = cos(t) > 0, cos(π/2 - t) = sin(t) < 0 => a_dot(t) < 0
+  let a : ℝ → ℝ := fun t => Real.exp ((Real.sin t) ^ 2 / (2 * Real.sqrt Δ))
+  let a_dot : ℝ → ℝ := fun t =>
+    a t * ((1 / (1 * Real.sqrt Δ)) * Real.sin (theta t) * Real.cos (theta t))
+  refine ⟨lqc, a, a_dot, rho, theta, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- 1. Точное дифференциальное тождество d(a)/dt = a_dot(t) для всех t ∈ ℝ
+    intro t
+    have h_sin : HasDerivAt Real.sin (Real.cos t) t := Real.hasDerivAt_sin t
+    have h_sq : HasDerivAt (fun s => (Real.sin s) ^ 2) (2 * Real.sin t * Real.cos t) t := by
+      have h_mul : HasDerivAt (fun s => Real.sin s * Real.sin s)
+          (Real.cos t * Real.sin t + Real.sin t * Real.cos t) t := h_sin.mul h_sin
+      have h_fn : (fun s => Real.sin s * Real.sin s) = (fun s => (Real.sin s) ^ 2) := by
+        ext s; ring
+      have h_val : Real.cos t * Real.sin t + Real.sin t * Real.cos t = 2 * Real.sin t * Real.cos t := by
+        ring
+      rwa [h_fn, h_val] at h_mul
+
+    have h_arg : HasDerivAt (fun s => (Real.sin s) ^ 2 / (2 * Real.sqrt Δ))
+        ((2 * Real.sin t * Real.cos t) / (2 * Real.sqrt Δ)) t :=
+      h_sq.div_const (2 * Real.sqrt Δ)
+    have h_exp : HasDerivAt a
+        (a t * ((2 * Real.sin t * Real.cos t) / (2 * Real.sqrt Δ))) t :=
+      (Real.hasDerivAt_exp _).comp t h_arg
+    have h_eq : a t * ((2 * Real.sin t * Real.cos t) / (2 * Real.sqrt Δ)) = a_dot t := by
+      dsimp [a_dot, theta]
+      rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
+      field_simp [hsqrt_ne]
+    rwa [h_eq] at h_exp
+  · -- 2. Глобальный планковский минимум a(t) ≥ 1
+    intro t
+    dsimp [a]
+    rw [Real.one_le_exp_iff]
+    positivity
+  · -- 3. В точке отскока a(0) = 1
+    dsimp [a]
+    simp
+  · -- 4. Фаза сжатия: при t ∈ (-1, 0) имеем a_dot(t) < 0
     intro t ht
     dsimp [a_dot, theta]
     rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
+    have ha : 0 < a t := Real.exp_pos _
     have hcos : 0 < Real.cos t := by
       apply Real.cos_pos_of_mem_Ioo
       constructor <;> linarith [ht.1, ht.2, Real.two_le_pi]
     have hsin : Real.sin t < 0 := by
       apply Real.sin_neg_of_neg_of_neg_pi_lt ht.2
       linarith [ht.1, Real.two_le_pi]
-    have hsqrt : 0 < 1 / (1 * Real.sqrt Δ) := by positivity
-    have hprod : Real.cos t * Real.sin t < 0 := mul_neg_of_pos_of_neg hcos hsin
-    nlinarith
-  · -- 2. При t = 0: a_dot(0) = 0 (точка отскока)
+    have h1 : 0 < 1 / (1 * Real.sqrt Δ) := by positivity
+    have h2 : Real.cos t * Real.sin t < 0 := mul_neg_of_pos_of_neg hcos hsin
+    have h3 : (1 / (1 * Real.sqrt Δ)) * Real.cos t * Real.sin t < 0 := by nlinarith
+    exact mul_neg_of_pos_of_neg ha h3
+  · -- 5. Точка отскока: a_dot(0) = 0
     dsimp [a_dot, theta]
     simp [Real.cos_pi_div_two]
-  · -- 3. При t ∈ (0, 1): sin(π/2 - t) = cos(t) > 0, cos(π/2 - t) = sin(t) > 0 => a_dot(t) > 0
+  · -- 6. Фаза расширения: при t ∈ (0, 1) имеем 0 < a_dot(t)
     intro t ht
     dsimp [a_dot, theta]
     rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
+    have ha : 0 < a t := Real.exp_pos _
     have hcos : 0 < Real.cos t := by
       apply Real.cos_pos_of_mem_Ioo
       constructor <;> linarith [ht.1, ht.2, Real.two_le_pi]
     have hsin : 0 < Real.sin t := by
       apply Real.sin_pos_of_pos_of_lt_pi ht.1
       linarith [ht.2, Real.two_le_pi]
-    have hsqrt : 0 < 1 / (1 * Real.sqrt Δ) := by positivity
     positivity
-
-  · -- 4. Проверка всех полей LQCHolonomyPolymerizedSystem для всех t ∈ ℝ
+  · -- 7. Проверка всех 4 полей LQCHolonomyPolymerizedSystem
     refine {
-      ha_pos := fun _ => zero_lt_one
+      ha_pos := fun _ => Real.exp_pos _
       hrho_nonneg := fun t => mul_nonneg (le_of_lt (lqcCriticalDensity_pos lqc)) (sq_nonneg _)
       lqc_hamiltonian_constraint := fun t => ?_
       lqc_hamilton_flow := fun t => ?_
     }
     · dsimp [rho, lqcCriticalDensity, einsteinCoupling, Δ, lqc, p]
       field_simp [hΔ_ne, hpi_ne]
-    · dsimp [a_dot, a, Δ, lqc, p]
-      ring
+    · dsimp [a_dot, Δ, lqc, p]
+      have ha_ne : a t ≠ 0 := ne_of_gt (Real.exp_pos _)
+      field_simp [ha_ne, hsqrt_ne]
+
 
 end NavierStokesLQCBounce
 
@@ -332,3 +373,4 @@ end NavierStokesLQCBounce
 #print axioms NavierStokesLQCBounce.toConformalEinsteinBounceSystem
 #print axioms NavierStokesLQCBounce.witness_lqc_holonomy_bounce
 #eval IO.println "⚛️ МОДУЛЬ LQC (ВЫВОД ОТСКОКА ИЗ ГОЛОНОМИЙ АШТЕКАРА И КВАНТА ПЛОЩАДИ Δ) ВЕРИФИЦИРОВАН БЕЗ SORRY!"
+#print axioms NavierStokesLQCBounce.witness_dynamic_lqc_bounce
