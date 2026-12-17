@@ -4,9 +4,9 @@
 
 [![Lean 4 CI](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/actions/workflows/lean_action_ci.yml)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25301741.svg)](https://doi.org/10.5281/zenodo.25301741)
-[![Preprint DOI](https://zenodo.org)]((https://zenodo.org/records/25302991))
-[![Hugging Face Dataset](https://shields.io🤗%20Hugging%20Face-NavierStokesMathlib--Benchmark-yellow)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
-[![LaTeX Source](https://shields.io)](main.tex)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25302991.svg)](https://zenodo.org/records/25302991)
+[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Hugging%20Face-NavierStokesMathlib%20Benchmark-yellow)](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark)
+[![LaTeX Source](https://img.shields.io/badge/LaTeX-Source-blue)](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib/blob/main/main.tex)
 
 
 
