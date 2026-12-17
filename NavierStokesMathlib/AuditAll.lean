@@ -147,6 +147,7 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesLQCBounce.lqcCriticalDensity_eq_explicit
 #print axioms NavierStokesLQCBounce.derive_lqc_friedmann_bounce_from_holonomy
 #print axioms NavierStokesLQCBounce.witness_lqc_holonomy_bounce
+#print axioms NavierStokesLQCBounce.witness_dynamic_lqc_bounce
 #print axioms NavierStokesBogoliubov.bogoliubov_canonical_relation
 #print axioms NavierStokesBogoliubov.bogoliubov_entropy_strictly_pos
 #print axioms NavierStokesBogoliubov.witness_bogoliubov_particle_creation

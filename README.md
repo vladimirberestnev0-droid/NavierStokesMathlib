@@ -12,7 +12,7 @@
 
 **Формальная верификация в Lean 4 / Mathlib локальной конформно-планковской регуляризации 3D-уравнений Навье — Стокса, 4D геометрии Вейля, голономного отскока LQC и наблюдательных ограничений LIGO.**
 
-* **Масштаб и полнота:** **100 модулей Lean 4**, **444 теорем и лемм**, **74 антивакуумных свидетеля (`witness_*`)**, **16 577 чистых строк кода**, **2 806 задач сборки `lake build`**.
+* **Масштаб и полнота:** **100 модулей Lean 4**, **445 теорем и лемм**, **75 антивакуумных свидетеля (`witness_*`)**, **16 577 чистых строк кода**, **2 806 задач сборки `lake build`**.
 * **Аксиоматическая чистота:** **0 заглушек `sorryAx`**, **0 пользовательских аксиом** — подтверждено централизованным аудитом `NavierStokesMathlib/AuditAll.lean` (все доказательства опираются исключительно на стандартные аксиомы ядра Lean 4: `propext`, `Classical.choice`, `Quot.sound`).
 
 ---
@@ -71,7 +71,7 @@ python cfl_codegen/verified_cfl_codegen.py
 7. **`lqc_cosmo_forecast/` (`LQCBounceForecastTool`)** — беспараметрический симулятор квантового отскока LQC, энтропии Паркера и спектра первичных гравитационных волн для миссий LISA и NANOGrav.
 8. **`uv_closure_benchmark/` (`UVClosureAuditor`)** — автоматический формальный «техосмотр» нейросетевых моделей турбулентности (ML-LES) на соответствие классу `AdmissibleUVCompletion`.
 9. **`wasserstein_flow_reg/` (`WassersteinFlowRegularizer`)** — неинвазивный $W^{1,4}$-регуляризатор якобиана для генеративных моделей Flow Matching и Continuous Normalizing Flows.
-10. **`benchmark/`** — ML-датасет из 444 теорем Lean 4, 74 антивакуумных свидетеля и 500 рёбер зависимостей на [Hugging Face Datasets](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark).
+10. **`benchmark/`** — ML-датасет из 445 теорем Lean 4, 75 антивакуумных свидетеля и 500 рёбер зависимостей на [Hugging Face Datasets](https://huggingface.co/datasets/RrTon/NavierStokesMathlib-Lean4-PDE-Benchmark).
 
 ---
 
@@ -94,7 +94,7 @@ python cfl_codegen/verified_cfl_codegen.py
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v2.0.0},
+  version      = {v2.1.0},
   doi          = {10.5281/zenodo.25236699},
   url          = {https://doi.org/10.5281/zenodo.25236699}
 }

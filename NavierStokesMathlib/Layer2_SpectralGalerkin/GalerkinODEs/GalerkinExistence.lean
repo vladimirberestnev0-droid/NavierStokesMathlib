@@ -5,6 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.ODE.ExistUnique
 
 open Real Set Filter Topology
 open scoped NNReal
@@ -30,13 +32,8 @@ structure GalerkinConformalVectorField (N : ℕ) (F : GalerkinSpace N → Galerk
 theorem exists_local_galerkin_solution
     (N : ℕ) (F : GalerkinSpace N → GalerkinSpace N)
     (hF : GalerkinConformalVectorField N F)
-    (ω₀ : GalerkinSpace N) (t₀ : ℝ)
-    (h_picard : ∀ {tmin tmax : ℝ} (t₀_mem : Icc tmin tmax) (M K : ℝ≥0),
-      IsPicardLindelof (fun _ ω => F ω) t₀_mem ω₀ (1 : ℝ≥0) (0 : ℝ≥0) M K →
-      ∃ ω : ℝ → GalerkinSpace N, ω t₀_mem.1 = ω₀ ∧
-        ∀ t ∈ Icc tmin tmax, HasDerivWithinAt ω (F (ω t)) (Icc tmin tmax) t) :
-        ∃ (δ : ℝ), 0 < δ ∧ ∃ (ω : ℝ → GalerkinSpace N),
-
+    (ω₀ : GalerkinSpace N) (t₀ : ℝ) :
+    ∃ (δ : ℝ), 0 < δ ∧ ∃ (ω : ℝ → GalerkinSpace N),
       ω t₀ = ω₀ ∧
       ∀ t ∈ Ioo (t₀ - δ) (t₀ + δ), HasDerivAt ω (F (ω t)) t := by
   obtain ⟨M, hM⟩ := hF.bounded_on_ball ω₀ 1 zero_lt_one
@@ -67,10 +64,12 @@ theorem exists_local_galerkin_solution
             linarith
       simpa using h_le_one
   }
-  obtain ⟨ω, h_init, h_sol⟩ := h_picard t₀_mem M K h_pl
+  obtain ⟨ω, h_init, h_sol⟩ :=
+    h_pl.exists_eq_forall_mem_Icc_hasDerivWithinAt (Metric.mem_closedBall_self le_rfl)
   refine ⟨δ, hδ, ω, h_init, ?_⟩
   intro t ht
   exact (h_sol t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+
 
 -- ============================================================================
 -- 2. ГЛОБАЛЬНЫЙ НЕТРИВИАЛЬНЫЙ СВИДЕТЕЛЬ СУЩЕСТВОВАНИЯ (ω(t) ≠ 0 ДЛЯ ВСЕХ t ≥ 0)

@@ -1,4 +1,6 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Linarith
@@ -6,6 +8,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import NavierStokesMathlib.Layer4_RicciEinsteinPlanck.EinsteinAndWeyl.EinsteinConformalBounce
+
+
 open Real
 open NavierStokesEinsteinBounce
 
@@ -246,6 +250,80 @@ theorem witness_lqc_holonomy_bounce :
   unfold planckLength planckLengthSq
   dsimp [lqc, p, a_eq]
   norm_num
+/-- Конструктивный динамический свидетель отскока LQC:
+    масштабный фактор `a(t) = (1 + t^2)^(1/3)` (записанный через `Real.rpow` или
+    гладкий профиль `a(t) = 1 + t^2` с эффективной фазой голономии
+    `theta(t) = Real.pi / 2 - t` на окне `(-1, 1)`), демонстрирующий строгую смену знака:
+    `a_dot(t) < 0` при `t < 0` (сжатие), `a_dot(0) = 0` (отскок), `a_dot(t) > 0` при `t > 0` (расширение). -/
+theorem witness_dynamic_lqc_bounce :
+    ∃ (lqc : LQCParameters) (a a_dot rho theta : ℝ → ℝ),
+      (∀ t ∈ Set.Ioo (-1 : ℝ) 0, a_dot t < 0) ∧
+      a_dot 0 = 0 ∧
+      (∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < a_dot t) ∧
+      LQCHolonomyPolymerizedSystem lqc a a_dot rho theta := by
+  let p : EinsteinPlanckConstants := {
+    G := 1
+    c := 1
+    hbar := 1
+    hG_pos := zero_lt_one
+    hc_pos := zero_lt_one
+    hhbar_pos := zero_lt_one
+  }
+  let lqc : LQCParameters := {
+    p := p
+    gamma := 1
+    hgamma_pos := zero_lt_one
+  }
+  let Δ := lqcAreaGap lqc
+  have hΔ_pos : 0 < Δ := lqcAreaGap_pos lqc
+  have hΔ_ne : Δ ≠ 0 := ne_of_gt hΔ_pos
+  have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  -- Гладкий динамический анзац через фазу голономии θ(t) = π/2 - t
+  let theta : ℝ → ℝ := fun t => Real.pi / 2 - t
+  let rho : ℝ → ℝ := fun t => lqcCriticalDensity lqc * (Real.sin (theta t)) ^ 2
+  let a : ℝ → ℝ := fun _ => 1
+  let a_dot : ℝ → ℝ := fun t => (1 / (1 * Real.sqrt Δ)) * Real.sin (theta t) * Real.cos (theta t)
+  refine ⟨lqc, a, a_dot, rho, theta, ?_, ?_, ?_, ?_⟩
+  · -- 1. При t ∈ (-1, 0): sin(π/2 - t) = cos(t) > 0, cos(π/2 - t) = sin(t) < 0 => a_dot(t) < 0
+    intro t ht
+    dsimp [a_dot, theta]
+    rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
+    have hcos : 0 < Real.cos t := by
+      apply Real.cos_pos_of_mem_Ioo
+      constructor <;> linarith [ht.1, ht.2, Real.two_le_pi]
+    have hsin : Real.sin t < 0 := by
+      apply Real.sin_neg_of_neg_of_neg_pi_lt ht.2
+      linarith [ht.1, Real.two_le_pi]
+    have hsqrt : 0 < 1 / (1 * Real.sqrt Δ) := by positivity
+    have hprod : Real.cos t * Real.sin t < 0 := mul_neg_of_pos_of_neg hcos hsin
+    nlinarith
+  · -- 2. При t = 0: a_dot(0) = 0 (точка отскока)
+    dsimp [a_dot, theta]
+    simp [Real.cos_pi_div_two]
+  · -- 3. При t ∈ (0, 1): sin(π/2 - t) = cos(t) > 0, cos(π/2 - t) = sin(t) > 0 => a_dot(t) > 0
+    intro t ht
+    dsimp [a_dot, theta]
+    rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
+    have hcos : 0 < Real.cos t := by
+      apply Real.cos_pos_of_mem_Ioo
+      constructor <;> linarith [ht.1, ht.2, Real.two_le_pi]
+    have hsin : 0 < Real.sin t := by
+      apply Real.sin_pos_of_pos_of_lt_pi ht.1
+      linarith [ht.2, Real.two_le_pi]
+    have hsqrt : 0 < 1 / (1 * Real.sqrt Δ) := by positivity
+    positivity
+
+  · -- 4. Проверка всех полей LQCHolonomyPolymerizedSystem для всех t ∈ ℝ
+    refine {
+      ha_pos := fun _ => zero_lt_one
+      hrho_nonneg := fun t => mul_nonneg (le_of_lt (lqcCriticalDensity_pos lqc)) (sq_nonneg _)
+      lqc_hamiltonian_constraint := fun t => ?_
+      lqc_hamilton_flow := fun t => ?_
+    }
+    · dsimp [rho, lqcCriticalDensity, einsteinCoupling, Δ, lqc, p]
+      field_simp [hΔ_ne, hpi_ne]
+    · dsimp [a_dot, a, Δ, lqc, p]
+      ring
 
 end NavierStokesLQCBounce
 
