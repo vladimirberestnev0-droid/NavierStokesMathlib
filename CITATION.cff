@@ -1,7 +1,7 @@
-cff-version: 2.0.1
+cff-version: 2.1.0
 message: "If you use this Lean 4 library, numerical simulation suite, or article in your research, please cite it as below."
 title: "NavierStokesMathlib: Formal Verification in Lean 4 of Conformal-Planckian Regularization for 3D Navier-Stokes Equations, 4D Weyl Geometry, LQC Bounce, and Bayesian LIGO Constraints"
-version: 2.0.1
+version: 2.1.0
 doi: "10.5281/zenodo.25236699"
 date-released: 2026-12-16
 url: "https://github.com/vladimirberestnev0-droid/NavierStokesMathlib"

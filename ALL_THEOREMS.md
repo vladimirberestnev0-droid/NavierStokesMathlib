@@ -597,7 +597,7 @@
 * `grand_subplanckian_master_bridge`
 * `witness_grand_subplanckian_bridge`
 
-### 📄 `Layer4_RicciEinsteinPlanck/LQCAndSpinNetworks/LQCHolonomyBounce.lean` (7)
+### 📄 `Layer4_RicciEinsteinPlanck/LQCAndSpinNetworks/LQCHolonomyBounce.lean` (8)
 * `lqcAreaGap_pos`
 * `lqcCriticalDensity_pos`
 * `lqcCriticalDensity_eq_explicit`
@@ -605,6 +605,7 @@
 * `derive_lqc_friedmann_bounce_from_holonomy`
 * `toConformalEinsteinBounceSystem`
 * `witness_lqc_holonomy_bounce`
+* `witness_dynamic_lqc_bounce`
 
 ### 📄 `Layer4_RicciEinsteinPlanck/LQCAndSpinNetworks/LQCNavierStokesUnification.lean` (3)
 * `lqc_hydro_energy_subcritical_bound`
@@ -652,7 +653,7 @@
 
 ---
 ## 📊 Сводная статистика библиотеки
-* **Рабочих модулей (.lean):** 100
-* **Верифицированных теорем и лемм:** 444
-* **Всего строк:** 18870
-* **Чистых строк кода:** 16577
+* **Рабочих модулей (.lean):** 99
+* **Верифицированных теорем и лемм:** 445
+* **Всего строк:** 18864
+* **Чистых строк кода:** 16588

@@ -24,7 +24,7 @@ configs:
 
 # NavierStokesMathlib-Lean4-PDE-Benchmark
 
-**Machine-verified Lean 4 / Mathlib benchmark for nonlinear PDEs, constructive functional analysis, 4D Weyl conformal geometry, and Loop Quantum Cosmology (444 theorems & lemmas, 74 anti-vacuity witnesses, 500 dependency edges, zero `sorryAx`).**
+**Machine-verified Lean 4 / Mathlib benchmark for nonlinear PDEs, constructive functional analysis, 4D Weyl conformal geometry, and Loop Quantum Cosmology (445 theorems & lemmas, 75 anti-vacuity witnesses, 500 dependency edges, zero `sorryAx`).**
 
 * **Source Repository:** [https://github.com](https://github.com/vladimirberestnev0-droid/NavierStokesMathlib)
 * **Archival DOI (Zenodo):** [10.5281/zenodo.25236699](https://doi.org/records/25289431)
@@ -36,8 +36,8 @@ configs:
 
 | Metric | Value |
 | :--- | :---: |
-| Total Theorems & Lemmas | 444 |
-| **Anti-Vacuity Witnesses (`witness_*`)** | **74** |
+| Total Theorems & Lemmas | 445 |
+| **Anti-Vacuity Witnesses (`witness_*`)** | **75** |
 | Directed Dependency Edges (DAG) | 500 |
 | Formalized Lean 4 Modules | 100 |
 | **Unproven Placeholders (`sorryAx`)** | **0** |
