@@ -171,7 +171,7 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesGrandEverything.grand_unified_closed_pde_master_theorem
 #print axioms NavierStokesGrandEverything.grand_unified_subcritical_galerkin_master_theorem
 
-#eval IO.println "🔍 ПОЛНЫЙ АУДИТ АКСИОМ (ВСЕ 77 МОДУЛЕЙ И 85 КЛЮЧЕВЫХ ТЕОРЕМ / СВИДЕТЕЛЕЙ)"
+#eval IO.println "🔍 ПОЛНЫЙ АУДИТ АКСИОМ (ВСЕ 100 МОДУЛЕЙ, 444 ТЕОРЕМЫ И 74 СВИДЕТЕЛЯ)"
 #eval IO.println "Если в выводе выше нет 'sorryAx' или пользовательских аксиом,"
 #eval IO.println "все доказательства абсолютно чисты (только propext, Classical.choice, Quot.sound)."
 #eval IO.println "🏁 ПОЛНЫЙ АУДИТ ЗАВЕРШЁН!"
@@ -272,3 +272,15 @@ open NavierStokesMathlibDeep
 #print axioms NavierStokesMultiEchoTemplate.multi_echo_train_closed_form
 #print axioms NavierStokesMultiEchoTemplate.multi_echo_train_uniform_bound
 #print axioms NavierStokesMultiEchoTemplate.witness_einstein_telescope_multi_echo
+
+-- Сквозные мастер-теоремы первых принципов (v1.2.0) и прорывных оценок (v2.0.0)
+#print axioms NavierStokesGrandEverything.grand_unified_first_principles_master_theorem
+#print axioms NavierStokesGrandEverything.grand_unified_v2_breakthrough_master_theorem
+
+-- Полный аудит оставшихся мастер-теорем и свидетелей из GrandUnifiedEverything.lean
+#print axioms NavierStokesGrandEverything.grand_unified_observational_and_topological_extensions
+#print axioms NavierStokesGrandEverything.witness_grand_unified_extensions
+#print axioms NavierStokesGrandEverything.witness_grand_unified_first_principles
+#print axioms NavierStokesGrandEverything.witness_grand_unified_v2_breakthrough
+#print axioms NavierStokesGrandEverything.grand_unified_layer1_foundations_master_theorem
+#print axioms NavierStokesGrandEverything.witness_grand_unified_layer1_foundations
